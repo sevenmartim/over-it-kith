@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { img } from '../assets'
 import { NW } from '../context'
 import { durationToSeconds, focusOf, formatTime, type Film } from '../data'
+import { EyeMark } from './EyeMark'
 import {
   IconChevronLeft,
   IconChevronRight,
@@ -192,6 +193,7 @@ export default function CinemaPlayer({ film, prev, next, list }: Props) {
           <img src={img(film.image)} alt="" className="nw-screen__img" draggable={false} style={{ objectPosition: focusOf(film.image, film.focus) }} />
           <div className="nw-screen__grain" />
         </div>
+        <EyeMark tone="white" className="nw-screen__mark" />
 
         {!started ? (
           <div className="nw-screen__titlecard" aria-hidden="true">

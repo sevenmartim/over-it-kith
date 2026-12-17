@@ -2,14 +2,18 @@ import { Link, NavLink } from 'react-router-dom'
 import { NW, useNowness } from '../context'
 import { filmsByDate } from '../data'
 import { useQueue } from '../state'
+import { EyeMark } from './EyeMark'
 import { IconAccount, IconArrowLeft, IconClose, IconMenu, IconPlay, IconSearch } from './Icons'
 
 export function Wordmark() {
   return (
     <Link to={NW.home} className="nw-wordmark" aria-label="NOWNESS × OVER IT — home">
-      <span className="nw-wordmark__main">NOWNESS</span>
-      <span className="nw-wordmark__x" aria-hidden="true">
-        × OVER IT
+      <EyeMark className="nw-wordmark__eye" />
+      <span className="nw-wordmark__text">
+        <span className="nw-wordmark__main">NOWNESS</span>
+        <span className="nw-wordmark__x" aria-hidden="true">
+          × OVER IT
+        </span>
       </span>
     </Link>
   )
@@ -41,7 +45,9 @@ export default function Masthead({ menuOpen }: { menuOpen: boolean }) {
 
         <nav className="nw-mast__right" aria-label="NOWNESS">
           <Link to="/" className="nw-mast__store">
-            <IconArrowLeft size={12} /> OVER IT Store
+            <IconArrowLeft size={12} />
+            <EyeMark className="nw-store-eye" decorative />
+            OVER IT Store
           </Link>
           <div className="nw-mast__links">
             <Link to={`${NW.home}#latest`} className="nw-mast__link">

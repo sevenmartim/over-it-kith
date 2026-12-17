@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { NW, useNowness } from '../context'
 import { topics } from '../data'
 import { IconArrowLeft, IconInstagram, IconTikTok, IconYouTube } from './Icons'
+import { EyeMark } from './EyeMark'
 
 export default function MenuDrawer({ open }: { open: boolean }) {
   const { closeMenu } = useNowness()
@@ -46,7 +47,9 @@ export default function MenuDrawer({ open }: { open: boolean }) {
             <Link to={NW.series('portrait-of-a-place')}>.JP</Link>
           </div>
           <Link to="/" className="nw-drawer__store">
-            <IconArrowLeft size={14} /> Back to OVER IT Store
+            <IconArrowLeft size={14} />
+            <EyeMark className="nw-store-eye" decorative />
+            Back to OVER IT Store
           </Link>
           <div className="nw-drawer__social">
             <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><IconInstagram size={26} /></a>
