@@ -1,0 +1,187 @@
+/*
+ * OVER IT — Kith-aligned design tokens (Session 02 audit)
+ * ------------------------------------------------------------------
+ * Source: live fetch of https://kith.com/ on 2026-12-17
+ *   theme.css  (//kith.com/cdn/shop/t/992/assets/theme.css, Tailwind v3.4.19 build)
+ *   typekit    (https://use.typekit.net/afm8jes.css)
+ *
+ * This file is a REFERENCE for Session 20. It is not imported anywhere.
+ * To apply it, copy the @theme block into src/index.css (Tailwind v4).
+ * See docs/kith-audit.md §8 for the step-by-step migration.
+ *
+ * Kith rem base = 16px. Values below are px-normalised.
+ */
+
+/* ================================================================
+ * 1. Tailwind v4 @theme block (drop-in for src/index.css)
+ * ================================================================ */
+@theme {
+  /* --- Font families ---------------------------------------------
+   * Kith: body = proxima-nova (Typekit, licensed), h1–h3 + product
+   * titles = Georgia (system serif). We keep Inter as the sans
+   * fallback for Proxima and use the system Georgia stack directly. */
+  --font-sans: "Inter", "proxima-nova", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+
+  /* --- Colour --------------------------------------------------------
+   * Project palette (kept: the other sessions already build with
+   * these class names). The exact Kith value is in the comment. */
+  --color-ink: #000000;        /* Kith body text/borders/btn--black: #333333 */
+  --color-ink-true: #000000;   /* Kith .bg-black-true */
+  --color-ink-off: #1f1f1f;    /* Kith .bg-black-off (dark drawers) */
+  --color-muted: #666666;      /* Kith .text-gray #828282 / .text-gray-dark #757575 */
+  --color-hair: #e5e5e5;       /* Kith .border-gray-light #D9D9D9 */
+  --color-tile: #f5f5f5;       /* Kith .bg-white-off #F2F2F2 (footer, tiles) */
+  --color-sale: #ff002c;       /* Kith .text-red */
+  --color-placeholder: #d9d9d9;/* Kith form placeholder colour */
+
+  /* --- Type scale (Kith .text-* utilities, px names) ------------- */
+  --text-7: 0.4375rem;   /* cart count badge */
+  --text-10: 0.625rem;   /* footer links, mobile price */
+  --text-12: 0.75rem;    /* BODY, buttons, nav, product title */
+  --text-14: 0.875rem;   /* product title ≥1440, long copy */
+  --text-16: 1rem;       /* h3 mobile */
+  --text-18: 1.125rem;   /* h2 mobile, h3 ≥768 */
+  --text-22: 1.375rem;   /* h1 mobile */
+  --text-24: 1.5rem;     /* h2 ≥768 */
+  --text-28: 1.75rem;    /* h1 ≥768 */
+  --text-36: 2.25rem;
+  --text-48: 3rem;
+
+  /* --- Letter-spacing ------------------------------------------- */
+  --tracking-body: 0.05em;   /* body + headings */
+  --tracking-micro: 0.1em;   /* .btn, .h4, .link — Kith's "micro" label */
+  --tracking-drawer: 0.2em;  /* mobile drawer tabs, placeholders */
+  --tracking-nav: 0.25em;    /* desktop header nav */
+
+  /* --- Line-height ---------------------------------------------- */
+  --leading-body: 1.25em;
+  --leading-heading: 1.333em;
+  --leading-copy: 2.25rem;   /* editorial text blocks */
+
+  /* --- Spacing: Kith named scale, NAMESPACED as k-* (p-k-sm, gap-k-sm,
+   * px-k-md). Un-prefixed --spacing-sm/md/... would hijack max-w-sm,
+   * max-w-md, w-sm etc. in Tailwind v4 (verified against v4.3.5). */
+  --spacing-k-xxxs: 0.1875rem; /*  3px */
+  --spacing-k-xxs: 0.375rem;   /*  6px */
+  --spacing-k-xs: 0.75rem;     /* 12px */
+  --spacing-k-sm: 1.125rem;    /* 18px  — mobile gutter, grid gap */
+  --spacing-k-md: 1.5rem;      /* 24px  — desktop gutter */
+  --spacing-k-lg: 1.875rem;    /* 30px */
+  --spacing-k-xl: 2.25rem;     /* 36px */
+  --spacing-k-xxl: 2.625rem;   /* 42px  — desktop nav gap */
+
+  /* --- Breakpoints (Kith names) ----------------------------------
+   * NOTE: adding these keeps Tailwind's default sm/md/lg/xl. */
+  --breakpoint-tabletp: 48rem;     /*  768 */
+  --breakpoint-tabletl: 64rem;     /* 1024 — desktop nav appears */
+  --breakpoint-desktop: 71.25rem;  /* 1140 */
+  --breakpoint-widescreen: 90rem;  /* 1440 */
+  --breakpoint-extrawide: 120rem;  /* 1920 */
+
+  /* --- Radius: Kith is square everywhere except pills/bullets ---- */
+  --radius-none: 0;
+  --radius-pill: 0.375rem;
+
+  /* --- Motion --------------------------------------------------- */
+  --ease-kith: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================================================================
+ * 2. Plain CSS custom properties (non-Tailwind consumers)
+ * ================================================================ */
+:root {
+  --oi-header-pad-mobile: 1.125rem;   /* p-sm */
+  --oi-header-pad-desktop: 1.5rem;    /* tabletl:px-md */
+  --oi-header-height: 3.5rem;         /* 18 + 20 icon + 18 ≈ 56px */
+  --oi-logo-width: 54px;
+  --oi-icon-size: 20px;
+  --oi-hero-ar-mobile: 3 / 5;
+  --oi-hero-ar-desktop: 2 / 1;
+  --oi-hero-gradient: 40%;            /* 25% black → transparent at 40% */
+  --oi-btn-pad: 0.75rem 1.5rem;
+  --oi-btn-min-width: 7.5rem;
+  --oi-btn-border: 1px;
+  --oi-transition: all 0.2s ease-in-out;
+}
+
+/* ================================================================
+ * 3. Recommended utilities (Tailwind v4 @utility syntax)
+ *    Session 20: these REPLACE / complement the current ones.
+ * ================================================================ */
+
+/* Body text: Kith .text-body */
+@utility text-body {
+  font-size: 0.75rem;
+  line-height: 1.25em;
+  letter-spacing: 0.05em;
+  font-weight: 400; /* Kith uses Proxima 300; Inter 300 is too thin at 12px */
+}
+
+/* Micro label: Kith .h4 / .btn label. Current .micro = 11px/.12em/500.
+   Recommended: 12px/.1em/500 (exact Kith). */
+@utility micro-kith {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Desktop header nav label */
+@utility nav-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Serif headings: Kith .h1/.h2/.h3 */
+@utility h1-kith {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.333em;
+  font-size: 1.375rem;
+  @media (width >= 48rem) { font-size: 1.75rem; }
+}
+@utility h2-kith {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.333em;
+  font-size: 1.125rem;
+  @media (width >= 48rem) { font-size: 1.5rem; }
+}
+@utility h3-kith {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.333em;
+  font-size: 1rem;
+  @media (width >= 48rem) { font-size: 1.125rem; }
+}
+
+/* Button: Kith .btn: 12px/500/.1em uppercase, 12×24 padding,
+   min-width 120, 1px border, square, .2s ease-in-out.
+   No fixed height (≈ 40px tall). Current .btn = h-12 (48px) px-8. */
+@utility btn-kith {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hero overlay: two 25% black gradients, top and bottom, fading at 40% */
+@utility hero-scrim {
+  background-image:
+    linear-gradient(0deg, rgb(0 0 0 / 25%) 0, transparent 40%),
+    linear-gradient(180deg, rgb(0 0 0 / 25%) 0, transparent 40%);
+}
