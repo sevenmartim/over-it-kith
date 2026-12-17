@@ -1,0 +1,13 @@
+// Session 13 — Flagship Stores & Hospitality feature module.
+export { default as StoresPage } from './StoresPage'
+export type { StoresPageProps } from './StoresPage'
+export { default as HospitalityPage } from './HospitalityPage'
+export type { HospitalityPageProps } from './HospitalityPage'
+export { default as StoreDetailPage } from './StoreDetailPage'
+export type { StoreDetailPageProps } from './StoreDetailPage'
+export { default as StoreMap } from './StoreMap'
+export type { StoreMapProps, MapView } from './StoreMap'
+export { StoreDetail, OpenBadge, HoursTable, directionsUrl } from './StoreParts'
+export { stores, cafes, menu, getStore, regions } from './data'
+export type { StoreLocation, Cafe, WeeklyHours, DayHours, MenuItem, MenuSection, Region } from './data'
+export { openStatus, compactHours } from './hours'
