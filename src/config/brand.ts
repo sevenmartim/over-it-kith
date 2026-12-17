@@ -1,0 +1,301 @@
+// Central brand configuration — edit this file to re-skin the storefront.
+
+export type Currency = 'EUR' | 'USD'
+
+export interface NavLink {
+  label: string
+  to: string
+}
+
+export interface MegaColumn {
+  title: string
+  links: NavLink[]
+}
+
+export interface NavItem {
+  label: string
+  to: string
+  columns: MegaColumn[]
+  promo?: { image: string; title: string; cta: string; to: string }
+}
+
+export interface Campaign {
+  slug: string
+  eyebrow: string
+  title: string
+  description: string
+  image: string
+  mobileImage: string
+  ctas: NavLink[]
+  align?: 'left' | 'center'
+}
+
+export const brand = {
+  name: 'OVER IT',
+  legalName: 'OVER IT Studio, Lda.',
+  tagline: 'Contemporary streetwear, built to outlast the moment.',
+  year: 2026,
+  logoText: 'OVER IT',
+
+  announcement: [
+    'Complimentary shipping on orders over €150',
+    'OVER IT Winter 2026 — Chapter Two now available',
+    'Free returns within 30 days',
+  ],
+
+  currency: {
+    default: 'EUR' as Currency,
+    // USD = EUR * rate
+    rates: { EUR: 1, USD: 1.08 } as Record<Currency, number>,
+    symbols: { EUR: '€', USD: '$' } as Record<Currency, string>,
+    locales: { EUR: 'en-IE', USD: 'en-US' } as Record<Currency, string>,
+  },
+
+  freeShippingThreshold: 150, // in EUR base
+  shippingRates: [
+    { id: 'standard', label: 'Standard', eta: '3–5 business days', price: 8 },
+    { id: 'express', label: 'Express', eta: '1–2 business days', price: 18 },
+  ],
+
+  sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+
+  popularSearches: ['Hoodie', 'Parka', 'Box Logo Tee', 'Denim', 'Sneakers', 'Cap', 'Womens Coat'],
+}
+
+export const campaigns: Campaign[] = [
+  {
+    slug: 'winter-2026',
+    eyebrow: 'Collection',
+    title: 'OVER IT Winter 2026',
+    description:
+      'A study in weight and texture. Heavy leathers, brushed fleece and cold-weather staples cut for the city after dark.',
+    image: '/images/hero/winter-2026.jpg',
+    mobileImage: '/images/hero/winter-2026-mobile.jpg',
+    ctas: [
+      { label: 'Shop Now', to: '/collections/winter-2026' },
+      { label: 'Explore Lookbook', to: '/collections/lookbook' },
+    ],
+  },
+  {
+    slug: 'atelier-essentials',
+    eyebrow: 'Atelier',
+    title: 'OVER IT Atelier Essentials',
+    description:
+      'Undyed knits, garment-washed fleece and loopback cotton. The quiet foundation of every wardrobe.',
+    image: '/images/hero/atelier-essentials.jpg',
+    mobileImage: '/images/hero/atelier-essentials-mobile.jpg',
+    ctas: [{ label: 'Shop Essentials', to: '/collections/atelier-essentials' }],
+  },
+  {
+    slug: 'technical-outerwear',
+    eyebrow: 'Performance',
+    title: 'OVER IT Technical Outerwear',
+    description:
+      'Seam-sealed shells, insulated parkas and weatherproof layers engineered for altitude and asphalt alike.',
+    image: '/images/hero/technical-outerwear.jpg',
+    mobileImage: '/images/hero/technical-outerwear-mobile.jpg',
+    ctas: [{ label: 'Shop Outerwear', to: '/collections/technical-outerwear' }],
+  },
+  {
+    slug: 'womens-winter-2026',
+    eyebrow: 'Womens',
+    title: 'OVER IT Womens Winter 2026',
+    description:
+      'Tailored wool coats, soft-shouldered outerwear and refined layers in a palette of powder, camel and ink.',
+    image: '/images/hero/womens-winter-2026.jpg',
+    mobileImage: '/images/hero/womens-winter-2026-mobile.jpg',
+    ctas: [
+      { label: 'Shop Womens', to: '/collections/womens-winter-2026' },
+      { label: 'Explore', to: '/collections/womens' },
+    ],
+  },
+]
+
+export const navigation: NavItem[] = [
+  {
+    label: 'New',
+    to: '/collections/new',
+    columns: [
+      {
+        title: 'Latest',
+        links: [
+          { label: 'New Arrivals', to: '/collections/new' },
+          { label: 'Winter 2026', to: '/collections/winter-2026' },
+          { label: 'Atelier Essentials', to: '/collections/atelier-essentials' },
+          { label: 'Technical Outerwear', to: '/collections/technical-outerwear' },
+        ],
+      },
+      {
+        title: 'Featured',
+        links: [
+          { label: 'Best Sellers', to: '/collections/best-sellers' },
+          { label: 'Womens Winter 2026', to: '/collections/womens-winter-2026' },
+          { label: 'Lookbook', to: '/collections/lookbook' },
+          { label: 'Shop All', to: '/collections/all' },
+        ],
+      },
+    ],
+    promo: {
+      image: '/images/editorial/ed-11.jpg',
+      title: 'Winter 2026',
+      cta: 'Shop Now',
+      to: '/collections/winter-2026',
+    },
+  },
+  {
+    label: 'Mens',
+    to: '/collections/mens',
+    columns: [
+      {
+        title: 'Clothing',
+        links: [
+          { label: 'All Mens', to: '/collections/mens' },
+          { label: 'Outerwear', to: '/collections/outerwear' },
+          { label: 'Hoodies & Sweatshirts', to: '/collections/hoodies' },
+          { label: 'T-Shirts', to: '/collections/tees' },
+          { label: 'Shirts', to: '/collections/shirts' },
+          { label: 'Knitwear', to: '/collections/knitwear' },
+          { label: 'Pants & Denim', to: '/collections/pants' },
+        ],
+      },
+      {
+        title: 'Footwear & More',
+        links: [
+          { label: 'Sneakers', to: '/collections/sneakers' },
+          { label: 'Accessories', to: '/collections/accessories' },
+          { label: 'Headwear', to: '/collections/headwear' },
+          { label: 'Bags', to: '/collections/bags' },
+        ],
+      },
+      {
+        title: 'Collections',
+        links: [
+          { label: 'Winter 2026', to: '/collections/winter-2026' },
+          { label: 'Atelier Essentials', to: '/collections/atelier-essentials' },
+          { label: 'Technical Outerwear', to: '/collections/technical-outerwear' },
+        ],
+      },
+    ],
+    promo: {
+      image: '/images/editorial/ed-13.jpg',
+      title: 'Technical Outerwear',
+      cta: 'Shop Now',
+      to: '/collections/technical-outerwear',
+    },
+  },
+  {
+    label: 'Womens',
+    to: '/collections/womens',
+    columns: [
+      {
+        title: 'Clothing',
+        links: [
+          { label: 'All Womens', to: '/collections/womens' },
+          { label: 'Coats & Jackets', to: '/collections/outerwear' },
+          { label: 'Sweatshirts', to: '/collections/hoodies' },
+          { label: 'Tops & Tees', to: '/collections/tees' },
+          { label: 'Knitwear', to: '/collections/knitwear' },
+          { label: 'Pants & Denim', to: '/collections/pants' },
+          { label: 'Dresses', to: '/collections/dresses' },
+        ],
+      },
+      {
+        title: 'Shoes & Bags',
+        links: [
+          { label: 'Footwear', to: '/collections/sneakers' },
+          { label: 'Bags', to: '/collections/bags' },
+          { label: 'Accessories', to: '/collections/accessories' },
+        ],
+      },
+      {
+        title: 'Collections',
+        links: [
+          { label: 'Womens Winter 2026', to: '/collections/womens-winter-2026' },
+          { label: 'Atelier Essentials', to: '/collections/atelier-essentials' },
+        ],
+      },
+    ],
+    promo: {
+      image: '/images/editorial/ed-03.jpg',
+      title: 'Womens Winter 2026',
+      cta: 'Discover',
+      to: '/collections/womens-winter-2026',
+    },
+  },
+  {
+    label: 'Kids',
+    to: '/collections/kids',
+    columns: [
+      {
+        title: 'Kids',
+        links: [
+          { label: 'All Kids', to: '/collections/kids' },
+          { label: 'Tees', to: '/collections/kids' },
+          { label: 'Knitwear', to: '/collections/kids' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Lookbook',
+    to: '/collections/lookbook',
+    columns: [
+      {
+        title: 'Editorial',
+        links: [
+          { label: 'Winter 2026 Lookbook', to: '/collections/lookbook' },
+          { label: 'Womens Winter 2026', to: '/collections/womens-winter-2026' },
+          { label: 'Atelier Essentials', to: '/collections/atelier-essentials' },
+        ],
+      },
+    ],
+    promo: {
+      image: '/images/editorial/ed-01.jpg',
+      title: 'The Lookbook',
+      cta: 'View',
+      to: '/collections/lookbook',
+    },
+  },
+]
+
+export const footer = {
+  newsletter: {
+    title: 'Join Our List',
+    copy: 'Be first to know about new releases, collaborations and store events.',
+    success: 'Thank you — you are on the list.',
+  },
+  columns: [
+    {
+      title: 'Site',
+      links: [
+        { label: 'Shop All', to: '/collections/all' },
+        { label: 'New Arrivals', to: '/collections/new' },
+        { label: 'Lookbook', to: '/collections/lookbook' },
+        { label: 'About', to: '/pages/about' },
+        { label: 'Careers', to: '/pages/careers' },
+        { label: 'Contact', to: '/pages/contact' },
+      ],
+    },
+    {
+      title: 'Policies',
+      links: [
+        { label: 'Shipping', to: '/pages/shipping' },
+        { label: 'Returns & Exchanges', to: '/pages/returns' },
+        { label: 'FAQ', to: '/pages/faq' },
+        { label: 'Privacy Policy', to: '/pages/privacy' },
+        { label: 'Terms of Service', to: '/pages/terms' },
+        { label: 'Accessibility', to: '/pages/accessibility' },
+      ],
+    },
+  ] as { title: string; links: NavLink[] }[],
+  social: [
+    { label: 'Instagram', href: 'https://www.instagram.com/' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/' },
+    { label: 'YouTube', href: 'https://www.youtube.com/' },
+    { label: 'X', href: 'https://x.com/' },
+  ],
+  stores: [
+    { city: 'Lisbon', address: 'Rua Garrett 74, Chiado', hours: 'Mon–Sun 10:00–20:00' },
+    { city: 'Porto', address: 'Rua das Flores 112', hours: 'Mon–Sat 10:00–19:30' },
+  ],
+}

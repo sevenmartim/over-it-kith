@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --color-ink: #000000;
+  --color-muted: #666666;
+  --color-hair: #e5e5e5;
+  --color-tile: #f5f5f5;
+  --tracking-micro: 0.12em;
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-in-right: slide-in-right 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-in-left: slide-in-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-down: slide-down 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-marquee: marquee 18s linear infinite;
+}
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slide-in-right { from { transform: translateX(100%) } to { transform: translateX(0) } }
+@keyframes slide-in-left { from { transform: translateX(-100%) } to { transform: translateX(0) } }
+@keyframes slide-down { from { transform: translateY(-12px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    font-size: 14px;
+    overflow-x: hidden;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 1px solid #000; outline-offset: 2px; }
+  img { user-select: none; }
+}
+
+@utility micro {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility btn {
+  @apply micro inline-flex items-center justify-center h-12 px-8 border transition-colors duration-200 select-none;
+}
+@utility btn-black { @apply btn bg-black text-white border-black hover:bg-neutral-800 disabled:bg-neutral-300 disabled:border-neutral-300 disabled:text-white; }
+@utility btn-outline { @apply btn bg-white text-black border-black hover:bg-black hover:text-white; }
+@utility btn-white { @apply btn bg-white text-black border-white hover:bg-transparent hover:text-white; }
+@utility btn-ghost-white { @apply btn bg-transparent text-white border-white hover:bg-white hover:text-black; }
+@utility input {
+  @apply w-full h-12 px-4 border border-hair bg-white text-[13px] outline-none transition-colors placeholder:text-neutral-400 focus:border-black;
+}
+@utility link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .3s;
+  &:hover { background-size: 100% 1px; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
