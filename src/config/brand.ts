@@ -267,7 +267,8 @@ export const navigation: NavItem[] = [
       cta: 'View',
       to: '/lookbook',
     },
-  },
+  },  // NOWNESS × OVER IT video hub (/nowness). No columns/promo → no mega-menu panel, plain link on mobile.
+  { label: 'Nowness', to: '/nowness', columns: [] },
 ]
 
 export const footer = {

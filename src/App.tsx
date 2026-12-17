@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef } from 'react'
+import { Suspense, lazy, useEffect, useRef } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router-dom'
 import { useStore } from './context/StoreContext'
 import { A11yGlobalStyles, Main, NoIndexSeo, RouteAnnouncer, Seo, SkipLink } from './features/a11y'
@@ -35,6 +35,8 @@ import type { CatalogSectionId } from './features/catalog/catalog'
 // Overlays that are closed on first paint load on demand.
 const LazySearchOverlay = lazyWithPreload(() => import('./features/search/AdvancedSearchOverlay'))
 const LazyCheckoutFlow = lazyWithPreload(() => import('./features/checkout/CheckoutFlow'))
+// NOWNESS × OVER IT video hub — its own chrome (no store header/footer), loaded on demand.
+const LazyNownessApp = lazy(() => import('./features/nowness'))
 
 /** Collection pages whose editorial hero sits flush under the header. */
 /** Signed-in customers see simulated orders in /account?view=orders (no-op when signed out). */
@@ -171,6 +173,14 @@ function CatalogRoute() {
 export default function App() {
   return (
     <Routes>
+      <Route
+        path="nowness/*"
+        element={
+          <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff' }} />}>
+            <LazyNownessApp />
+          </Suspense>
+        }
+      />
       <Route element={<Layout />}>
         <Route index element={<LazyHome />} />
         <Route path="collections/lookbook" element={<Navigate to="/lookbook" replace />} />
