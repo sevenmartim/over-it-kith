@@ -4,7 +4,7 @@ import Carousel from '../components/Carousel'
 import { IconPlay } from '../components/Icons'
 import { FilmGrid } from '../components/Section'
 import { NW } from '../context'
-import { filmBySlug, filmsByDate, homeCuration, moreToLove, resolveFilms, seriesBySlug } from '../data'
+import { filmBySlug, filmsByDate, focusOf, homeCuration, moreToLove, resolveFilms, seriesBySlug } from '../data'
 import { useDocTitle } from '../state'
 
 export default function Home() {
@@ -17,7 +17,7 @@ export default function Home() {
       <section className="nw-container nw-hero-wrap" aria-label="Featured film">
         <div className="nw-hero">
           <div className="nw-hero__media">
-            <img src={img(hero.image)} alt="" fetchPriority="high" />
+            <img src={img(hero.image)} alt="" fetchPriority="high" style={{ objectPosition: focusOf(hero.image, hero.focus) }} />
           </div>
           <div className="nw-hero__text">
             <h1 className="nw-hero__title">{hero.title}</h1>
@@ -57,7 +57,7 @@ export default function Home() {
             <article key={m.title} className="nw-mtl">
               <Link to={m.to} className="nw-mtl__link">
                 <div className="nw-thumb">
-                  <img src={img(m.image)} alt="" loading="lazy" />
+                  <img src={img(m.image)} alt="" loading="lazy" style={{ objectPosition: focusOf(m.image) }} />
                 </div>
                 <p className="nw-card__kicker">{m.kicker}</p>
                 <h3 className="nw-mtl__title">{m.title}</h3>

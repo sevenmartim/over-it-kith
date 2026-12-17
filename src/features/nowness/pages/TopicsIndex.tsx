@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { img } from '../assets'
 import { Banner, FilmGrid } from '../components/Section'
 import { NW } from '../context'
-import { films, filmsInTopic, filmsWithTag, topics } from '../data'
+import { films, filmsInTopic, filmsWithTag, focusOf, topics } from '../data'
 import { useDocTitle } from '../state'
 
 export default function TopicsIndex() {
@@ -36,7 +36,7 @@ export default function TopicsIndex() {
             const n = filmsInTopic(t.slug).length
             return (
               <Link key={t.slug} to={NW.topic(t.slug)} className="nw-topic-tile">
-                <img src={img(t.cover)} alt="" loading="lazy" />
+                <img src={img(t.cover)} alt="" loading="lazy" style={{ objectPosition: focusOf(t.cover) }} />
                 <span className="nw-topic-tile__text">
                   <span className="nw-topic-tile__title">{t.title}</span>
                   <span className="nw-topic-tile__count">{n} films</span>

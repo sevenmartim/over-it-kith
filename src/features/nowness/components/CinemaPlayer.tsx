@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import { Link } from 'react-router-dom'
 import { img } from '../assets'
 import { NW } from '../context'
-import { durationToSeconds, formatTime, type Film } from '../data'
+import { durationToSeconds, focusOf, formatTime, type Film } from '../data'
 import {
   IconChevronLeft,
   IconChevronRight,
@@ -189,7 +189,7 @@ export default function CinemaPlayer({ film, prev, next, list }: Props) {
 
       <div className="nw-screen">
         <div className="nw-screen__media" onClick={toggle} aria-hidden="true">
-          <img src={img(film.image)} alt="" className="nw-screen__img" draggable={false} />
+          <img src={img(film.image)} alt="" className="nw-screen__img" draggable={false} style={{ objectPosition: focusOf(film.image, film.focus) }} />
           <div className="nw-screen__grain" />
         </div>
 

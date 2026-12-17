@@ -13,6 +13,7 @@ import {
   filmBySlug,
   filmsByDate,
   filmsInSeries,
+  focusOf,
   formatLongDate,
   playlistBySlug,
   resolveFilms,
@@ -63,7 +64,7 @@ function ActionBar({ film, creditsOpen, onCredits }: { film: Film; creditsOpen: 
   )
 }
 
-function ShopTheStory({ slugs }: { slugs: string[] }) {
+function ShopTheStory({ slugs, images = {} }: { slugs: string[]; images?: Record<string, string> }) {
   const items = slugs.map(productBySlug).filter((p): p is Product => !!p)
   if (!items.length) return null
   return (
@@ -74,7 +75,11 @@ function ShopTheStory({ slugs }: { slugs: string[] }) {
         {items.map((p) => (
           <Link key={p.slug} to={`/products/${p.slug}`} className="nw-product">
             <div className="nw-product__img">
-              <img src={img(p.images[0])} alt="" loading="lazy" />
+              {images[p.slug] ? (
+                <img src={img(images[p.slug])} alt={`${p.title} as worn in the film`} loading="lazy" style={{ objectPosition: focusOf(images[p.slug]) }} />
+              ) : (
+                <img src={img(p.images[0])} alt="" loading="lazy" />
+              )}
             </div>
             <p className="nw-product__title">{p.title}</p>
             <p className="nw-product__meta">
@@ -197,7 +202,7 @@ export default function FilmPage() {
         </p>
       </article>
 
-      {film.shopProducts?.length ? <ShopTheStory slugs={film.shopProducts} /> : null}
+      {film.shopProducts?.length ? <ShopTheStory slugs={film.shopProducts} images={film.shopImages} /> : null}
 
       <Carousel title="Latest Films" films={filmsByDate.filter((f) => f.slug !== film.slug).slice(0, 14)} />
     </>

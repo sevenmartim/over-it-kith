@@ -7,11 +7,11 @@ export function SectionTitle({ children, as: Tag = 'h2' }: { children: ReactNode
 }
 
 /** Black inset banner used on Series / Topics / Picks / Playlists index pages. */
-export function Banner({ title, subtitle, image }: { title: string; subtitle?: string; image?: string }) {
+export function Banner({ title, subtitle, image, focus }: { title: string; subtitle?: string; image?: string; focus?: string }) {
   return (
     <div className="nw-container">
       <header className={`nw-banner${image ? ' nw-banner--image' : ''}`}>
-        {image ? <img className="nw-banner__img" src={image} alt="" /> : null}
+        {image ? <img className="nw-banner__img" src={image} alt="" style={focus ? { objectPosition: focus } : undefined} /> : null}
         <div className="nw-banner__inner">
           <h1 className="nw-banner__title">{title}</h1>
           {subtitle ? <p className="nw-banner__sub">{subtitle}</p> : null}

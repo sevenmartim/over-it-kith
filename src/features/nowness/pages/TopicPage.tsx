@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { img } from '../assets'
 import { Banner, FilmGrid } from '../components/Section'
 import { NW } from '../context'
-import { filmsInTopic, series, topicBySlug, topics } from '../data'
+import { filmsInTopic, focusOf, series, topicBySlug, topics } from '../data'
 import { useDocTitle } from '../state'
 import NotFound from './NotFound'
 
@@ -16,7 +16,7 @@ export default function TopicPage() {
 
   return (
     <>
-      <Banner title={t.title} subtitle={t.description} image={img(t.cover)} />
+      <Banner title={t.title} subtitle={t.description} image={img(t.cover)} focus={focusOf(t.cover)} />
       <nav className="nw-container nw-subnav" aria-label="Topics">
         {topics.map((o) => (
           <Link key={o.slug} to={NW.topic(o.slug)} className={o.slug === t.slug ? 'is-active' : ''} aria-current={o.slug === t.slug ? 'page' : undefined}>

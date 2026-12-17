@@ -3,7 +3,7 @@ import { img } from '../assets'
 import { IconPlay } from '../components/Icons'
 import { Banner, FilmGrid } from '../components/Section'
 import { NW } from '../context'
-import { filmsInSeries, series, seriesBySlug } from '../data'
+import { filmsInSeries, focusOf, series, seriesBySlug } from '../data'
 import { useDocTitle } from '../state'
 import NotFound from './NotFound'
 
@@ -17,7 +17,7 @@ export default function SeriesPage() {
 
   return (
     <>
-      <Banner title={s.title} subtitle={s.tagline} image={img(s.cover)} />
+      <Banner title={s.title} subtitle={s.tagline} image={img(s.cover)} focus={focusOf(s.cover)} />
       <div className="nw-container nw-intro">
         <p>{s.description}</p>
         {eps[0] ? (

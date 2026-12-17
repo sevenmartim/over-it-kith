@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { img } from '../assets'
 import { NW } from '../context'
-import { contributors, filmsByDate, series, seriesBySlug, topicBySlug, topics } from '../data'
+import { contributors, filmsByDate, focusOf, series, seriesBySlug, topicBySlug, topics } from '../data'
 import { IconClose, IconSearch } from './Icons'
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -90,7 +90,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
                     <li key={f.slug}>
                       <Link to={NW.film(f.slug)} className="nw-search__film">
                         <span className="nw-thumb">
-                          <img src={img(f.image)} alt="" loading="lazy" />
+                          <img src={img(f.image)} alt="" loading="lazy" style={{ objectPosition: focusOf(f.image, f.focus) }} />
                           <span className="nw-badge">{f.duration}</span>
                         </span>
                         <span>

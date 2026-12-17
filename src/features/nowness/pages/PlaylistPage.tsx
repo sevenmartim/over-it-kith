@@ -3,7 +3,7 @@ import { img } from '../assets'
 import { IconPlay } from '../components/Icons'
 import { Banner } from '../components/Section'
 import { NW } from '../context'
-import { formatCardDate, playlistBySlug, playlists, resolveFilms, seriesBySlug, totalDuration } from '../data'
+import { focusOf, formatCardDate, playlistBySlug, playlists, resolveFilms, seriesBySlug, totalDuration } from '../data'
 import { useDocTitle } from '../state'
 import NotFound from './NotFound'
 
@@ -14,9 +14,11 @@ export default function PlaylistPage() {
   if (!p) return <NotFound />
   const list = resolveFilms(p.films)
 
+  const cover = p.cover ?? list[0]?.image
+
   return (
     <>
-      <Banner title={p.title} subtitle={`Curated by ${p.curator} · ${list.length} films · ${totalDuration(list)}`} image={list[0] ? img(list[0].image) : undefined} />
+      <Banner title={p.title} subtitle={`Curated by ${p.curator} · ${list.length} films · ${totalDuration(list)}`} image={cover ? img(cover) : undefined} focus={focusOf(cover)} />
       <div className="nw-container nw-intro">
         <p>{p.description}</p>
         {list[0] ? (
@@ -32,7 +34,7 @@ export default function PlaylistPage() {
               <Link to={NW.film(f.slug, p.slug)} className="nw-track">
                 <span className="nw-track__n">{String(i + 1).padStart(2, '0')}</span>
                 <span className="nw-thumb">
-                  <img src={img(f.image)} alt="" loading="lazy" />
+                  <img src={img(f.image)} alt="" loading="lazy" style={{ objectPosition: focusOf(f.image, f.focus) }} />
                   <span className="nw-badge">{f.duration}</span>
                 </span>
                 <span className="nw-track__text">

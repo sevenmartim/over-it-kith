@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { img } from '../assets'
 import { Banner, FilmGrid } from '../components/Section'
 import { NW } from '../context'
-import { filmsByDate, filmsInSeries, series } from '../data'
+import { filmsByDate, filmsInSeries, focusOf, series } from '../data'
 import { useDocTitle } from '../state'
 
 export default function SeriesIndex() {
@@ -20,7 +20,7 @@ export default function SeriesIndex() {
               <article key={s.slug} className="nw-card nw-card--medium">
                 <Link to={NW.series(s.slug)} className="nw-card__link">
                   <div className="nw-thumb">
-                    <img src={img(s.cover)} alt="" loading="lazy" />
+                    <img src={img(s.cover)} alt="" loading="lazy" style={{ objectPosition: focusOf(s.cover) }} />
                     <span className="nw-badge">{count} {count === 1 ? 'film' : 'films'}</span>
                   </div>
                   <div className="nw-card__body">

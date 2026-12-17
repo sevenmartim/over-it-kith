@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { img } from '../assets'
 import { Banner, FilmGrid } from '../components/Section'
 import { NW } from '../context'
-import { contributors, filmsByDirector, playlists, resolveFilms, totalDuration } from '../data'
+import { contributors, filmsByDirector, focusOf, playlists, resolveFilms, totalDuration } from '../data'
 import { useDocTitle, useMyPlaylist, useQueue } from '../state'
 
 export default function PlaylistsPage() {
@@ -21,11 +21,12 @@ export default function PlaylistsPage() {
         <div className="nw-grid nw-grid--3">
           {playlists.map((p) => {
             const list = resolveFilms(p.films)
+            const cover = p.cover ?? list[0]?.image ?? ''
             return (
               <article key={p.slug} className="nw-card nw-card--medium nw-playlist-card">
                 <Link to={NW.playlist(p.slug)} className="nw-card__link">
                   <div className="nw-thumb nw-thumb--stack">
-                    <img src={img(list[0]?.image ?? '')} alt="" loading="lazy" />
+                    <img src={img(cover)} alt="" loading="lazy" style={{ objectPosition: focusOf(cover) }} />
                     <span className="nw-badge">{list.length} films · {totalDuration(list)}</span>
                   </div>
                   <div className="nw-card__body">

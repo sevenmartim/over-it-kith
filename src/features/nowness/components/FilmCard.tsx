@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { img } from '../assets'
 import { NW } from '../context'
-import { formatCardDate, seriesBySlug, type Film } from '../data'
+import { focusOf, formatCardDate, seriesBySlug, type Film } from '../data'
 
 export type FilmCardVariant = 'small' | 'medium' | 'large'
 
@@ -18,7 +18,7 @@ interface Props {
 export function Thumb({ film, eager, className = '' }: { film: Film; eager?: boolean; className?: string }) {
   return (
     <div className={`nw-thumb ${className}`}>
-      <img src={img(film.image)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img src={img(film.image)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: focusOf(film.image, film.focus) }} />
       <span className="nw-badge">{film.duration}</span>
     </div>
   )
