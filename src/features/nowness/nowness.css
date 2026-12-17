@@ -1,5 +1,5 @@
 /*
- * OVER IT Films — every rule is scoped under .nowness-root (class prefix nw-).
+ * OVER IT Watch — every rule is scoped under .nowness-root (class prefix nw-).
  * Measurements follow docs/nowness-live-visual-spec.md (1440px desktop reference).
  */
 
@@ -11,11 +11,14 @@
   --nw-rule: #ddd;
   --nw-muted: #6b6b6b;
   --nw-gutter: 55px;
-  --nw-mast-h: 104px;
+  /* Fixed store header (64px) + sticky Watch sub-nav (44px): offset for #hash targets and the film stage. */
+  --nw-header-h: 64px;
+  --nw-watchnav-h: 44px;
+  --nw-top-offset: calc(var(--nw-header-h) + var(--nw-watchnav-h));
   --nw-font: 'Jost', 'futura-pt', 'Futura PT', Futura, 'Century Gothic', Helvetica, Arial, sans-serif;
 
   position: relative;
-  min-height: 100vh;
+  padding-bottom: 96px; /* breathing room before the store footer */
   background: #fff;
   color: var(--nw-black);
   font-family: var(--nw-font);
@@ -66,13 +69,22 @@
   margin: 0;
 }
 
+/* The store's global serif h1–h4 (index.css base layer) must not leak in: Watch is sans throughout. */
+.nowness-root h1,
+.nowness-root h2,
+.nowness-root h3,
+.nowness-root h4 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
 .nowness-root :focus-visible {
   outline: 2px solid var(--nw-gold);
   outline-offset: 2px;
 }
 
 .nowness-root [id] {
-  scroll-margin-top: calc(var(--nw-mast-h) + 16px);
+  scroll-margin-top: calc(var(--nw-top-offset) + 16px);
 }
 
 .nowness-root .nw-sr {
@@ -82,20 +94,6 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-.nowness-root .nw-skip {
-  position: absolute;
-  left: 8px;
-  top: -60px;
-  z-index: 100;
-  background: #000;
-  color: #fff;
-  padding: 10px 14px;
-  font-size: 13px;
-}
-.nowness-root .nw-skip:focus {
-  top: 8px;
 }
 
 .nowness-root .nw-muted {
@@ -111,8 +109,12 @@
 }
 
 .nowness-root .nw-main {
-  outline: none;
   min-height: 50vh;
+  /* Air between the sub-nav hairline and the inset hero/banners; the dark film stage stays flush. */
+  padding-top: 24px;
+}
+.nowness-root .nw-main:has(> .nw-film-top:first-child) {
+  padding-top: 0;
 }
 
 .nowness-root .nw-center {
@@ -123,31 +125,88 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Masthead                                                            */
+/* Watch sub-navigation (sits under the fixed OVER IT store header)    */
 /* ------------------------------------------------------------------ */
 
-.nowness-root .nw-mast {
+.nowness-root .nw-watchnav {
   position: sticky;
-  top: 0;
-  z-index: 60;
-  height: var(--nw-mast-h);
+  top: var(--nw-header-h);
+  z-index: 40;
+  height: var(--nw-watchnav-h);
   background: #fff;
+  border-bottom: 1px solid #e5e5e5;
 }
-
-.nowness-root .nw-mast__inner {
+.nowness-root .nw-watchnav__inner {
   height: 100%;
   max-width: calc(1330px + 2 * var(--nw-gutter));
   margin: 0 auto;
   padding: 0 var(--nw-gutter);
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
+  gap: 24px;
 }
-
-.nowness-root .nw-mast__left {
+.nowness-root .nw-watchnav__tabs {
   display: flex;
+  align-items: stretch;
+  gap: 32px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.nowness-root .nw-watchnav__tabs::-webkit-scrollbar {
+  display: none;
+}
+.nowness-root .nw-watchnav__tabs li {
+  display: flex;
+  flex: none;
+}
+.nowness-root .nw-watchnav__tab {
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 34px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #767676;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.nowness-root .nw-watchnav__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: #000;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.nowness-root .nw-watchnav__tab:hover,
+.nowness-root .nw-watchnav__tab.is-active {
+  color: #000;
+}
+.nowness-root .nw-watchnav__tab.is-active::after {
+  transform: scaleX(1);
+}
+.nowness-root .nw-watchnav__search {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #000;
+  cursor: pointer;
+}
+.nowness-root .nw-watchnav__search:hover {
+  color: var(--nw-gold-dark);
 }
 
 .nowness-root .nw-icon-btn {
@@ -164,14 +223,6 @@
   color: var(--nw-gold);
 }
 
-.nowness-root .nw-mast__burger.is-open,
-.nowness-root .nw-mast__burger-m.is-open {
-  color: var(--nw-gold);
-}
-.nowness-root .nw-mast__burger-m {
-  display: none;
-}
-
 /* OVER IT eye mark (official logo PNG, 790×501) */
 .nowness-root .nw-eye {
   display: block;
@@ -179,202 +230,6 @@
   max-width: none;
   flex: none;
   user-select: none;
-}
-
-.nowness-root .nw-wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  line-height: 1;
-  white-space: nowrap;
-}
-.nowness-root .nw-wordmark__eye {
-  height: 28px;
-  transition: transform 0.35s ease;
-}
-.nowness-root .nw-wordmark:hover .nw-wordmark__eye {
-  transform: scale(1.06);
-}
-.nowness-root .nw-wordmark__text {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
-}
-.nowness-root .nw-wordmark__main {
-  font-size: 51px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 44px;
-  transform: scaleY(0.98);
-}
-
-.nowness-root .nw-mast__right {
-  display: flex;
-  align-items: center;
-  gap: 46px;
-}
-
-.nowness-root .nw-mast__store {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--nw-muted);
-  transition: color 0.2s;
-}
-.nowness-root .nw-store-eye {
-  height: 10px;
-  opacity: 0.75;
-}
-.nowness-root .nw-mast__store:hover .nw-store-eye,
-.nowness-root .nw-drawer__store:hover .nw-store-eye {
-  opacity: 1;
-}
-.nowness-root .nw-drawer__store .nw-store-eye {
-  height: 12px;
-}
-.nowness-root .nw-mast__store:hover {
-  color: var(--nw-gold);
-}
-
-.nowness-root .nw-mast__links {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-.nowness-root .nw-mast__link {
-  font-size: 16px;
-  font-weight: 400;
-  transition: color 0.2s;
-}
-.nowness-root .nw-mast__link:hover,
-.nowness-root .nw-mast__link.is-active {
-  color: var(--nw-gold);
-}
-
-.nowness-root .nw-mast__icons {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-
-.nowness-root .nw-mast__count {
-  position: absolute;
-  top: -6px;
-  right: -10px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 8px;
-  background: var(--nw-gold);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 16px;
-  text-align: center;
-}
-
-/* ------------------------------------------------------------------ */
-/* Drawer menu                                                         */
-/* ------------------------------------------------------------------ */
-
-.nowness-root .nw-drawer-scrim {
-  position: fixed;
-  inset: var(--nw-mast-h) 0 0 0;
-  z-index: 55;
-  background: rgba(255, 255, 255, 0);
-  pointer-events: none;
-  transition: background 0.3s;
-}
-.nowness-root .nw-drawer-scrim.is-open {
-  pointer-events: auto;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.nowness-root .nw-drawer {
-  position: fixed;
-  top: var(--nw-mast-h);
-  left: 0;
-  bottom: 0;
-  z-index: 58;
-  width: 504px;
-  max-width: 100vw;
-  background: #fff;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  transform: translateX(-100%);
-  visibility: hidden;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
-}
-.nowness-root .nw-drawer.is-open {
-  transform: none;
-  visibility: visible;
-}
-
-.nowness-root .nw-drawer__inner {
-  padding: 4px 55px 40px var(--nw-gutter);
-  max-width: 504px;
-}
-
-.nowness-root .nw-drawer__main li {
-  border-bottom: 1px solid #000;
-}
-.nowness-root .nw-drawer__main a {
-  display: block;
-  padding: 16px 0;
-  font-size: 15px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-}
-.nowness-root .nw-drawer__cats,
-.nowness-root .nw-drawer__about {
-  padding: 14px 0;
-  border-bottom: 1px solid #000;
-}
-.nowness-root .nw-drawer__cats a {
-  display: block;
-  padding: 7px 0;
-  font-size: 15px;
-  font-weight: 500;
-}
-.nowness-root .nw-drawer__about a {
-  display: block;
-  padding: 7px 0;
-  font-size: 15px;
-  font-weight: 400;
-}
-.nowness-root .nw-drawer a:hover {
-  color: var(--nw-gold);
-}
-
-.nowness-root .nw-drawer__sites {
-  display: flex;
-  gap: 12px;
-  padding: 20px 0 8px;
-  font-size: 15px;
-  text-transform: uppercase;
-}
-
-.nowness-root .nw-drawer__store {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.nowness-root .nw-drawer__social {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: 32px 0 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -802,172 +657,12 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Newsletter                                                          */
-/* ------------------------------------------------------------------ */
-
-.nowness-root .nw-newsletter {
-  max-width: 760px;
-  margin: 96px auto 0;
-  padding: 0 24px;
-  text-align: center;
-}
-.nowness-root .nw-newsletter .nw-title {
-  margin-bottom: 20px;
-}
-.nowness-root .nw-newsletter__sub {
-  font-size: 15px;
-}
-.nowness-root .nw-newsletter__form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  max-width: 398px;
-  margin: 36px auto 0;
-  text-align: left;
-}
-.nowness-root .nw-input {
-  width: 100%;
-  height: 37px;
-  padding: 0 8px;
-  border: 1px solid #000;
-  border-radius: 2px;
-  background: #fff;
-  font: inherit;
-  font-size: 13px;
-  color: #000;
-}
-.nowness-root .nw-input:focus {
-  outline: none;
-  border-color: var(--nw-gold);
-  box-shadow: 0 0 0 1px var(--nw-gold);
-}
-.nowness-root .nw-input[aria-invalid='true'] {
-  border-color: #b3261e;
-}
-.nowness-root .nw-newsletter__err {
-  align-self: stretch;
-  color: #b3261e;
-  font-size: 13px;
-}
-.nowness-root .nw-newsletter__done {
-  margin-top: 28px;
-  font-size: 15px;
-  color: var(--nw-gold-dark);
-}
-.nowness-root .nw-newsletter .nw-btn-outline {
-  margin-top: 4px;
-}
-
-.nowness-root .nw-toggle {
-  position: relative;
-  align-self: stretch;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 15px;
-  line-height: 1.3;
-  cursor: pointer;
-}
-.nowness-root .nw-toggle input {
-  position: absolute;
-  opacity: 0;
-  width: 22px;
-  height: 12px;
-  margin: 0;
-}
-.nowness-root .nw-toggle__track {
-  position: relative;
-  flex: none;
-  width: 22px;
-  height: 12px;
-  margin-top: 3px;
-  border-radius: 6px;
-  background: #ccc;
-  transition: background 0.2s;
-}
-.nowness-root .nw-toggle__track::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.2s;
-}
-.nowness-root .nw-toggle input:checked + .nw-toggle__track {
-  background: var(--nw-gold);
-}
-.nowness-root .nw-toggle input:checked + .nw-toggle__track::after {
-  transform: translateX(10px);
-}
-.nowness-root .nw-toggle input:focus-visible + .nw-toggle__track {
-  outline: 2px solid var(--nw-gold);
-  outline-offset: 2px;
-}
-
-/* ------------------------------------------------------------------ */
-/* Footer                                                              */
-/* ------------------------------------------------------------------ */
-
-.nowness-root .nw-footer {
-  margin-top: 56px;
-  padding: 0 var(--nw-gutter) 32px;
-  max-width: calc(1330px + 2 * var(--nw-gutter));
-  margin-left: auto;
-  margin-right: auto;
-}
-.nowness-root .nw-footer__eye {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 36px;
-}
-.nowness-root .nw-footer__eye .nw-eye {
-  height: 30px;
-  transition: opacity 0.2s;
-}
-.nowness-root .nw-footer__eye:hover .nw-eye {
-  opacity: 0.6;
-}
-.nowness-root .nw-footer__social {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 40px;
-}
-.nowness-root .nw-footer__social a:hover,
-.nowness-root .nw-footer__links a:hover,
-.nowness-root .nw-footer__links button:hover {
-  color: var(--nw-gold);
-}
-.nowness-root .nw-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 40px;
-  margin-top: 56px;
-  font-size: 15px;
-}
-.nowness-root .nw-footer__links button {
-  cursor: pointer;
-}
-.nowness-root .nw-footer__legal {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 44px;
-  font-size: 15px;
-}
-
-/* ------------------------------------------------------------------ */
 /* Search overlay                                                      */
 /* ------------------------------------------------------------------ */
 
 .nowness-root .nw-search {
   position: fixed;
-  inset: 0;
+  inset: var(--nw-header-h) 0 0 0;
   z-index: 80;
   background: #fff;
   overflow-y: auto;
@@ -980,7 +675,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  height: var(--nw-mast-h);
+  height: 88px;
   background: #fff;
   border-bottom: 1px solid #000;
 }
@@ -1062,7 +757,7 @@
 /* ------------------------------------------------------------------ */
 
 .nowness-root .nw-stage {
-  --nw-stage-h: min(540px, 56.25vw, calc(100vh - var(--nw-mast-h) - 48px));
+  --nw-stage-h: min(540px, 56.25vw, calc(100vh - var(--nw-top-offset) - 48px));
   position: relative;
   display: flex;
   align-items: center;
@@ -1734,25 +1429,8 @@
   .nowness-root .nw-stage.is-playing .nw-screen__grain {
     animation: none;
   }
-  .nowness-root .nw-thumb img,
-  .nowness-root .nw-drawer {
+  .nowness-root .nw-thumb img {
     transition: none;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* ≤1280: tighten masthead                                             */
-/* ------------------------------------------------------------------ */
-
-@media (max-width: 1280px) {
-  .nowness-root .nw-mast__right {
-    gap: 30px;
-  }
-  .nowness-root .nw-mast__links {
-    gap: 26px;
-  }
-  .nowness-root .nw-mast__icons {
-    gap: 28px;
   }
 }
 
@@ -1763,22 +1441,11 @@
 @media (max-width: 1024px) {
   .nowness-root {
     --nw-gutter: 32px;
-    --nw-mast-h: 84px;
   }
-  .nowness-root .nw-mast__store,
-  .nowness-root .nw-mast__links {
-    display: none;
-  }
-  .nowness-root .nw-wordmark__main {
-    font-size: 40px;
-    line-height: 36px;
-  }
-  .nowness-root .nw-wordmark__eye {
-    height: 24px;
-  }
-  .nowness-root .nw-wordmark {
-    gap: 14px;
-  }
+
+  
+
+  
   .nowness-root .nw-hero {
     height: 380px;
   }
@@ -1808,12 +1475,7 @@
   .nowness-root .nw-actions {
     gap: 8px 36px;
   }
-  .nowness-root .nw-footer__legal {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-  }
+
 }
 
 /* ------------------------------------------------------------------ */
@@ -1823,48 +1485,40 @@
 @media (max-width: 640px) {
   .nowness-root {
     --nw-gutter: 20px;
-    --nw-mast-h: 72px;
+    padding-bottom: 64px;
   }
-  .nowness-root .nw-mast__burger {
+  .nowness-root .nw-main:has(> .nw-hero-wrap:first-child) {
+    padding-top: 0;
+  }
+  .nowness-root .nw-watchnav__inner {
+    gap: 16px;
+    padding-right: 0;
+  }
+  .nowness-root .nw-watchnav__tabs {
+    gap: 22px;
+    padding-right: 8px;
+  }
+  .nowness-root .nw-watchnav__search {
+    padding: 0 var(--nw-gutter) 0 12px;
+    box-shadow: -12px 0 12px -6px #fff;
+  }
+  .nowness-root .nw-watchnav__search-label {
     display: none;
   }
-  .nowness-root .nw-mast__burger-m {
-    display: inline-flex;
-  }
-  .nowness-root .nw-wordmark {
-    gap: 8px;
-  }
-  .nowness-root .nw-wordmark__eye {
-    height: 17px;
-  }
-  .nowness-root .nw-wordmark__text {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-  }
+
+  
+
+  
+
   .nowness-root .nw-screen__mark {
     top: 10px;
     right: 12px;
     height: 14px;
   }
-  .nowness-root .nw-wordmark__main {
-    font-size: 31px;
-    line-height: 28px;
-  }
-  .nowness-root .nw-mast__icons {
-    gap: 14px;
-  }
-  .nowness-root .nw-mast__icons .nw-icon-btn svg {
-    width: 22px;
-    height: 22px;
-  }
 
-  .nowness-root .nw-drawer {
-    width: 100vw;
-  }
-  .nowness-root .nw-drawer__inner {
-    padding: 4px var(--nw-gutter) 40px;
-  }
+  
+
+  
 
   .nowness-root .nw-hero-wrap {
     padding: 0;
@@ -2023,9 +1677,6 @@
     grid-template-columns: 120px 1fr;
   }
 
-  .nowness-root .nw-footer__links {
-    gap: 12px 24px;
-  }
 }
 
 .nowness-root .nw-search__input::-webkit-search-cancel-button {

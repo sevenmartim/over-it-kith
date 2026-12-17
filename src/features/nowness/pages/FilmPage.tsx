@@ -102,7 +102,7 @@ export default function FilmPage() {
   const [creditsOpen, setCreditsOpen] = useState(false)
   const [railCount, setRailCount] = useState(3)
 
-  useDocTitle(film?.title ?? 'Film not found')
+  useDocTitle(film?.title ?? 'Film not found', { film: !!film })
 
   const { prev, next } = useMemo(() => {
     if (!film) return {}

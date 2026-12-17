@@ -1,11 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { FONT_HREF } from './assets'
-import Footer from './components/Footer'
-import Masthead from './components/Masthead'
-import MenuDrawer from './components/MenuDrawer'
-import Newsletter from './components/Newsletter'
 import SearchOverlay from './components/SearchOverlay'
+import SubNav from './components/SubNav'
 import { NownessContext, NW, type NownessShell } from './context'
 import { filmBySlug, filmsByDate } from './data'
 import FilmPage from './pages/FilmPage'
@@ -20,7 +17,7 @@ import TopicPage from './pages/TopicPage'
 import TopicsIndex from './pages/TopicsIndex'
 import './nowness.css'
 
-/** Injects the Jost (futura-pt stand-in) stylesheet once. */
+/** Injects the Jost (futura-pt stand-in) stylesheet once. Only .nowness-root uses it. */
 function useNownessFont() {
   useEffect(() => {
     if (document.querySelector('link[data-nowness-font]')) return
@@ -32,72 +29,48 @@ function useNownessFont() {
   }, [])
 }
 
-/** Scroll to top on every route change, or to #hash targets (offset by the sticky masthead via CSS scroll-margin). */
+/**
+ * The store <Layout/> already scrolls to top whenever the page changes, so here we only handle
+ * #hash targets (offset under the fixed header + sub-nav via CSS scroll-margin) and in-page
+ * query changes (e.g. ?tag= on Topics, ?list= on a film) that keep the same pathname.
+ */
 function useScrollManagement() {
-  const { pathname, search, hash } = useLocation()
-  useLayoutEffect(() => {
-    if (hash) {
-      const id = decodeURIComponent(hash.slice(1))
-      const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
-      return () => window.clearTimeout(t)
-    }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
-  }, [pathname, search, hash])
+  const { search, hash, pathname } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const id = decodeURIComponent(hash.slice(1))
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+    return () => window.clearTimeout(t)
+  }, [pathname, hash])
+  useEffect(() => {
+    if (!hash && search) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search])
 }
 
+/** OVER IT Watch — the editorial video platform, rendered inside the store <Layout/> at /watch/*. */
 export default function NownessApp() {
   const location = useLocation()
-  const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
 
   useNownessFont()
   useScrollManagement()
 
-  // Close overlays on navigation.
-  useEffect(() => {
-    setMenuOpen(false)
-    setSearchOpen(false)
-  }, [location.pathname, location.search, location.hash])
-
-  // "/" opens search (ignored while typing in a field).
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
-      const t = e.target as HTMLElement | null
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
-      e.preventDefault()
-      setMenuOpen(false)
-      setSearchOpen(true)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  // Close the film search on navigation.
+  useEffect(() => setSearchOpen(false), [location.pathname, location.search, location.hash])
 
   const closeSearch = useCallback(() => setSearchOpen(false), [])
-  const shell = useMemo<NownessShell>(
-    () => ({
-      openSearch: () => {
-        setMenuOpen(false)
-        setSearchOpen(true)
-      },
-      openMenu: () => setMenuOpen(true),
-      closeMenu: () => setMenuOpen(false),
-    }),
-    [],
-  )
+  const shell = useMemo<NownessShell>(() => ({ openSearch: () => setSearchOpen(true) }), [])
 
   return (
     <NownessContext.Provider value={shell}>
       <div className="nowness-root">
-        <a href="#nw-main" className="nw-skip">Skip to content</a>
-        <Masthead menuOpen={menuOpen} />
-        <MenuDrawer open={menuOpen} />
-        <main id="nw-main" className="nw-main" tabIndex={-1}>
+        <SubNav />
+        <div className="nw-main">
           <Routes>
             <Route index element={<Home />} />
-            <Route path="watch" element={<Navigate to={NW.film(filmsByDate[0].slug)} replace />} />
-            <Route path="watch/:slug" element={<FilmPage />} />
-            <Route path=":slug" element={<FilmRedirect />} />
+            <Route path="film" element={<Navigate to={NW.film(filmsByDate[0].slug)} replace />} />
+            <Route path="film/:slug" element={<FilmPage />} />
             <Route path="series" element={<SeriesIndex />} />
             <Route path="series/:slug" element={<SeriesPage />} />
             <Route path="topics" element={<TopicsIndex />} />
@@ -105,19 +78,19 @@ export default function NownessApp() {
             <Route path="playlists" element={<PlaylistsPage />} />
             <Route path="playlists/:slug" element={<PlaylistPage />} />
             <Route path="picks" element={<PicksPage />} />
+            <Route path=":slug" element={<FilmRedirect />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </main>
-        <Newsletter />
-        <Footer />
+        </div>
         <SearchOverlay open={searchOpen} onClose={closeSearch} />
       </div>
     </NownessContext.Provider>
   )
 }
 
-/** Short /films/:slug URLs (nowness.com-style) → /films/watch/:slug; anything else is a 404. */
+/** Short /watch/:slug URLs → /watch/film/:slug (query/hash kept); anything else is a 404. */
 function FilmRedirect() {
   const { slug = '' } = useParams()
-  return filmBySlug(slug) ? <Navigate to={NW.film(slug)} replace /> : <NotFound />
+  const { search, hash } = useLocation()
+  return filmBySlug(slug) ? <Navigate to={`${NW.film(slug)}${search}${hash}`} replace /> : <NotFound />
 }

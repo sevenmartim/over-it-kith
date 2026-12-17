@@ -1,5 +1,5 @@
 /**
- * OVER IT Films — editorial catalog.
+ * OVER IT Watch — editorial catalog.
  *
  * Image fields are paths relative to /public/images (e.g. 'nowness/oi-ceramics-sideboard.jpg') and
  * must be rendered through `img()` from ./assets, with `focusOf()` as the CSS object-position.
@@ -1139,21 +1139,21 @@ export const moreToLove: MoreToLoveItem[] = [
     title: 'Mendo Dornellas: Three Streets, Forty Years',
     body: 'Following our Photostream film, the OVER IT New York space presents the first exhibition of photographer Mendo Dornellas, whose monograph is the subject of two films this season. Bringing together more than 80 prints — many never shown before — alongside the hand-bound red edition, the show traces a singular practice shaped by three streets across four decades. 12 February – 30 May 2027.',
     image: 'nowness/oi-luxury-editorial-book-table.jpg',
-    to: '/films/watch/photostream-mendo-dornellas',
+    to: '/watch/film/photostream-mendo-dornellas',
   },
   {
     kicker: 'Event',
     title: 'After Hours: The Box Set Launch Night',
     body: 'The AFTER HOURS limited-edition box — three hundred numbered sets, each with a folded print tee, burgundy tissue and a signed card — launches with a late-night opening at the OVER IT Lisbon flagship. DJ sets from the Studio Sessions artists, the box-packing film on loop and the studio team on hand to sign. Friday 9 January 2027, 8pm until late.',
     image: 'nowness/oi-limited-edition-box-set.jpg',
-    to: '/films/watch/after-hours-the-box-set',
+    to: '/watch/film/after-hours-the-box-set',
   },
   {
     kicker: 'Installation',
     title: 'The Ceramicist: A Room Arranged',
     body: 'The OVER IT Lisbon flagship turns its window into a living room this season, recreating the walnut sideboard from Define Beauty: The Ceramicist with the original stacked vases, the terracotta eye lamp and a reading corner open to visitors. Pieces from the series are available to order in store. Open late every Thursday until 26 February 2027.',
     image: 'nowness/oi-ceramic-lamp-sideboard.jpg',
-    to: '/films/watch/define-beauty-the-ceramicist',
+    to: '/watch/film/define-beauty-the-ceramicist',
   },
 ]
 

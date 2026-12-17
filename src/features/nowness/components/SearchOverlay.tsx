@@ -48,7 +48,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
   const empty = results && !results.films.length && !results.series.length && !results.topics.length && !results.directors.length
 
   return (
-    <div className="nw-search" role="dialog" aria-modal="true" aria-label="Search OVER IT Films">
+    <div className="nw-search" role="dialog" aria-modal="true" aria-label="Search Watch films">
       <div className="nw-search__bar nw-container">
         <IconSearch size={26} />
         <input

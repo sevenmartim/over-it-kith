@@ -35,7 +35,7 @@ import type { CatalogSectionId } from './features/catalog/catalog'
 // Overlays that are closed on first paint load on demand.
 const LazySearchOverlay = lazyWithPreload(() => import('./features/search/AdvancedSearchOverlay'))
 const LazyCheckoutFlow = lazyWithPreload(() => import('./features/checkout/CheckoutFlow'))
-// OVER IT Films editorial platform — its own chrome (no store header/footer), loaded on demand.
+// OVER IT Watch — editorial video platform, rendered inside the store Layout at /watch/*, loaded on demand.
 const LazyNownessApp = lazy(() => import('./features/nowness'))
 
 /** Collection pages whose editorial hero sits flush under the header. */
@@ -170,27 +170,28 @@ function CatalogRoute() {
   )
 }
 
-/** Legacy /nowness and /nowness/* URLs → /films equivalent (subpath, query and hash preserved). */
-function RedirectOldNowness() {
+/**
+ * Legacy /nowness/* and /films/* URLs → /watch equivalent (subpath, query and hash preserved).
+ * The old player path …/watch/:slug became /watch/film/:slug; bare …/:slug film links resolve via /watch/:slug.
+ */
+function RedirectLegacyWatch() {
   const { pathname, search, hash } = useLocation()
-  // Picks films were renamed from nowness-picks* to over-it-picks*; keep old bookmarks working.
-  const rest = pathname.replace(/^\/nowness\/?/, '').replace(/nowness-picks/g, 'over-it-picks')
-  return <Navigate to={`/films${rest ? `/${rest}` : ''}${search}${hash}`} replace />
+  let rest = pathname
+    .replace(/^\/(nowness|films)\/?/, '')
+    .replace(/\/+$/, '')
+    // Picks films were renamed from nowness-picks* to over-it-picks*; keep old bookmarks working.
+    .replace(/nowness-picks/g, 'over-it-picks')
+  if (rest === 'watch' || rest.startsWith('watch/')) rest = rest.replace(/^watch/, 'film')
+  return <Navigate to={`/watch${rest ? `/${rest}` : ''}${search}${hash}`} replace />
 }
 
 export default function App() {
   return (
     <Routes>
-      <Route path="nowness/*" element={<RedirectOldNowness />} />
-      <Route
-        path="films/*"
-        element={
-          <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff' }} />}>
-            <LazyNownessApp />
-          </Suspense>
-        }
-      />
+      <Route path="nowness/*" element={<RedirectLegacyWatch />} />
+      <Route path="films/*" element={<RedirectLegacyWatch />} />
       <Route element={<Layout />}>
+        <Route path="watch/*" element={<LazyNownessApp />} />
         <Route index element={<LazyHome />} />
         <Route path="collections/lookbook" element={<Navigate to="/lookbook" replace />} />
         <Route path="collections/:slug" element={<LazyCollection />} />

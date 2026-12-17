@@ -293,8 +293,8 @@ export const navigation: NavItem[] = [
       to: '/journal',
     },
   },
-  // OVER IT Films editorial video platform (/films). No columns/promo → no mega-menu panel, plain link on mobile.
-  { label: 'Films', to: '/films', columns: [] },
+  // OVER IT Watch editorial video platform (/watch). No columns/promo → no mega-menu panel, plain link on mobile.
+  { label: 'Watch', to: '/watch', columns: [] },
 ]
 
 export const footer = {

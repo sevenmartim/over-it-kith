@@ -9,7 +9,7 @@ export default function SeriesIndex() {
   useDocTitle('Series')
   return (
     <>
-      <Banner title="Series" subtitle="Original series from OVER IT Films — studios, cities, bodies in motion and the materials we wear." />
+      <Banner title="Series" subtitle="Original series from OVER IT Watch — studios, cities, bodies in motion and the materials we wear." />
       <FilmGrid title="Latest Episodes" films={filmsByDate.slice(0, 4)} cols={2} variant="large" showSeries />
       <section className="nw-section nw-container" aria-labelledby="nw-all-series">
         <h2 className="nw-title" id="nw-all-series">All Series</h2>

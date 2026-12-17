@@ -72,9 +72,13 @@ export function useRatings() {
   return { ratings, rate }
 }
 
-/** Sets document.title to "OVER IT Films — {title}". */
-export function useDocTitle(title?: string) {
+/**
+ * Sets document.title: "OVER IT — Watch" (landing), "OVER IT — Watch — {section}" (index pages),
+ * or "OVER IT — {title}" for a single film (`film: true`).
+ */
+export function useDocTitle(title?: string, opts?: { film?: boolean }) {
+  const film = !!opts?.film
   useEffect(() => {
-    document.title = title ? `OVER IT Films — ${title}` : 'OVER IT Films — Film & Culture'
-  }, [title])
+    document.title = !title ? 'OVER IT — Watch' : film ? `OVER IT — ${title}` : `OVER IT — Watch — ${title}`
+  }, [title, film])
 }

@@ -8,7 +8,7 @@ import { filmBySlug, filmsByDate, focusOf, homeCuration, moreToLove, resolveFilm
 import { useDocTitle } from '../state'
 
 export default function Home() {
-  useDocTitle('Global Culture Video Channel')
+  useDocTitle()
   const hero = filmBySlug(homeCuration.hero) ?? filmsByDate[0]
   const featured = seriesBySlug(homeCuration.featuredSeries.series)
 
