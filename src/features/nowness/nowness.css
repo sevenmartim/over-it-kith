@@ -1491,16 +1491,24 @@
     padding-top: 0;
   }
   .nowness-root .nw-watchnav__inner {
-    gap: 16px;
+    gap: 8px;
     padding-right: 0;
   }
+  /* Fluid gap so all five tabs fit on one line from 360px up (9px @360 → 20px @430). */
   .nowness-root .nw-watchnav__tabs {
-    gap: 22px;
-    padding-right: 8px;
+    gap: clamp(9px, calc(9px + (100vw - 360px) / 6), 20px);
+  }
+  .nowness-root .nw-watchnav__tab {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  /* Narrower than ~360px the tabs still scroll: fade the right edge while more tabs are hidden. */
+  .nowness-root .nw-watchnav__tabs.has-more {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
   .nowness-root .nw-watchnav__search {
-    padding: 0 var(--nw-gutter) 0 12px;
-    box-shadow: -12px 0 12px -6px #fff;
+    padding: 0 var(--nw-gutter) 0 10px;
   }
   .nowness-root .nw-watchnav__search-label {
     display: none;

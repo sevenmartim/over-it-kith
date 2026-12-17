@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { NW, useNowness } from '../context'
 import { IconSearch } from './Icons'
@@ -18,10 +19,39 @@ const TABS: { label: string; to: string; match: (p: string) => boolean }[] = [
 export default function SubNav() {
   const { pathname } = useLocation()
   const { openSearch } = useNowness()
+  const tabsRef = useRef<HTMLUListElement>(null)
+  const [hasMore, setHasMore] = useState(false)
+
+  // Only relevant on very narrow screens (<360px) where the tabs can't all fit: show a right-edge
+  // fade while tabs are hidden, and keep the active tab scrolled into view within the strip.
+  useEffect(() => {
+    const el = tabsRef.current
+    if (!el) return
+    const update = () => setHasMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 1)
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  useEffect(() => {
+    const el = tabsRef.current
+    const active = el?.querySelector<HTMLElement>('.nw-watchnav__tab.is-active')
+    if (!el || !active) return
+    // Equivalent of scrollIntoView({ inline: 'nearest' }) scoped to the strip, so the page itself never scrolls.
+    const c = el.getBoundingClientRect()
+    const a = active.getBoundingClientRect()
+    if (a.right > c.right) el.scrollLeft += a.right - c.right
+    else if (a.left < c.left) el.scrollLeft -= c.left - a.left
+  }, [pathname])
+
   return (
     <nav className="nw-watchnav" aria-label="Watch">
       <div className="nw-watchnav__inner">
-        <ul className="nw-watchnav__tabs">
+        <ul ref={tabsRef} className={`nw-watchnav__tabs${hasMore ? ' has-more' : ''}`}>
           {TABS.map((t) => {
             const active = t.match(pathname)
             return (
