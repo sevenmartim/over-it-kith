@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ProductCard from '../../components/ProductCard'
 import { brand } from '../../config/brand'
 import { useStore } from '../../context/StoreContext'
@@ -13,6 +13,7 @@ import PdpGallery from './PdpGallery'
 import SizeGuideModal from './SizeGuideModal'
 import { chartFor, galleryFor, relatedFor, variantsFor } from './pdpData'
 import { assetUrl } from '../../utils/assetUrl'
+import { primaryImageForView, isGenderView, type GenderView } from '../../data/modelGender'
 
 export interface LuxuryProductPageProps {
   /** Optional slug override; defaults to the `:slug` route param */
@@ -36,12 +37,15 @@ export function MobileStickyAddBar({
   visible,
   onAdd,
   onChooseSize,
+  view,
 }: {
   product: Product
   size: string | null
   visible: boolean
   onAdd: () => void
   onChooseSize: () => void
+  /** PDP gender view (?view=mens|womens): thumbnail uses the first view-appropriate image. */
+  view?: GenderView
 }) {
   const { formatPrice } = useStore()
   return (
@@ -51,7 +55,7 @@ export function MobileStickyAddBar({
         visible ? 'translate-y-0' : 'translate-y-full'
       }`}
     >
-      <img src={assetUrl(product.images[0])} alt="" className="h-12 w-10 object-cover bg-white shrink-0" />
+      <img src={assetUrl(primaryImageForView(product, view))} alt="" className="h-12 w-10 object-cover bg-white shrink-0" />
       <div className="min-w-0 flex-1">
         <p className="text-[12px] font-medium truncate">{product.title}</p>
         <p className="text-[12px] text-muted">
@@ -76,6 +80,10 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
   const slug = slugProp ?? params.slug ?? ''
   const product = productBySlug(slug)
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const viewParam = searchParams.get('view')
+  // Arrived from the Mens / Womens grid: keep the gallery and recommendations on-gender.
+  const view = isGenderView(viewParam) ? viewParam : undefined
   const { addToCart, openOverlay, currency } = useStore()
   const announce = useAnnounce()
 
@@ -85,10 +93,10 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
   const addRef = useRef<HTMLButtonElement>(null)
   const buyBoxRef = useRef<HTMLDivElement>(null)
 
-  const gallery = useMemo(() => (product ? galleryFor(product) : []), [product])
+  const gallery = useMemo(() => (product ? galleryFor(product, view) : []), [product, view])
   const variants = useMemo(() => (product ? variantsFor(product) : []), [product])
   const chart = useMemo(() => (product ? chartFor(product) : null), [product])
-  const related = useMemo(() => (product ? relatedFor(product) : []), [product])
+  const related = useMemo(() => (product ? relatedFor(product, 4, view) : []), [product, view])
 
   // Reset selection on product change; keep the chosen size when switching colorway if it exists
   const prevSize = useRef<string | null>(null)
@@ -116,7 +124,7 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
   }
 
   const changeVariant = (p: Product) => {
-    navigate(`/products/${p.slug}`, { replace: true, preventScrollReset: true })
+    navigate(view ? `/products/${p.slug}?view=${view}` : `/products/${p.slug}`, { replace: true, preventScrollReset: true })
   }
 
   const preloadVariant = (p: Product | null) => {
@@ -159,7 +167,7 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
       </div>
 
       <div className="mt-10 md:mt-16">
-        <CompleteTheLook product={product} />
+        <CompleteTheLook product={product} view={view} />
       </div>
 
       {!hideRelated && related.length ? (
@@ -167,7 +175,7 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
           <h2 className="font-serif font-normal text-[18px] md:text-[22px] leading-[1.333] tracking-[0.05em] mb-6">You May Also Like</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 md:gap-x-[18px] gap-y-8">
             {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} view={view} />
             ))}
           </div>
         </section>
@@ -194,6 +202,7 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
         }}
         onAdd={(_, s) => addSize(s)}
         watchRef={addRef}
+        view={view}
       />
     </div>
   )

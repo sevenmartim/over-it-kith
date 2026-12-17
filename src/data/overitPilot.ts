@@ -54,7 +54,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-02', title: 'OVER IT Denim Trucker Jacket', price: 245, category: 'outerwear', gender: 'unisex', sizes: APPAREL,
+    group: 'pilot-02', title: 'OVER IT Denim Trucker Jacket', price: 245, category: 'outerwear', gender: 'mens', sizes: APPAREL,
     description: 'Classic trucker jacket in rigid indigo denim with the woven OVER IT sleeve plate.',
     fabric: '100% cotton denim, 13oz.',
     details: ['Relaxed fit, true to size', 'Full front closure, lined body', 'OVER IT eye plate', 'Designed in Lisbon'],
@@ -108,7 +108,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-08', title: 'OVER IT Knit Polo', price: 165, category: 'knitwear', gender: 'unisex', sizes: APPAREL,
+    group: 'pilot-08', title: 'OVER IT Knit Polo', price: 165, category: 'knitwear', gender: 'womens', sizes: APPAREL,
     description: 'Fine-gauge knit polo with ribbed trims and the embroidered OVER IT eye.',
     fabric: 'Merino wool blend fine knit.',
     details: ['Relaxed fit', 'Ribbed cuffs and hem', 'Embroidered OVER IT eye', 'Designed in Lisbon'],
@@ -120,7 +120,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-09', title: 'OVER IT Eye Tee', price: 75, category: 'tees', gender: 'unisex', sizes: APPAREL,
+    group: 'pilot-09', title: 'OVER IT Eye Tee', price: 75, category: 'tees', gender: 'womens', sizes: APPAREL,
     description: 'Heavyweight boxy tee with the embroidered OVER IT eye on the chest.',
     fabric: '100% organic cotton jersey, 240gsm.',
     details: ['Boxy fit with dropped shoulders', 'Ribbed crew neckline', 'Embroidered OVER IT eye', 'Designed in Lisbon'],
@@ -141,7 +141,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-11', title: 'OVER IT Suede Overshirt', price: 425, category: 'outerwear', gender: 'unisex', sizes: APPAREL,
+    group: 'pilot-11', title: 'OVER IT Suede Overshirt', price: 425, category: 'outerwear', gender: 'mens', sizes: APPAREL,
     description: 'Relaxed suede overshirt with chest pockets and the OVER IT sleeve plate.',
     fabric: 'Suede leather.',
     details: ['Relaxed fit, true to size', 'Full front closure, lined body', 'OVER IT eye plate', 'Designed in Lisbon'],
@@ -255,7 +255,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-28', title: 'OVER IT Ringer Tee', price: 75, category: 'tees', gender: 'mens', sizes: APPAREL,
+    group: 'pilot-28', title: 'OVER IT Ringer Tee', price: 75, category: 'tees', gender: 'unisex', sizes: APPAREL,
     description: 'Ringer tee with contrast trims and the embroidered OVER IT eye.',
     fabric: '100% cotton jersey.',
     details: ['Boxy fit with dropped shoulders', 'Ribbed crew neckline', 'Embroidered OVER IT eye', 'Designed in Lisbon'],
@@ -297,7 +297,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-33', title: 'OVER IT Check Wool Blazer', price: 475, category: 'outerwear', gender: 'mens', sizes: APPAREL,
+    group: 'pilot-33', title: 'OVER IT Check Wool Blazer', price: 475, category: 'outerwear', gender: 'unisex', sizes: APPAREL,
     description: 'Single-breasted checked wool blazer with the OVER IT sleeve plate.',
     fabric: 'Wool check suiting.',
     details: ['Relaxed fit, true to size', 'Notch lapels, flap pockets, half lined', 'OVER IT eye plate', 'Designed in Lisbon'],
@@ -322,7 +322,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-36', title: 'OVER IT Baggy Jeans', price: 175, category: 'pants', gender: 'mens', sizes: WAIST,
+    group: 'pilot-36', title: 'OVER IT Baggy Jeans', price: 175, category: 'pants', gender: 'unisex', sizes: WAIST,
     description: 'Baggy-fit five-pocket jeans in white cotton denim with the OVER IT eye.',
     fabric: '100% cotton denim.',
     details: ['Relaxed fit through the leg', 'Belt loops, side and back pockets', 'Embroidered OVER IT eye', 'Designed in Lisbon'],
@@ -331,7 +331,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-37', title: 'OVER IT Check Wool Trousers', price: 245, category: 'pants', gender: 'mens', sizes: WAIST,
+    group: 'pilot-37', title: 'OVER IT Check Wool Trousers', price: 245, category: 'pants', gender: 'unisex', sizes: WAIST,
     description: 'Large-fit checked wool trousers with pressed creases.',
     fabric: 'Wool check.',
     details: ['Relaxed fit through the leg', 'Belt loops, side and back pockets', 'Embroidered OVER IT eye', 'Designed in Lisbon'],
@@ -459,7 +459,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-57', title: 'OVER IT Striped Tee', price: 75, category: 'tees', gender: 'womens', sizes: APPAREL,
+    group: 'pilot-57', title: 'OVER IT Striped Tee', price: 75, category: 'tees', gender: 'unisex', sizes: APPAREL,
     description: 'Striped cotton tee with the embroidered OVER IT eye.',
     fabric: '100% cotton jersey.',
     details: ['Boxy fit with dropped shoulders', 'Ribbed crew neckline', 'Embroidered OVER IT eye', 'Designed in Lisbon'],
@@ -531,7 +531,7 @@ const pieces: Piece[] = [
     ],
   },
   {
-    group: 'pilot-95', title: 'OVER IT Flannel Check Shirt', price: 145, category: 'shirts', gender: 'mens', sizes: APPAREL,
+    group: 'pilot-95', title: 'OVER IT Flannel Check Shirt', price: 145, category: 'shirts', gender: 'unisex', sizes: APPAREL,
     description: 'Brushed flannel check shirt with the OVER IT eye.',
     fabric: 'Brushed cotton flannel.',
     details: ['Relaxed fit', 'Button front, curved hem', 'Embroidered OVER IT eye', 'Designed in Lisbon'],

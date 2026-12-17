@@ -206,7 +206,7 @@ export default function AdvancedCollectionPage({
               <>
                 <div className={`grid gap-x-3 md:gap-x-[18px] gap-y-8 md:gap-y-10 ${GRID[cols]}`}>
                   {visible.map((p, i) => (
-                    <ProductCard key={p.id} product={p} priority={i < 4} />
+                    <ProductCard key={p.id} product={p} priority={i < 4} view={productsProp ? undefined : collection?.genderView} />
                   ))}
                 </div>
 

@@ -7,6 +7,7 @@ import { useStore } from '../context/StoreContext'
 import { collectionBySlug, lookbookLooks } from '../data/collections'
 import { categoryLabels, isListingPrimary, productBySlug, products, type Category, type Product } from '../data/products'
 import NotFound from './NotFound'
+import { organicOrder } from '../data/merchandising'
 import { assetUrl } from '../utils/assetUrl'
 
 type Sort = 'featured' | 'price-asc' | 'price-desc' | 'newest'
@@ -199,6 +200,7 @@ export default function CollectionPage() {
     if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price)
     if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price)
     if (sort === 'newest') list = [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    if (sort === 'featured') list = organicOrder(list)
     return list
   }, [base, filters, sort])
 
@@ -294,7 +296,7 @@ export default function CollectionPage() {
             ) : null}
             {visible.length ? (
               <div className={`grid gap-x-3 md:gap-x-5 gap-y-8 md:gap-y-10 grid-cols-2 ${cols === 4 ? 'lg:grid-cols-3 xl:grid-cols-4' : 'lg:grid-cols-2'}`}>
-                {visible.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 4} />)}
+                {visible.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 4} view={collection.genderView} />)}
               </div>
             ) : (
               <div className="py-24 text-center">

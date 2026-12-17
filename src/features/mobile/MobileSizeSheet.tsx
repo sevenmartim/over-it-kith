@@ -5,6 +5,7 @@ import Price from '../../components/Price'
 import type { Product } from '../../data/products'
 import { useLockBodyScroll } from './hooks/useLockBodyScroll'
 import { assetUrl } from '../../utils/assetUrl'
+import { primaryImageForView, type GenderView } from '../../data/modelGender'
 import './mobile.css'
 
 export interface MobileSizeSheetProps {
@@ -16,10 +17,12 @@ export interface MobileSizeSheetProps {
   /** Heading copy, default "Select a Size". */
   title?: string
   sizeGuideHref?: string
+  /** PDP gender view (?view=mens|womens): thumbnail uses the first view-appropriate image. */
+  view?: GenderView
 }
 
 /** Bottom sheet with large (48px) size tiles — thumb-reachable size picker for phones/tablets. */
-export default function MobileSizeSheet({ open, product, selected, onSelect, onClose, title = 'Select a Size', sizeGuideHref = '/pages/size-guide' }: MobileSizeSheetProps) {
+export default function MobileSizeSheet({ open, product, selected, onSelect, onClose, title = 'Select a Size', sizeGuideHref = '/pages/size-guide', view }: MobileSizeSheetProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   useLockBodyScroll(open)
 
@@ -38,6 +41,8 @@ export default function MobileSizeSheet({ open, product, selected, onSelect, onC
 
   if (!open) return null
 
+  const thumb = primaryImageForView(product, view)
+
   return (
     <div className="oi-sheet fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-black/40 animate-fade-in" onClick={onClose} />
@@ -54,7 +59,7 @@ export default function MobileSizeSheet({ open, product, selected, onSelect, onC
         </div>
         <div className="flex gap-3 px-4 pt-4">
           <div className="h-[75px] w-[60px] shrink-0 bg-white overflow-hidden">
-            <img src={assetUrl(product.images[0])} alt="" className="h-full w-full object-cover" />
+            <img src={assetUrl(thumb)} alt="" className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0">
             <p className="text-[13px] font-medium leading-snug line-clamp-2">{product.title}</p>

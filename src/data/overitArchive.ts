@@ -1,4 +1,4 @@
-import type { Product, ProductColor } from './products'
+import type { Gender, Product, ProductColor } from './products'
 import { assetUrl } from '../utils/assetUrl'
 
 /*
@@ -54,13 +54,13 @@ const CREW_COLORS = Object.values(CREW)
 const HOODIE_DETAILS = ['Regular fit', 'OVER IT wordmark printed on chest', 'Lined hood with flat drawcords', 'Kangaroo pocket, ribbed cuffs and hem']
 const CREW_DETAILS = ['Regular fit', 'OVER IT wordmark printed on chest', 'Ribbed collar, cuffs and hem']
 
-const hoodie = (n: number, slug: string, color: ProductColor, files: string[]): Product => ({
+const hoodie = (n: number, slug: string, color: ProductColor, files: string[], gender: Gender = 'unisex'): Product => ({
   id: `oa${String(n).padStart(3, '0')}`,
   slug: `over-it-essentials-hoodie-${slug}`,
   title: 'OVER IT Essentials Hoodie',
   price: 30,
   category: 'hoodies',
-  gender: 'unisex',
+  gender,
   color,
   colors: HOODIE_COLORS,
   sizes: SIZES,
@@ -72,13 +72,13 @@ const hoodie = (n: number, slug: string, color: ProductColor, files: string[]): 
   fabric: FABRIC,
 })
 
-const crew = (n: number, slug: string, color: ProductColor, files: string[]): Product => ({
+const crew = (n: number, slug: string, color: ProductColor, files: string[], gender: Gender = 'unisex'): Product => ({
   id: `oa${String(n).padStart(3, '0')}`,
   slug: `over-it-essentials-crewneck-${slug}`,
   title: 'OVER IT Essentials Crewneck',
   price: 30,
   category: 'hoodies',
-  gender: 'unisex',
+  gender,
   color,
   colors: CREW_COLORS,
   sizes: SIZES,
@@ -91,27 +91,27 @@ const crew = (n: number, slug: string, color: ProductColor, files: string[]): Pr
 })
 
 export const overitArchiveProducts: Product[] = [
-  hoodie(1, 'ash-black', HOODIE.ashBlack, ['archive-01-hoodie-ash-black.jpg']),
+  hoodie(1, 'ash-black', HOODIE.ashBlack, ['archive-01-hoodie-ash-black.jpg'], 'mens'),
   hoodie(2, 'heather-grey-white', HOODIE.heatherGreyWhite, ['archive-02-hoodie-grey-white-a.jpg', 'archive-03-hoodie-grey-white-b.jpg']),
-  hoodie(3, 'white-black', HOODIE.whiteBlack, ['archive-04-hoodie-white-black.jpg']),
+  hoodie(3, 'white-black', HOODIE.whiteBlack, ['archive-04-hoodie-white-black.jpg'], 'womens'),
   hoodie(4, 'teal-white', HOODIE.tealWhite, ['archive-05-hoodie-teal-white-a.jpg', 'archive-13-hoodie-teal-white-b.jpg']),
-  hoodie(5, 'heather-grey-black', HOODIE.heatherGreyBlack, ['archive-06-hoodie-grey-black.jpg']),
-  hoodie(6, 'red-white', HOODIE.redWhite, ['archive-07-hoodie-red-white.jpg']),
+  hoodie(5, 'heather-grey-black', HOODIE.heatherGreyBlack, ['archive-06-hoodie-grey-black.jpg'], 'mens'),
+  hoodie(6, 'red-white', HOODIE.redWhite, ['archive-07-hoodie-red-white.jpg'], 'mens'),
   hoodie(7, 'red-black', HOODIE.redBlack, ['archive-08-hoodie-red-black-a.jpg', 'archive-09-hoodie-red-black-b.jpg']),
-  hoodie(8, 'white-pink', HOODIE.whitePink, ['archive-10-hoodie-white-pink.jpg']),
+  hoodie(8, 'white-pink', HOODIE.whitePink, ['archive-10-hoodie-white-pink.jpg'], 'womens'),
   hoodie(9, 'olive-white', HOODIE.oliveWhite, ['archive-11-hoodie-olive-white-a.jpg', 'archive-14-hoodie-olive-white-b.jpg']),
-  hoodie(10, 'heather-grey-pink', HOODIE.heatherGreyPink, ['archive-12-hoodie-grey-pink.jpg']),
+  hoodie(10, 'heather-grey-pink', HOODIE.heatherGreyPink, ['archive-12-hoodie-grey-pink.jpg'], 'womens'),
   hoodie(11, 'black-white', HOODIE.blackWhite, ['archive-15-hoodie-black-white-a.jpg', 'archive-16-hoodie-black-white-b.jpg']),
-  crew(12, 'white-pink', CREW.whitePink, ['archive-17-crew-white-pink.jpg']),
-  crew(13, 'heather-grey-black', CREW.heatherGreyBlack, ['archive-18-crew-grey-black.jpg']),
-  crew(14, 'navy-white', CREW.navyWhite, ['archive-19-crew-navy-white.jpg']),
-  crew(15, 'royal-blue-white', CREW.royalBlueWhite, ['archive-20-crew-royal-white.jpg']),
-  crew(16, 'heather-grey-pink', CREW.heatherGreyPink, ['archive-21-crew-grey-pink.jpg']),
-  crew(17, 'white-black', CREW.whiteBlack, ['archive-22-crew-white-black.jpg']),
-  crew(18, 'forest-green-white', CREW.forestGreenWhite, ['archive-23-crew-green-white.jpg']),
-  crew(19, 'heather-grey-white', CREW.heatherGreyWhite, ['archive-24-crew-grey-white.jpg']),
-  crew(20, 'charcoal-pink', CREW.charcoalPink, ['archive-25-crew-charcoal-pink.jpg']),
-  crew(21, 'red-white', CREW.redWhite, ['archive-26-crew-red-white.jpg']),
-  crew(22, 'charcoal-black', CREW.charcoalBlack, ['archive-27-crew-charcoal-black.jpg']),
-  crew(23, 'red-black', CREW.redBlack, ['archive-28-crew-red-black.jpg']),
+  crew(12, 'white-pink', CREW.whitePink, ['archive-17-crew-white-pink.jpg'], 'womens'),
+  crew(13, 'heather-grey-black', CREW.heatherGreyBlack, ['archive-18-crew-grey-black.jpg'], 'womens'),
+  crew(14, 'navy-white', CREW.navyWhite, ['archive-19-crew-navy-white.jpg'], 'womens'),
+  crew(15, 'royal-blue-white', CREW.royalBlueWhite, ['archive-20-crew-royal-white.jpg'], 'womens'),
+  crew(16, 'heather-grey-pink', CREW.heatherGreyPink, ['archive-21-crew-grey-pink.jpg'], 'womens'),
+  crew(17, 'white-black', CREW.whiteBlack, ['archive-22-crew-white-black.jpg'], 'womens'),
+  crew(18, 'forest-green-white', CREW.forestGreenWhite, ['archive-23-crew-green-white.jpg'], 'womens'),
+  crew(19, 'heather-grey-white', CREW.heatherGreyWhite, ['archive-24-crew-grey-white.jpg'], 'womens'),
+  crew(20, 'charcoal-pink', CREW.charcoalPink, ['archive-25-crew-charcoal-pink.jpg'], 'womens'),
+  crew(21, 'red-white', CREW.redWhite, ['archive-26-crew-red-white.jpg'], 'womens'),
+  crew(22, 'charcoal-black', CREW.charcoalBlack, ['archive-27-crew-charcoal-black.jpg'], 'womens'),
+  crew(23, 'red-black', CREW.redBlack, ['archive-28-crew-red-black.jpg'], 'womens'),
 ]

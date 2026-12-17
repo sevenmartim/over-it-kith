@@ -2,6 +2,7 @@
 import { lookbookLooks } from '../../data/collections'
 import { isArchive, isListingPrimary, productBySlug, products, siblingForColor, type Category, type Product, type ProductColor } from '../../data/products'
 import { assetUrl } from '../../utils/assetUrl'
+import { imageFitsView, productAllowedInView, viewImagesOrFallback, VIEW_EDITORIAL, type GenderView } from '../../data/modelGender'
 
 /* ───────────────────────── Gallery ───────────────────────── */
 
@@ -14,14 +15,10 @@ export interface GalleryImage {
 
 /** Real OVER IT brand campaign frames — used for the brand line so galleries stay on-brand. */
 const BRAND_EDITORIAL = {
-  apparel: [
-    assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
-    assetUrl('/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg'),
-    assetUrl('/images/overit-brand/built-from-nothing-tee-studio.jpg'),
-    assetUrl('/images/overit-brand/eye-box-tee-cream-seated.jpg'),
-    assetUrl('/images/overit-brand/im-over-it-repeat-tee-concrete.jpg'),
-    assetUrl('/images/overit-brand/rugby-stripe-polo-chocolate.jpg'),
-  ],
+  /** Male-model campaign frames (also the default pool when no view is set). */
+  apparel: VIEW_EDITORIAL.mens,
+  /** Female-model campaign frames (all 'w' in modelGenderByImage) — used under ?view=womens. */
+  apparelWomens: VIEW_EDITORIAL.womens,
   home: [
     assetUrl('/images/overit-brand/ceramic-objects-interior.jpg'),
     assetUrl('/images/overit-brand/burgundy-stack-lamp-interior.jpg'),
@@ -30,8 +27,9 @@ const BRAND_EDITORIAL = {
   ],
 }
 
-function editorialPoolFor(product: Product): string[] {
-  return product.category === 'home' || product.category === 'books' ? BRAND_EDITORIAL.home : BRAND_EDITORIAL.apparel
+function editorialPoolFor(product: Product, view?: GenderView): string[] {
+  if (product.category === 'home' || product.category === 'books') return BRAND_EDITORIAL.home
+  return view === 'womens' ? BRAND_EDITORIAL.apparelWomens : BRAND_EDITORIAL.apparel
 }
 
 function hash(s: string): number {
@@ -41,8 +39,12 @@ function hash(s: string): number {
 }
 
 /** Product shots first, followed by one or two editorial frames (deterministic per product). */
-export function galleryFor(product: Product): GalleryImage[] {
-  const shots: GalleryImage[] = product.images.map((src, i) => ({
+export function galleryFor(product: Product, view?: GenderView): GalleryImage[] {
+  // Gendered view (?view=mens|womens): drop model shots of the opposite gender. If nothing is
+  // left (piece opened out of context), use a view-appropriate brand frame — never the
+  // opposite-gender shots. No view → the full set, unchanged.
+  const own = viewImagesOrFallback(product, view)
+  const shots: GalleryImage[] = own.map((src, i) => ({
     src,
     alt: `${product.title} in ${product.color.name} — view ${i + 1}`,
     kind: src.includes('/editorial/') ? 'editorial' : 'product',
@@ -50,14 +52,14 @@ export function galleryFor(product: Product): GalleryImage[] {
   // Pilot pieces carry their own packshot + model shots; no unrelated campaign frames.
   if (product.group) return shots
   const look = lookFor(product)
-  const isDupe = (src: string) => product.images.includes(src)
+  const isDupe = (src: string) => product.images.includes(src) || own.includes(src)
   const candidates: string[] = []
   if (look) candidates.push(look.image)
   const h = hash(product.slug)
-  const pool = editorialPoolFor(product)
+  const pool = editorialPoolFor(product, view)
   for (let i = 0; i < pool.length; i++) candidates.push(pool[(h + i) % pool.length])
   const editorial = [...new Set(candidates)]
-    .filter((src) => !isDupe(src))
+    .filter((src) => !isDupe(src) && imageFitsView(src, view))
     .slice(0, 2)
     .map((src, i) => ({ src, alt: `${product.title} styled — OVER IT editorial ${i + 1}`, kind: 'editorial' as const }))
   return [...shots, ...editorial]
@@ -259,11 +261,13 @@ const COMPLEMENTS: Record<Category, Category[]> = {
  * Uses a curated lookbook look when the product belongs to one, otherwise builds
  * a look from complementary categories within the same gender.
  */
-export function completeTheLook(product: Product, count = 3): { image: string; title: string; items: Product[] } {
-  const look = lookFor(product)
+export function completeTheLook(product: Product, count = 3, view?: GenderView): { image: string; title: string; items: Product[] } {
+  const found = lookFor(product)
+  // Under a gendered view, skip a curated look whose frame shows the opposite gender.
+  const look = found && imageFitsView(found.image, view) ? found : undefined
   const picked: Product[] = []
   const take = (p: Product | undefined) => {
-    if (p && p.id !== product.id && !picked.some((x) => x.id === p.id)) picked.push(p)
+    if (p && p.id !== product.id && !picked.some((x) => x.id === p.id) && productAllowedInView(p, view)) picked.push(p)
   }
   look?.products.forEach((slug) => take(productBySlug(slug)))
 
@@ -282,17 +286,21 @@ export function completeTheLook(product: Product, count = 3): { image: string; t
     if (picked.length >= count) break
     if (isListingPrimary(p) && p.category !== product.category && sameShelf(p) && genderOk(p)) take(p)
   }
-  const pool = editorialPoolFor(product)
+  // Frame: curated look image when it fits the view, otherwise the view's editorial pool
+  // (deterministic by hash). Under a view, never fall back to opposite-gender frames.
+  const all = editorialPoolFor(product, view)
+  const fitting = all.filter((src) => imageFitsView(src, view))
+  const pool = view ? (fitting.length ? fitting : VIEW_EDITORIAL[view]) : all
   const image = look?.image ?? pool[(h >>> 2) % pool.length]
   return { image, title: look?.title ?? 'The Look', items: picked.slice(0, count) }
 }
 
-export function relatedFor(product: Product, count = 4): Product[] {
+export function relatedFor(product: Product, count = 4, view?: GenderView): Product[] {
   // Current products never recommend archive pieces (no prominence); archive PDPs may.
   const pool = isArchive(product) ? products : products.filter((p) => !isArchive(p))
   return pool
     // One card per piece, and never the current piece's own colourways (those live in the swatches).
-    .filter((p) => isListingPrimary(p) && !(product.group && p.group === product.group))
+    .filter((p) => isListingPrimary(p) && !(product.group && p.group === product.group) && productAllowedInView(p, view))
     .filter((p) => p.id !== product.id && (p.category === product.category || p.tags.some((t) => product.tags.includes(t))))
     .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
     .slice(0, count)

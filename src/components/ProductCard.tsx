@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import type { Product } from '../data/products'
+import type { GenderView } from '../data/modelGender'
 import { useStore } from '../context/StoreContext'
 import { useAnnounce } from '../features/a11y'
 import WishlistButton from '../features/account/WishlistButton'
@@ -10,6 +11,8 @@ interface Props {
   sizes?: 'sm' | 'lg'
   priority?: boolean
   className?: string
+  /** Gendered listing view (Mens / Womens) — see EnhancedProductCard#view. */
+  view?: GenderView
 }
 
 /**
@@ -18,7 +21,7 @@ interface Props {
  * (hover-only, top-right, no box — the tile is chrome-free at rest).
  * Quick add opens the bag drawer, Kith-style. Every grid that renders <ProductCard> picks this up.
  */
-export default function ProductCard({ product, priority, className }: Props) {
+export default function ProductCard({ product, priority, className, view }: Props) {
   const { openOverlay } = useStore()
   const announce = useAnnounce()
   const onAdded = useCallback(
@@ -34,6 +37,7 @@ export default function ProductCard({ product, priority, className }: Props) {
       priority={priority}
       onAdded={onAdded}
       className={className}
+      view={view}
       imageOverlay={<WishlistButton productId={product.id} variant="overlay" className="absolute top-2 right-2 z-10 opacity-0 md:group-hover/card:opacity-100 focus-visible:opacity-100" />}
     />
   )

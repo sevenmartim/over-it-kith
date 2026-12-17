@@ -1,4 +1,5 @@
 import { categoryLabels, collapseGroups, type Category, type Product, type ProductColor } from '../../data/products'
+import { organicOrder } from '../../data/merchandising'
 
 /* ------------------------------------------------------------------ */
 /* Types & constants                                                   */
@@ -83,7 +84,8 @@ export function sortProducts(list: Product[], sort: SortId): Product[] {
     case 'newest':
       return [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     default:
-      return list
+      // 'featured': organic pilot/brand mix, archive last (see data/merchandising).
+      return organicOrder(list)
   }
 }
 

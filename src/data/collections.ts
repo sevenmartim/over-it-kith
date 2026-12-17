@@ -1,5 +1,6 @@
 import { isListingPrimary, products, type Product } from './products'
 import { assetUrl } from '../utils/assetUrl'
+import { fitsView, type GenderView } from './modelGender'
 
 export interface Collection {
   slug: string
@@ -9,6 +10,8 @@ export interface Collection {
   /** object-position for the header image (brand photography is square). */
   heroPosition?: string
   editorial?: boolean
+  /** Gendered edit: cards/PDP only show images that suit this view (see data/modelGender). */
+  genderView?: GenderView
   filter: (p: Product) => boolean
 }
 
@@ -26,7 +29,8 @@ export const collections: Collection[] = [
     description: 'Heavyweight tees, washed fleece, leather and denim from the OVER IT studio.',
     heroImage: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
     heroPosition: '50% 30%',
-    filter: (p) => isApparel(p) && (p.gender === 'mens' || p.gender === 'unisex'),
+    genderView: 'mens',
+    filter: (p) => isApparel(p) && (p.gender === 'mens' || p.gender === 'unisex') && fitsView(p, 'mens'),
   },
   {
     slug: 'womens',
@@ -34,7 +38,8 @@ export const collections: Collection[] = [
     description: 'Oversized fleece, graphic tees and soft layers — cut to be borrowed and kept.',
     heroImage: assetUrl('/images/overit-brand/over-it-crewneck-ecru.jpg'),
     heroPosition: '50% 45%',
-    filter: (p) => isApparel(p) && (p.gender === 'womens' || p.gender === 'unisex'),
+    genderView: 'womens',
+    filter: (p) => isApparel(p) && (p.gender === 'womens' || p.gender === 'unisex') && fitsView(p, 'womens'),
   },
   {
     slug: 'over-it-core',

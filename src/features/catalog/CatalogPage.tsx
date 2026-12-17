@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ProductCard from '../../components/ProductCard'
 import { ChevronDown } from '../../components/Icons'
 import type { Product } from '../../data/products'
+import { organicOrder } from '../../data/merchandising'
 import { CATALOG_SECTIONS, catalog, type CatalogSectionId } from './catalog'
 
 type Sort = 'featured' | 'price-asc' | 'price-desc' | 'newest'
@@ -52,6 +53,7 @@ export default function CatalogPage({
     if (sort === 'price-asc') list.sort((a, b) => a.price - b.price)
     else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price)
     else if (sort === 'newest') list.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    else return organicOrder(list)
     return list
   }, [products, section, sort])
 

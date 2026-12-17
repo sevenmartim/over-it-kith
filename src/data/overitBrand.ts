@@ -87,7 +87,7 @@ const seeds: Seed[] = [
     fabric: '100% cotton oxford, fine pinstripe. Machine wash cold, hang dry.',
   },
   {
-    slug: 'over-it-canvas-field-backpack-olive', title: 'OVER IT Canvas Field Backpack', price: 295, category: 'accessories', subcategory: 'bags', gender: 'unisex',
+    slug: 'over-it-canvas-field-backpack-olive', title: 'OVER IT Canvas Field Backpack', price: 295, category: 'accessories', subcategory: 'bags', gender: 'mens',
     color: C.olive, sizes: OS,
     images: [assetUrl('/images/overit-brand/canvas-field-backpack-olive.jpg')],
     tags: ['new', 'over-it-core'], createdAt: '2026-12-18',
@@ -98,7 +98,7 @@ const seeds: Seed[] = [
 
   // ——— TEES
   {
-    slug: 'im-over-it-heavyweight-tee-cream', title: "I'm Over It Heavyweight Tee", price: 65, category: 'tees', gender: 'unisex',
+    slug: 'im-over-it-heavyweight-tee-cream', title: "I'm Over It Heavyweight Tee", price: 65, category: 'tees', gender: 'mens',
     color: C.cream, colors: [C.cream, C.black], sizes: APPAREL,
     images: [assetUrl('/images/overit-brand/im-over-it-tee-cream-sofa.jpg')],
     tags: ['new', 'best-seller', 'over-it-core', 'winter-2026'], createdAt: '2026-12-17',
@@ -106,7 +106,7 @@ const seeds: Seed[] = [
     details: TEE_DETAILS, fabric: TEE_FABRIC,
   },
   {
-    slug: 'im-over-it-heavyweight-tee-black', title: "I'm Over It Heavyweight Tee", price: 65, category: 'tees', gender: 'unisex',
+    slug: 'im-over-it-heavyweight-tee-black', title: "I'm Over It Heavyweight Tee", price: 65, category: 'tees', gender: 'mens',
     color: C.black, colors: [C.cream, C.black], sizes: APPAREL,
     images: [assetUrl('/images/overit-brand/im-over-it-tee-black-back.jpg')],
     tags: ['new', 'best-seller', 'over-it-core'], createdAt: '2026-12-17',
@@ -122,7 +122,7 @@ const seeds: Seed[] = [
     details: TEE_DETAILS, fabric: TEE_FABRIC,
   },
   {
-    slug: 'eye-box-logo-tee-cream', title: 'Eye Box Logo Tee', price: 60, category: 'tees', gender: 'unisex',
+    slug: 'eye-box-logo-tee-cream', title: 'Eye Box Logo Tee', price: 60, category: 'tees', gender: 'mens',
     color: C.cream, sizes: APPAREL,
     images: [assetUrl('/images/overit-brand/eye-box-tee-cream.jpg'), assetUrl('/images/overit-brand/eye-box-tee-cream-seated.jpg')],
     tags: ['new', 'best-seller', 'over-it-core', 'essentials'], createdAt: '2026-12-16',
@@ -188,7 +188,7 @@ const seeds: Seed[] = [
 
   // ——— HOODIES & SWEATS
   {
-    slug: 'im-over-it-hoodie-ecru', title: "I'm Over It Hoodie", price: 145, category: 'hoodies', gender: 'unisex',
+    slug: 'im-over-it-hoodie-ecru', title: "I'm Over It Hoodie", price: 145, category: 'hoodies', gender: 'mens',
     color: C.ecru, colors: [C.ecru, C.washedBurgundy], sizes: APPAREL,
     images: [assetUrl('/images/overit-brand/im-over-it-hoodie-ecru-street.jpg')],
     tags: ['new', 'best-seller', 'over-it-core', 'winter-2026'], createdAt: '2026-12-17',
@@ -196,7 +196,7 @@ const seeds: Seed[] = [
     details: ['Oversized fit with dropped shoulders', 'Double-layer hood', 'Kangaroo pocket', 'Embroidered eye at left sleeve'], fabric: FLEECE,
   },
   {
-    slug: 'im-over-it-hoodie-burgundy', title: "I'm Over It Hoodie", price: 145, category: 'hoodies', gender: 'unisex',
+    slug: 'im-over-it-hoodie-burgundy', title: "I'm Over It Hoodie", price: 145, category: 'hoodies', gender: 'mens',
     color: C.washedBurgundy, colors: [C.ecru, C.washedBurgundy], sizes: APPAREL,
     images: [assetUrl('/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg'), assetUrl('/images/overit-brand/hoodie-burgundy-studio.jpg')],
     tags: ['new', 'best-seller', 'over-it-core', 'winter-2026'], createdAt: '2026-12-17',
@@ -222,7 +222,7 @@ const seeds: Seed[] = [
 
   // ——— KNIT / SHIRTS / OUTERWEAR
   {
-    slug: 'eye-intarsia-knit-sweater-ecru', title: 'Eye Intarsia Knit Sweater', price: 195, category: 'knitwear', gender: 'unisex',
+    slug: 'eye-intarsia-knit-sweater-ecru', title: 'Eye Intarsia Knit Sweater', price: 195, category: 'knitwear', gender: 'mens',
     color: C.ecru, sizes: APPAREL,
     images: [assetUrl('/images/overit-brand/eye-knit-sweater-ecru.jpg')],
     tags: ['new', 'winter-2026', 'over-it-core', 'best-seller'], createdAt: '2026-12-17',
@@ -260,7 +260,7 @@ const seeds: Seed[] = [
     fabric: '100% cotton Japanese selvedge denim, 14oz. Wash cold inside out, hang dry.',
   },
   {
-    slug: 'wide-leg-vintage-denim-light', title: 'Wide-Leg Vintage Denim', price: 185, category: 'pants', gender: 'unisex',
+    slug: 'wide-leg-vintage-denim-light', title: 'Wide-Leg Vintage Denim', price: 185, category: 'pants', gender: 'mens',
     color: C.vintageBlue, sizes: WAIST,
     images: [assetUrl('/images/overit-brand/wide-leg-vintage-denim-back.jpg'), assetUrl('/images/overit-brand/denim-jeans-eye-patch-detail.jpg')],
     tags: ['new', 'over-it-core', 'winter-2026'], createdAt: '2026-12-14',

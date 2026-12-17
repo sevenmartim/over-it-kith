@@ -3,9 +3,9 @@ import { BagLineIcon } from '../components/Icons'
 import AmbientVideo from '../components/AmbientVideo'
 import ProductCard from '../components/ProductCard'
 import { productsIn } from '../data/collections'
-import { overitBrandProducts } from '../data/overitBrand'
 import { overitClips } from '../data/overitVideos'
-import type { Product } from '../data/products'
+import { organicOrder } from '../data/merchandising'
+import { isListingPrimary, products, type Product } from '../data/products'
 import { HomeSeo } from '../features/a11y'
 import ProductRail from '../features/carousel/ProductRail'
 import KithHeroCarousel, { type KithHeroSlide } from '../features/hero/KithHeroCarousel'
@@ -21,8 +21,17 @@ import { assetUrl } from '../utils/assetUrl'
 const byNewest = (list: Product[]) => [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 const renderCard = (p: Product, i: number) => <ProductCard product={p} priority={i < 5} />
 
-/** Real OVER IT apparel (brand photography) — leads the homepage. */
-const brandApparel = byNewest(overitBrandProducts.filter((p) => p.category !== 'home' && p.category !== 'books'))
+/**
+ * New Arrivals: every new apparel + accessories piece (pilot Winter 2026 + signature brand), one card
+ * per piece, in the organic merchandising order — pilot pieces lead in number, mixed with brand.
+ * Home, books and the archive never appear on homepage rails.
+ */
+const isShopRail = (p: Product) => p.category !== 'home' && p.category !== 'books' && !p.tags.includes('archive') && isListingPrimary(p)
+const newArrivals = organicOrder(products.filter((p) => isShopRail(p) && p.tags.includes('new'))).slice(0, 16)
+
+/** Winter 2026: 16 more pilot pieces that are not already in the New Arrivals rail. */
+const inNewArrivals = new Set(newArrivals.map((p) => p.id))
+const winterCollection = organicOrder(products.filter((p) => isShopRail(p) && p.tags.includes('pilot') && !inNewArrivals.has(p.id))).slice(0, 16)
 
 /*
  * Brand photography is 1024×1024. Focal points keep faces / back prints in frame for the 2:1 desktop
@@ -162,7 +171,8 @@ export default function Home() {
       <HomeSeo />
 
       <KithHeroCarousel slides={openingSlides} headingLevel="h1" priority label="Featured campaigns" />
-      <ProductRail variant="kith" title="New Arrivals" products={brandApparel.slice(0, 12)} shopAllHref="/collections/new" renderCard={renderCard} />
+      <ProductRail variant="kith" title="New Arrivals" products={newArrivals} shopAllHref="/collections/new" renderCard={renderCard} />
+      <ProductRail variant="kith" title="Winter 2026: The New Collection" products={winterCollection} shopAllHref="/collections/new" renderCard={renderCard} />
 
       <HomeWatchShowcase />
 

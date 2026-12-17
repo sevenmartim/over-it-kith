@@ -6,6 +6,7 @@ import { useStore } from '../../context/StoreContext'
 import type { Product } from '../../data/products'
 import { completeTheLook } from './pdpData'
 import { assetUrl } from '../../utils/assetUrl'
+import { primaryImageForView, type GenderView } from '../../data/modelGender'
 
 export interface CompleteTheLookProps {
   product: Product
@@ -14,6 +15,8 @@ export interface CompleteTheLookProps {
   image?: string
   /** Number of pieces to suggest (default 3) */
   count?: number
+  /** Gendered view (?view=mens|womens): recommend only suitable pieces/images. */
+  view?: GenderView
   className?: string
 }
 
@@ -29,9 +32,9 @@ const initial = (items: Product[]): Record<string, RowState> =>
  * "Complete the Look": editorial frame + complementary pieces, each with an inline
  * size picker, and a single "Add Look to Bag" action for the checked pieces.
  */
-export default function CompleteTheLook({ product, items: itemsProp, image: imageProp, count = 3, className = '' }: CompleteTheLookProps) {
+export default function CompleteTheLook({ product, items: itemsProp, image: imageProp, count = 3, view, className = '' }: CompleteTheLookProps) {
   const { addToCart, openOverlay, formatPrice } = useStore()
-  const look = useMemo(() => completeTheLook(product, count), [product, count])
+  const look = useMemo(() => completeTheLook(product, count, view), [product, count, view])
   const items = itemsProp ?? look.items
   const image = imageProp ?? look.image
   const [rows, setRows] = useState<Record<string, RowState>>(() => initial(items))
@@ -104,16 +107,16 @@ export default function CompleteTheLook({ product, items: itemsProp, image: imag
                   >
                     {row.checked ? <CheckIcon width={12} height={12} /> : null}
                   </button>
-                  <Link to={`/products/${p.slug}`} className="shrink-0 w-[84px] md:w-[112px] aspect-[4/5] bg-white overflow-hidden group">
+                  <Link to={view ? `/products/${p.slug}?view=${view}` : `/products/${p.slug}`} className="shrink-0 w-[84px] md:w-[112px] aspect-[4/5] bg-white overflow-hidden group">
                     <img
-                      src={assetUrl(p.images[0])}
+                      src={assetUrl(primaryImageForView(p, view))}
                       alt={`${p.title} — ${p.color.name}`}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     />
                   </Link>
                   <div className={`flex-1 min-w-0 flex flex-col transition-opacity ${row.checked ? '' : 'opacity-50'}`}>
-                    <Link to={`/products/${p.slug}`} className="text-[13px] font-medium leading-snug hover:underline underline-offset-4">
+                    <Link to={view ? `/products/${p.slug}?view=${view}` : `/products/${p.slug}`} className="text-[13px] font-medium leading-snug hover:underline underline-offset-4">
                       {p.title}
                     </Link>
                     <p className="text-[12px] text-muted mt-0.5">{p.color.name}</p>

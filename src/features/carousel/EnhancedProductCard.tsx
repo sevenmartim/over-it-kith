@@ -11,6 +11,7 @@ import { useQuickAdd } from './useQuickAdd'
 import type { AddToCartHandler } from './types'
 import { assetUrl } from '../../utils/assetUrl'
 import { productImageFit } from '../../utils/productImage'
+import { fitsView, imagesForView, type GenderView } from '../../data/modelGender'
 
 export interface EnhancedProductCardProps {
   product: Product
@@ -37,6 +38,8 @@ export interface EnhancedProductCardProps {
   feedbackMs?: number
   /** Extra controls rendered over the image (e.g. a wishlist heart, top-right). */
   imageOverlay?: ReactNode
+  /** Gendered listing (Mens / Womens): only show images suited to this view and link to the PDP with `?view=`. */
+  view?: GenderView
   className?: string
 }
 
@@ -57,6 +60,7 @@ export default function EnhancedProductCard({
   showQuickAdd = true,
   feedbackMs = 1800,
   imageOverlay,
+  view,
   className = '',
 }: EnhancedProductCardProps) {
   const { addToCart } = useStore()
@@ -83,18 +87,18 @@ export default function EnhancedProductCard({
 
   const soldOut = soldOutSizes ?? current.soldOut ?? []
   const allSoldOut = current.sizes.length > 0 && current.sizes.every((s) => soldOut.includes(s))
-  const href = `/products/${current.slug}`
-  const [primary, secondary] = current.images
+  const href = view ? `/products/${current.slug}?view=${view}` : `/products/${current.slug}`
+  const [primary, secondary] = imagesForView(current, view)
 
   // Map each listed colorway to a real product; unresolved colors render as static chips.
   const colorMap = useMemo(() => {
     const m = new Map<string, Product>()
     for (const c of product.colors) {
       const p = resolveColor(product, c)
-      if (p) m.set(c.name, p)
+      if (p && (!view || fitsView(p, view))) m.set(c.name, p)
     }
     return m
-  }, [product, resolveColor])
+  }, [product, resolveColor, view])
 
   const selectColor = (c: ProductColor) => {
     const next = colorMap.get(c.name)
