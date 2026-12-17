@@ -1,1232 +1,868 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { assetUrl } from '../../utils/assetUrl'
-import { CapStructure, CreatorTiers, EngineFlywheel, ExpansionTrack, FundsDonut, GrowthCurve, HubConstellation, MilestoneTrack, ScenarioExplorer } from './charts'
+import {
+  CATEGORIES, CLOSING_POINTS, COLLECTION_PHOTOS, DISCLAIMER, FOUNDER_CV, FRONTS, HERO_KPIS, MODEL_BAR, MODEL_EXAMPLES,
+  NAV_GROUPS, PARTNER, QUADRANT_FOOTNOTE, RISKS, RTP_VIDEOS, SOURCES, TEAM, TERMS, THEMES,
+} from './data'
+import { prefersReducedMotion, useRevealSystem, useScrollProgress } from './motion'
+import {
+  AudienceBars, BeyondRings, BreakoutBars, CadenceBars, CapBar, CollabDots, CreatorTiers, CumulativeChart, ExpansionSteps, FundsDonut,
+  Funnel, GrowthCurve, HubNetwork, MarginWaterfall, MilestoneTrack, MoatRings, ScenarioSimulator, ScenarioTable, SeriesAChecklist,
+  UnitStacks, UnitTable,
+} from './schematics-data'
+import {
+  AssetsTree, Bookshelf, Compare, CreatorBenefits, CreatorMatrix, Flywheel, FounderSpine, Manifesto, ModelFlow, Phases, Quadrant, Spine,
+} from './schematics-story'
+import { Badge, Chapter, Count, Fold, Note, Ref, SlideHead, Star, scrollToId } from './ui'
 import './investors.css'
 
 /*
- * OVER IT — Relações com Investidores (/investors).
- * Every figure, name and claim below is taken from the Seed pitch deck brief
- * (over-it-brand-assets/investors/BRIEF.md). Portuguese copy and number formatting as in the deck.
+ * OVER IT — Apresentação a investidores · Seed (/investors), v3.
+ * Covers all 37 slides of the Seed deck (each chapter lists its slides in data-slides).
+ * Content: data.ts (verbatim). Motion: motion.ts (one shared scroll/rAF engine).
  */
 
+const CONTACT = '/pages/contact'
+const v = (o: Record<string, string | number>) => o as CSSProperties
 const IMG = {
-  hero: assetUrl('/images/investors/investors-hero-cover.jpg'),
-  founder: assetUrl('/images/investors/investors-founder-portrait.jpg'),
-  fashion: assetUrl('/images/investors/investors-fashion-first.jpg'),
-  leather: assetUrl('/images/investors/investors-leather-detail.jpg'),
-  book: assetUrl('/images/overit-brand/book-open-coffee-table.jpg'),
-  lamp: assetUrl('/images/overit-brand/ceramic-eye-table-lamp.jpg'),
+  founder: '/images/investors/investors-founder-portrait.jpg',
+  fashion: '/images/investors/investors-fashion-first.jpg',
+  cover: '/images/investors/investors-hero-cover.jpg',
+  book: '/images/nowness/oi-coffee-table-book-portrait.jpg',
+  lamp: '/images/nowness/oi-ceramic-lamp-sideboard.jpg',
+  closing: '/images/nowness/oi-cream-tee-recording-studio.jpg',
 }
+const clip = (n: number) => ({ src: assetUrl(`/videos/overit/clip-0${n}.mp4`), poster: assetUrl(`/videos/overit/clip-0${n}-poster.jpg`) })
 
-const NAV = [
-  { id: 'numeros', label: 'Números-chave' },
-  { id: 'visao', label: 'Visão' },
-  { id: 'estrategia', label: 'Estratégia' },
-  { id: 'modelo', label: 'Modelo' },
-  { id: 'financeiros', label: 'Financeiros' },
-  { id: 'roadmap', label: 'Roadmap' },
-  { id: 'ronda', label: 'Ronda' },
-  { id: 'fundador', label: 'Fundador' },
-  { id: 'contacto', label: 'Contacto' },
-]
-
-/* ——— helpers ——— */
-
-function scrollToId(id: string) {
-  const el = document.getElementById(id)
-  if (!el) return
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  history.replaceState(history.state, '', `#${id}`)
-}
-
-function Anchor({ to, className, children }: { to: string; className?: string; children: ReactNode }) {
-  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    scrollToId(to)
+/* ——— cinema video ———
+ * The clip is fetched once, whole, when it nears the viewport (no half-streamed requests left
+ * dangling when a paused <video> is scrolled away), then played from a blob URL while on screen.
+ * Reduced motion: never loaded, the poster frame stays. */
+const clipCache = new Map<string, Promise<string>>()
+function loadClip(src: string) {
+  let p = clipCache.get(src)
+  if (!p) {
+    p = fetch(src)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then((b) => URL.createObjectURL(b))
+      .catch(() => src)
+    clipCache.set(src, p)
   }
-  return (
-    <a href={`#${to}`} className={className} onClick={onClick}>
-      {children}
-    </a>
-  )
+  return p
 }
 
-function Head({ label, title, children }: { label: string; title: ReactNode; children?: ReactNode }) {
-  return (
-    <header className="ir-head">
-      <div>
-        <p className="ir-label">{label}</p>
-        <h2 className="ir-h2 ir-serif">{title}</h2>
-      </div>
-      {children ? <div className="ir-p">{children}</div> : null}
-    </header>
-  )
+function Cine({ n, className = '' }: { n: number; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const c = clip(n)
+  const [src, setSrc] = useState<string | undefined>(undefined)
+  const visible = useRef(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || prefersReducedMotion()) return
+    let alive = true
+    const ob = new IntersectionObserver(
+      ([e]) => {
+        visible.current = e.isIntersecting
+        if (e.isIntersecting) {
+          void loadClip(c.src).then((u) => {
+            if (alive) setSrc(u)
+          })
+          if (el.src) el.play().catch(() => undefined)
+        } else if (!el.paused) el.pause()
+      },
+      { rootMargin: '40% 0px' },
+    )
+    ob.observe(el)
+    return () => {
+      alive = false
+      ob.disconnect()
+    }
+  }, [c.src])
+  useEffect(() => {
+    if (src && visible.current) ref.current?.play().catch(() => undefined)
+  }, [src])
+  return <video ref={ref} className={`ir-cine ${className}`} src={src} poster={c.poster} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
 }
 
-function BlockHead({ label, title, aside }: { label: string; title: ReactNode; aside?: ReactNode }) {
+/* ——— Full-bleed interlude: scale-on-scroll media + pull-quote from the deck ——— */
+function Interlude({ n, img, quote, cite, slides }: { n?: number; img?: string; quote: ReactNode; cite: string; slides: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useScrollProgress(ref, 'through')
   return (
-    <div className="ir-block-head">
-      <div>
-        <p className="ir-label">{label}</p>
-        <h3 className="ir-h3 ir-serif">{title}</h3>
-      </div>
-      {aside}
+    <div ref={ref} className="ir-inter" data-slides={slides} role="presentation">
+      <div className="ir-inter-media">{n ? <Cine n={n} /> : <img src={assetUrl(img ?? '')} alt="" loading="lazy" />}</div>
+      <blockquote className="ir-inter-q ir-wrap">
+        <p data-reveal>{quote}</p>
+        <cite data-reveal>{cite}</cite>
+      </blockquote>
     </div>
   )
 }
 
-interface BarRow {
-  label: ReactNode
-  sub?: ReactNode
-  value: number
-  display: string
-  soft?: boolean
+/* ——— sticky chapter bar: deck sections, live tracking, progress hairline ——— */
+function ChapterBar() {
+  const [active, setActive] = useState<string>('visao')
+  const listRef = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    const chapters = Array.from(document.querySelectorAll<HTMLElement>('.ir3 [data-nav]'))
+    const ob = new IntersectionObserver(
+      (es) => {
+        for (const e of es) if (e.isIntersecting) setActive((e.target as HTMLElement).dataset.nav ?? 'visao')
+      },
+      { rootMargin: '-45% 0px -54% 0px' },
+    )
+    chapters.forEach((c) => ob.observe(c))
+    return () => ob.disconnect()
+  }, [])
+  // Edge fades: data-fl / data-fr only while there is more content in that direction.
+  useEffect(() => {
+    const ul = listRef.current
+    if (!ul) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const max = ul.scrollWidth - ul.clientWidth
+      ul.toggleAttribute('data-fl', max > 1 && ul.scrollLeft > 1)
+      ul.toggleAttribute('data-fr', max > 1 && ul.scrollLeft < max - 1)
+    }
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    ul.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on, { passive: true })
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(on) : null
+    ro?.observe(ul)
+    return () => {
+      cancelAnimationFrame(raf)
+      ul.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+      ro?.disconnect()
+    }
+  }, [])
+  // Keep the active chapter fully in view — scrolls the nav strip only (never the window).
+  useEffect(() => {
+    const ul = listRef.current
+    const a = ul?.querySelector<HTMLElement>(`[data-group="${active}"]`)
+    if (!ul || !a) return
+    const max = ul.scrollWidth - ul.clientWidth
+    if (max <= 1) return
+    const ur = ul.getBoundingClientRect()
+    const ar = a.getBoundingClientRect()
+    const target = ul.scrollLeft + (ar.left - ur.left) - (ul.clientWidth - ar.width) / 2
+    ul.scrollTo({ left: Math.max(0, Math.min(max, Math.round(target))), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  }, [active])
+  const go = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault()
+    scrollToId(id)
+  }
+  const first: Record<string, string> = { visao: 'fundador', oportunidade: 'quadrante', motor: 'moda', economia: 'primeiro-ano', escala: 'hubs', investimento: 'equipa', anexos: 'anexos' }
+  return (
+    <nav className="ir-bar" aria-label="Capítulos da apresentação">
+      <div className="ir-bar-in">
+        <a href="#abertura" className="ir-bar-brand" onClick={(e) => go(e, 'abertura')}>
+          OVER IT <span>· Seed</span>
+        </a>
+        <ul ref={listRef}>
+          {NAV_GROUPS.map((g) => (
+            <li key={g.id}>
+              <a href={`#${first[g.id]}`} data-group={g.id} aria-current={active === g.id ? 'true' : undefined} className={active === g.id ? 'is-on' : ''} onClick={(e) => go(e, first[g.id])}>
+                <span className="ir-bar-n">{g.n}</span>
+                {g.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Link to={CONTACT} className="ir-bar-cta">
+          Contactar
+        </Link>
+      </div>
+      <span className="ir-bar-progress" aria-hidden="true" />
+    </nav>
+  )
 }
 
-/** Minimal inline-SVG horizontal bars; labels are the deck's own strings. */
-function Bars({ rows, max, label }: { rows: BarRow[]; max?: number; label: string }) {
-  const m = max ?? Math.max(...rows.map((r) => r.value))
+function Photo({ src, alt, cap, className = '' }: { src: string; alt: string; cap?: string; className?: string }) {
   return (
-    <figure className="ir-bars" aria-label={label}>
-      {rows.map((r, i) => {
-        const pct = Math.max(0.6, (r.value / m) * 100)
-        return (
-          <div className="ir-bars-row" key={i}>
-            <div className="ir-bars-top">
-              <span>
-                {r.label}
-                {r.sub ? <span className="ir-bars-sub">{r.sub}</span> : null}
-              </span>
-              <span>{r.display}</span>
-            </div>
-            <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
-              <rect className="track" x="0" y="0" width="100" height="10" />
-              <rect className={r.soft ? 'val val--soft' : 'val'} x="0" y="0" width={pct} height="10">
-                <title>{r.display}</title>
-              </rect>
-            </svg>
-          </div>
-        )
-      })}
+    <figure className={`ir-photo ${className}`} data-reveal>
+      <img src={assetUrl(src)} alt={alt} loading="lazy" />
+      {cap ? <figcaption>{cap}</figcaption> : null}
     </figure>
   )
 }
 
-function Table({ children, min = true, stack = false }: { children: ReactNode; min?: boolean; stack?: boolean }) {
-  return (
-    <div className="ir-tablewrap" role="region" tabIndex={0} aria-label="Tabela">
-      <table className={`ir-table${min ? ' ir-table--min' : ''}${stack ? ' ir-table--stack' : ''}`}>{children}</table>
-    </div>
-  )
-}
-
-/* ——— data (deck) ——— */
-
-const KEY_FIGURES = [
-  { n: '104', t: 'colaborações no primeiro ano', s: 'Dois lançamentos por semana' },
-  { n: '1.825', t: 'teto anual de colaborações', s: 'a partir do 6.º ano (5/dia)' },
-  { n: '5,98 M€', t: 'faturação do 1.º ano', s: 'cenário base · simulação antes de impostos' },
-  { n: '30,4%', t: 'margem de contribuição', s: 'nos quatro cenários' },
-  { n: '≥50%', t: 'da receita de produto', s: 'vem da coleção própria OVER IT' },
-  { n: '600.000 €', t: 'ronda Seed por 40%', s: 'o fundador mantém 60%' },
-  { n: '1,5 M€', t: 'valorização post-money', s: '1.500.000 € · termos propostos' },
-  { n: '12 meses', t: 'para provar o modelo', s: 'horizonte da ronda Seed' },
-]
-
-const TIMELINE = [
-  ['2012', 'Cria a OVER IT aos 15 anos'],
-  ['2013', 'A entrevista na RTP torna-se viral [1]'],
-  ['2015', 'A marca para'],
-  ['2024', 'Um reel leva a história a mais de 1 M de pessoas'],
-  ['2026', 'Relançamento como marca criativa global'],
-]
-
-const BENCHMARKS = [
-  ['Nude Project', '≈26 M€', '2023', '2 fundadores + comunidade', 'Marca própria'],
-  ['Michael Jordan × Nike', '7,03 mil M$', 'AF2026', '1 atleta', 'Marca da Nike'],
-  ['Kanye West × adidas', '1,2+ mil M€', '2022', '1 artista', 'Marca da adidas'],
-  ['Fanatics', '8,1 mil M$', '2024', 'Ligas e equipas', 'Marcas licenciadas'],
-]
-
-const PHASES = [
-  { f: 'Fase I', t: 'Prova de conceito', d: 'Validar o modelo de negócio', v: '5–15 M€' },
-  { f: 'Fase II', t: 'Expansão global', d: 'Escalar a infraestrutura criativa', v: '100 M€+' },
-  { f: 'Fase III', t: 'Ambição de longo prazo', d: 'Construir uma marca global de consumo cultural', v: '1.000 M€+', note: 'ambição, não previsão' },
-]
-
-const WHY = [
-  ['01', 'Zero investimento inicial', 'A OVER IT financia produto, produção e lançamento.'],
-  ['02', 'Total liberdade criativa', 'A direção criativa aprova cada projeto.'],
-  ['03', 'Um documentário original', 'Um filme sobre a sua história e processo.'],
-  ['04', 'Royalties por cada unidade', 'Ganho real, alinhado com as vendas. +10% de royalties por referenciação (ex.: 3 × 30.000 € de royalties = 9.000 €).'],
-]
-
-const FIVE_ASSETS = [
-  ['1', 'Documentário original', '1 por colaboração'],
-  ['2', 'Dezenas de conteúdos digitais', '10 reels e Shorts · 5 peças de fotografia e grafismo · 3 posts collab · 10 stories'],
-  ['3', 'Livro individual', ''],
-  ['4', 'Edição coletiva', 'Livro de mesa · mínimo de 2.500 · 60 € PVP'],
-  ['5', 'Coleção de vestuário', 'Casacos, sweatshirts, t-shirts'],
-]
-
-const AUDIENCE = [
-  ['Documentários originais', '104'],
-  ['Reels, TikToks e Shorts', '1.040'],
-  ['Stories de lançamento', '1.040'],
-  ['Fotografia e grafismo', '520'],
-  ['Posts colaborativos', '312'],
-]
-
-const MOATS = [
-  ['Processo', '1', 'processo: produto, conteúdo, distribuição e vendas internamente'],
-  ['Catálogo', '5.356', 'ligações de promoção cruzada num ano de lançamentos'],
-  ['Marca', '≥50%', 'da receita de produto vem da marca própria, não de licenças'],
-  ['Rede', '1 → 3', 'cada criador pode convidar mais três; ≤15% peso máximo de um único criador'],
-]
-
-const THEMES = [
-  'Literatura', 'Fashion Nosso', 'Underground Europeu', 'Movimento e Estilo de Vida', 'Berlim Industrial', 'O Regresso', 'Skate e Surf',
-  'Identidade Portuguesa', 'Pessoas', 'Cultura Alternativa', 'Liberdade de Expressão', 'Gerações Portuguesas', 'Empreendedorismo', 'Desportos',
-  'Berlim Underground', 'Comunidades Eletrónicas', 'Artes', 'Cidades e Países', 'Arte Contemporânea', 'Música', 'Portugal Criativo', 'Design',
-  'Cultura Lusófona', 'Fotógrafos',
-]
-
-const COLLAB_ECON = [
-  { p: 'Candeeiro de edição limitada', base: '1.000 unidades · 125 € PVP', rev: '101.626 €', fab: '25.000 €', cri: '30.000 €', mar: '46.626 €' },
-  { p: 'Livro de mesa', base: 'mínimo 2.500 exemplares · 60 € PVP', rev: '125.000 €', fab: '37.500 €', cri: '25.000 €', mar: '62.500 €' },
-  { p: 'Roupa de colaboração', base: 'mínimo 2.000 unidades · 50 € PVP · sweats, t-shirts, meias, chapéus', rev: '81.300 €', fab: '24.000 €', cri: '13.820 €', mar: '43.480 €' },
-]
-
-const BREAKOUT = [
-  ['Líderes de nicho', '400', '65', '1.341.500 €'],
-  ['Ícones culturais', '800', '26', '1.033.500 €'],
-  ['Estrelas', '2.000', '13', '1.221.000 €'],
-]
-
-const SCENARIOS: { s: string; v: number; rev: string; ebitda: string; m: string }[] = [
-  { s: 'Adverso¹', v: 2.99, rev: '2,99 M€', ebitda: '459 mil €', m: '15,3%' },
-  { s: 'Base', v: 5.98, rev: '5,98 M€', ebitda: '1,27 M€', m: '21,2%' },
-  { s: 'Aceleração', v: 11.96, rev: '11,96 M€', ebitda: '2,88 M€', m: '24,1%' },
-  { s: 'Excecional', v: 14.95, rev: '14,95 M€', ebitda: '3,64 M€', m: '24,4%' },
-]
-
-const FIVE_YEARS: { y: string; c: string; v: number; d: string }[] = [
-  { y: 'Ano 1', c: '104', v: 5.98, d: '5,98 M€' },
-  { y: 'Ano 2', c: '208', v: 11.96, d: '11,96 M€' },
-  { y: 'Ano 3', c: '416', v: 23.91, d: '23,91 M€' },
-  { y: 'Ano 4', c: '832', v: 47.83, d: '47,83 M€' },
-  { y: 'Ano 5', c: '1.664', v: 95.65, d: '95,65 M€' },
-]
-
-const TRAJECTORY: { y: string; v: number; d: string; r: string }[] = [
-  { y: 'Ano 1', v: 104, d: '104', r: '≈0,3/dia' },
-  { y: 'Ano 2', v: 208, d: '208', r: '≈0,6/dia' },
-  { y: 'Ano 3', v: 416, d: '416', r: '≈1,1/dia' },
-  { y: 'Ano 4', v: 832, d: '832', r: '≈2,3/dia' },
-  { y: 'Ano 5', v: 1664, d: '1.664', r: '≈4,6/dia' },
-  { y: 'Ano 6+', v: 1825, d: '1.825', r: '5/dia, teto' },
-]
-
-const UNIT = [
-  ['T-shirt', '50 €', '34,55 €', '12 €', '6,91 €', '45,3%'],
-  ['Sweatshirt', '65 €', '52,85 €', '22 €', '10,57 €', '38,4%'],
-  ['Casaco', '100 €', '81,30 €', '40 €', '16,26 €', '30,8%'],
-  ['Livro de mesa', '60 €', '50 €', '15 €', '10 €', '50,0%'],
-  ['Candeeiro', '125 €', '101,63 €', '25 €', '30 €', '45,9%'],
-]
-
-const MARGIN: { l: string; v: number; d: string; strong?: boolean }[] = [
-  { l: 'Fabrico e inbound', v: 41.1, d: '41,1%' },
-  { l: 'Royalties', v: 10.0, d: '10,0%' },
-  { l: 'Logística e distribuição', v: 8.0, d: '8,0%' },
-  { l: 'Publicidade paga (coleção própria)', v: 5.0, d: '5,0%' },
-  { l: 'Pagamentos', v: 3.0, d: '3,0%' },
-  { l: 'Devoluções e perdas', v: 2.0, d: '2,0%' },
-  { l: 'Comissões de referenciação', v: 0.5, d: '0,5%' },
-  { l: 'Margem de contribuição', v: 30.4, d: '30,4%', strong: true },
-]
-
-const KPIS = [
-  ['Escala', '104', 'colaborações'],
-  ['Finanças', '5–15 M€', 'intervalo de faturação da fase I'],
-  ['Marca', '≥50%', 'da coleção própria'],
-  ['Comunidade', '≥25%', 'clientes recorrentes'],
-]
-
-const TERMS = [
-  ['Investimento', '600.000 €', 'esta ronda'],
-  ['Participação', '40%', 'o fundador mantém 60%'],
-  ['Valorização post-money', '1.500.000 €', ''],
-  ['Valorização pre-money', '900.000 €', ''],
-  ['Horizonte', '12 meses', ''],
-]
-
-const RISKS = [
-  ['Dependência de personalidades', 'Mínimo de 50% da receita na coleção própria'],
-  ['Atraso na Série A', 'Crescimento financiado pelas vendas ou ronda intermédia'],
-  ['Custos de produção internacional', 'Agrupamento de deslocações e captação local'],
-  ['Baixa conversão de alcance em vendas', 'Medição por colaborador, produto e comunidade'],
-  ['Complexidade industrial', 'Desenvolvimento antecipado e fornecedores especializados'],
-  ['Insuficiência de tesouraria', 'Controlo semanal, reserva mínima e financiamento de produção'],
-  ['Dificuldade de contratação de criadores', 'Carteira alargada de nomes-alvo e programa de referenciação'],
-  ['Excesso de inventário', 'Tiragens faseadas e reposições orientadas pela procura'],
-  ['Complexidade editorial', 'Edições individuais ou coletivas e reaproveitamento das captações'],
-  ['Propriedade intelectual', 'Contratos e licenciamento de obras, arquivos e imagem'],
-  ['Dispersão da gestão', 'Liderança executiva dedicada e responsabilidades claras'],
-  ['Risco reputacional', 'Seleção criteriosa, cláusulas contratuais e diversificação'],
-  ['Saturação das audiências', 'Diversificação de nichos, mercados e disciplinas'],
-]
-
-const DOCS = [
-  ['01', 'Visão', 'visao'],
-  ['02', 'Oportunidade', 'oportunidade'],
-  ['03', 'Motor', 'motor'],
-  ['04', 'Economia', 'financeiros'],
-  ['05', 'Escala', 'escala'],
-  ['06', 'Investimento', 'ronda'],
-  ['A1', 'Anexo · Utilização dos fundos', 'fundos'],
-  ['A2', 'Anexo · Economia unitária', 'unitaria'],
-  ['A3', 'Anexo · Riscos', 'riscos'],
-  ['A4', 'Anexo · Fontes', 'fontes'],
-]
-
-const SOURCES = [
-  '[1] Correio da Manhã, 23 mai 2013',
-  '[2] NIKE FY2026 results, 30 jun 2026 (Jordan Brand 7.034 M$)',
-  '[3] adidas 2023 results (Yeezy 2022 1.200+ M€)',
-  '[4] Forbes España, 25 jan 2024 (Nude Project 26+ M€ em 2023)',
-  '[5] adidas terminates partnership with Ye, 25 out 2022',
-  '[6] Fanatics financiamento (700 M$ a 31 mil M$, dez 2022)',
-  '[7] Fanatics — Our history',
-  '[8] Sportico, 23 jan 2025 (Fanatics 8,1 mil M$ 2024)',
-]
-
-/* ——— page ——— */
-
 export default function InvestorsPage() {
-  const [active, setActive] = useState<string>('')
-  const barRef = useRef<HTMLUListElement>(null)
-  const { hash } = useLocation()
-
-  // Deep link to a section (/investors#ronda) once the page has rendered.
-  useEffect(() => {
-    const id = hash.replace(/^#/, '')
-    if (!id) return
-    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 60)
-    return () => window.clearTimeout(t)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  // Scroll-spy: the active tab is the last section (in NAV = page order) whose top has passed the sticky bar.
-  useEffect(() => {
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const line = 140
-      let current = ''
-      for (const n of NAV) {
-        const el = document.getElementById(n.id)
-        if (el && el.getBoundingClientRect().top <= line) current = n.id
-      }
-      // At the very bottom of the page, the last section wins even if its top cannot reach the line.
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = NAV[NAV.length - 1].id
-      setActive(current)
-    }
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (raf) window.cancelAnimationFrame(raf)
-    }
-  }, [])
-
-  // Keep the active tab visible inside the horizontally-scrolling bar (mobile).
-  useEffect(() => {
-    const ul = barRef.current
-    const a = ul?.querySelector<HTMLElement>(`a[href="#${active}"]`)
-    if (!ul || !a) return
-    const left = a.offsetLeft - ul.clientWidth / 2 + a.clientWidth / 2
-    ul.scrollTo({ left: Math.max(0, left), behavior: 'smooth' })
-  }, [active])
+  const root = useRef<HTMLDivElement>(null)
+  const hero = useRef<HTMLElement>(null)
+  useRevealSystem(root)
+  useScrollProgress(root, 'sticky', undefined, 0, '--page-p')
+  useScrollProgress(hero, 'exit', undefined, 64)
 
   return (
-    <div className="ir" id="top">
-      {/* ——— HERO ——— */}
-      <section className="ir-hero" aria-labelledby="ir-title">
-        <img src={IMG.hero} alt="" fetchPriority="high" />
-        <div className="ir-wrap ir-hero-inner">
-          <p className="ir-label">OVER IT · Relações com Investidores · Seed</p>
-          <h1 id="ir-title" className="ir-serif">Dare to be OVER IT.</h1>
-          <p className="ir-hero-thesis">Uma marca. Milhares de criadores. Milhões de histórias.</p>
-          <div className="ir-hero-figs">
-            <div>
-              <span className="ir-serif">104</span>
-              <span className="ir-cap">colaborações no primeiro ano</span>
-            </div>
-            <div>
-              <span className="ir-serif">1.825</span>
-              <span className="ir-cap">teto anual a partir do 6.º ano</span>
-            </div>
-            <div>
-              <span className="ir-serif">12 meses</span>
-              <span className="ir-cap">para provar o modelo</span>
-            </div>
-          </div>
-          <div className="ir-ctas">
-            <Anchor to="numeros" className="ir-btn ir-btn--light">Ver números-chave</Anchor>
-            <Anchor to="ronda" className="ir-btn ir-btn--ghost">A ronda Seed</Anchor>
-          </div>
+    <div ref={root} className="ir3">
+      {/* ═════════ 00 · Abertura (slide 1) ═════════ */}
+      <section ref={hero} id="abertura" className="ir-hero ir-t-ink" data-slides="1" data-nav="visao" aria-labelledby="ir-h1">
+        <div className="ir-hero-media">
+          <Cine n={1} />
         </div>
-      </section>
-
-      {/* ——— ANCHOR BAR ——— */}
-      <nav className="ir-bar" aria-label="Secções da página de investidores">
-        <div className="ir-wrap">
-          <ul ref={barRef}>
-            {NAV.map((n) => (
-              <li key={n.id}>
-                <a
-                  href={`#${n.id}`}
-                  aria-current={active === n.id ? 'true' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    setActive(n.id)
-                    scrollToId(n.id)
-                  }}
-                >
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
-
-      {/* ——— KEY FIGURES ——— */}
-      <section id="numeros" className="ir-sec" aria-labelledby="h-numeros">
-        <div className="ir-wrap">
-          <header className="ir-head">
-            <div>
-              <p className="ir-label">Números-chave</p>
-              <h2 id="h-numeros" className="ir-h2 ir-serif">Provar o modelo em 12 meses.</h2>
-            </div>
-            <p className="ir-p ir-muted">
-              Simulação antes de impostos. As projeções são ilustrativas e não estão validadas comercialmente.
-            </p>
-          </header>
-          <div className="ir-figs">
-            {KEY_FIGURES.map((f) => (
-              <div className="ir-fig" key={f.t}>
-                <span className="ir-serif">{f.n}</span>
-                <p>{f.t}</p>
-                <small>{f.s}</small>
+        <div className="ir-hero-shade" aria-hidden="true" />
+        <div className="ir-wrap ir-hero-in">
+          <p className="ir-hustle">HUSTLEWEAR</p>
+          <p className="ir-hero-over">OVER IT · Apresentação a investidores · Seed</p>
+          <h1 id="ir-h1" className="ir-hero-h1">
+            <span className="ir-line">Dare to be</span>
+            <span className="ir-line">
+              <em>OVER IT.</em>
+            </span>
+          </h1>
+          <dl className="ir-hero-kpis">
+            {HERO_KPIS.map((k) => (
+              <div key={k.v}>
+                <dt className="ir-sr">{k.c}</dt>
+                <dd>
+                  <Count value={k.v} className="ir-hero-kpi" />
+                  <span aria-hidden="true">{k.c}</span>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
+        <a href="#fundador" className="ir-scrollcue" onClick={(e) => (e.preventDefault(), scrollToId('fundador'))}>
+          <span>Descer</span>
+          <i aria-hidden="true" />
+        </a>
       </section>
 
-      {/* ——— VISION & FOUNDER STORY ——— */}
-      <section id="visao" className="ir-sec ir-sec--soft" aria-labelledby="h-visao">
-        <div className="ir-wrap">
-          <Head label="Visão · A tese" title={<span id="h-visao">O Martim criou a OVER IT aos 15 anos. Catorze anos depois, regressa para a levar ao mundo.</span>} />
+      <ChapterBar />
 
-          <div className="ir-split ir-split--wide">
-            <figure style={{ margin: 0 }}>
-              <img className="ir-img ir-img--portrait" src={IMG.founder} alt="Martim Neves, fundador da OVER IT, retrato a preto e branco" loading="lazy" />
-              <figcaption className="ir-cap">Martim Neves · cofundador do FHP Group</figcaption>
-            </figure>
-            <div>
-              <ol className="ir-tl">
-                {TIMELINE.map(([y, t]) => (
-                  <li key={y}>
-                    <b>{y}</b>
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="ir-cols ir-cols--2" style={{ marginTop: 40 }}>
-                <div>
-                  <span className="ir-big">6,8 M+</span>
-                  <p className="ir-note" style={{ marginTop: 8 }}>
-                    visualizações em duas versões · vídeo YouTube 2013: 3.230.401 (versão curta 1:41) + 3.643.056 (versão longa 7:09)
-                  </p>
-                </div>
-                <div>
-                  <span className="ir-big">+1 M · 50 mil</span>
-                  <p className="ir-note" style={{ marginTop: 8 }}>
-                    visualizações · gostos — reel Instagram 2024, viral várias vezes no Instagram e TikTok
-                  </p>
-                </div>
-              </div>
-              <blockquote className="ir-quote" style={{ marginTop: 48 }}>
-                “A primeira história foi a minha. As próximas pertencem ao mundo. Desta vez, a história não será só minha.”
-                <footer>Martim Neves · cofundador do FHP Group</footer>
-              </blockquote>
-            </div>
+      {/* ═════════ 01 · Visão · O fundador (slide 2) ═════════ */}
+      <Chapter id="fundador" slides="2" nav="visao" theme="ink" num="01" label="Visão · O fundador">
+        <div className="ir-wrap ir-founder">
+          <div className="ir-founder-photo">
+            <Photo src={IMG.founder} alt="Martim, aos 15 anos, na entrevista da RTP em 2013" cap="RTP, 2013" className="is-bw" />
           </div>
-
-          {/* Opportunity (s3) */}
-          <div id="oportunidade" className="ir-block ir-sub">
-            <BlockHead label="Oportunidade" title="Uma personalidade já gera milhares de milhões em vendas." />
-            <p className="ir-p" style={{ margin: '20px 0 24px' }}>
-              Milhares de criadores numa marca própria: o quadrante em aberto.
-            </p>
-            <Table>
-              <thead>
-                <tr>
-                  <th scope="col">Referência</th>
-                  <th scope="col" className="r">Receita anual</th>
-                  <th scope="col">Ano</th>
-                  <th scope="col">Quem</th>
-                  <th scope="col">Marca</th>
-                </tr>
-              </thead>
-              <tbody>
-                {BENCHMARKS.map((b) => (
-                  <tr key={b[0]}>
-                    <th scope="row">{b[0]}</th>
-                    <td className="r ir-serif" style={{ fontSize: 17 }}>{b[1]}</td>
-                    <td>{b[2]}</td>
-                    <td>{b[3]}</td>
-                    <td>{b[4]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-            <p className="ir-note" style={{ marginTop: 12 }}>Receita anual, moeda original, último ano disponível. Valores na moeda de cada empresa, não convertidos; os anos diferem. Fontes no anexo A4.</p>
-          </div>
-
-          {/* Three phases (s5) */}
-          <div className="ir-block">
-            <BlockHead label="Três fases" title="Da prova de conceito a uma marca global de consumo cultural de mil milhões." />
-            <div className="ir-cols ir-cols--3" style={{ borderTop: 0 }}>
-              {PHASES.map((p) => (
-                <div key={p.f}>
-                  <p className="ir-label">{p.f}</p>
-                  <p className="ir-item-title">{p.t}</p>
-                  <p className="ir-muted" style={{ margin: 0 }}>{p.d}</p>
-                  <span className="ir-big" style={{ marginTop: 20 }}>{p.v}</span>
-                  {p.note ? <p className="ir-note" style={{ marginTop: 6 }}><span className="ir-tag">{p.note}</span></p> : null}
+          <div className="ir-founder-copy">
+            <SlideHead n="02" kicker="O fundador." title={<>O Martim criou a OVER IT aos <em>15 anos.</em> Catorze anos depois, regressa para a levar ao mundo.</>} />
+            <FounderSpine />
+            <div className="ir-rtp">
+              {RTP_VIDEOS.map((r) => (
+                <div key={r.label} className="ir-rtp-card" data-reveal>
+                  <span className="ir-rtp-play" aria-hidden="true">▶</span>
+                  <Count value={r.views} className="ir-rtp-v" />
+                  <span className="ir-rtp-l">{r.label}</span>
+                  <span className="ir-rtp-yt">▶ YouTube</span>
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Vision (s6) */}
-          <div className="ir-block ir-split">
-            <p className="ir-lede">
-              As pessoas mais influentes do mundo construíram comunidades extraordinárias. Mas a maioria não tem a infraestrutura para transformar a sua criatividade em negócios de consumo relevantes.
+            <div className="ir-founder-stats">
+              <div data-reveal>
+                <Count value="6,8 M+" className="ir-kpi-xl ir-gold" />
+                <p>visualizações no YouTube do vídeo de 2013, em duas versões.</p>
+              </div>
+              <div data-reveal>
+                <p className="ir-kpi-md">+1 M visualizações · 50 mil gostos</p>
+                <p>Reel no Instagram, 2024 · viral várias vezes no Instagram e TikTok</p>
+              </div>
+            </div>
+            <p className="ir-note" data-reveal>
+              Os filmes da RTP estão no YouTube; os filmes OVER IT estão em <Link to="/watch">OVER IT Watch</Link>.
             </p>
-            <div className="ir-p">
-              <p style={{ marginTop: 0 }}>
-                Não estamos a construir uma marca que depende da influência. Estamos a construir uma marca que a multiplica.
+            <blockquote className="ir-quote" data-reveal>
+              <p>
+                A primeira história foi a minha. <em>As próximas pertencem ao mundo.</em>
               </p>
-              <p>Cada colaboração cria produtos, conteúdo original, novos clientes e valor de marca a longo prazo.</p>
-              <p style={{ marginBottom: 0 }}>A OVER IT está a construir essa infraestrutura sob uma marca global.</p>
-            </div>
-          </div>
-
-          {/* Difference (s7) */}
-          <div className="ir-block">
-            <BlockHead label="A diferença" title="As marcas tradicionais alugam atenção. A OVER IT constrói ativos duradouros." />
-            <div className="ir-compare" style={{ borderTop: 0 }}>
-              <div>
-                <p className="ir-label">Marcas tradicionais</p>
-                <ul>
-                  <li>As marcas pagam por atenção</li>
-                  <li>Alugam audiências</li>
-                  <li>As campanhas têm prazo de validade</li>
-                  <li>Crescer exige mais publicidade</li>
-                </ul>
-              </div>
-              <div>
-                <p className="ir-label" style={{ color: '#111' }}>OVER IT</p>
-                <ul>
-                  <li>Criamos produtos com as pessoas que a comandam</li>
-                  <li>Cada colaboração constrói ativos duradouros</li>
-                  <li>Transformamos audiências numa base de clientes própria</li>
-                  <li>O crescimento expande-se por uma rede criativa interligada</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ——— STRATEGY ——— */}
-      <section id="estrategia" className="ir-sec" aria-labelledby="h-estrategia">
-        <div className="ir-wrap">
-          <Head label="Estratégia" title={<span id="h-estrategia">Moda primeiro. Cultura em todo o lado.</span>}>
-            Uma marca global de moda alimentada pelas comunidades criativas do mundo. Construída em torno da liberdade de expressão individual, do empreendedorismo e do hustle.
-          </Head>
-
-          <div className="ir-split">
-            <img className="ir-img ir-img--cover" src={IMG.fashion} alt="OVER IT — camisa de linho e telefone de disco verde, editorial da marca" loading="lazy" />
-            <div>
-              <span className="ir-big" style={{ fontSize: 'clamp(48px, 6vw, 88px)' }}>≥50%</span>
-              <p className="ir-item-title" style={{ marginTop: 12 }}>A coleção própria é o núcleo: pelo menos metade da receita de produto.</p>
-              <p className="ir-p ir-muted">
-                ≥50% da receita líquida de produto vem da coleção própria. Acessível. Distinta. Desejável.
+              <p>
+                Desta vez, a história <em>não será só minha.</em>
               </p>
-              <ul className="ir-chips" style={{ marginTop: 20 }}>
-                {['Jeans', 'Denim', 'Casacos', 'Malhas', 'Camisas', 'Calças', 'Sweatshirts', 'T-shirts', 'Acessórios'].map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Engine (s9) */}
-          <div id="motor" className="ir-block ir-sub">
-            <BlockHead label="O motor de comércio criativo" title="Seis passos transformam uma história humana num produto." aside={<p className="ir-note" style={{ margin: 0 }}>Cada lançamento alimenta o catálogo.</p>} />
-            <p className="ir-p ir-muted" style={{ margin: '20px 0 24px' }}>
-              Verticalmente integrado: desenvolvimento de produto, prototipagem, fabrico, audiovisual, distribuição e vendas, tudo internamente.
-            </p>
-            <EngineFlywheel />
-          </div>
-
-          {/* Why creators (s10) */}
-          <div className="ir-block">
-            <BlockHead label="Porque os criadores escolhem a OVER IT" title="Sem custos à cabeça. Royalties por cada unidade." />
-            <div className="ir-cols ir-cols--4" style={{ borderTop: 0 }}>
-              {WHY.map(([n, t, d]) => (
-                <div key={n}>
-                  <span className="ir-num">{n}</span>
-                  <p className="ir-item-title">{t}</p>
-                  <p className="ir-note" style={{ margin: 0 }}>{d}</p>
-                </div>
-              ))}
-            </div>
-            <p className="ir-note" style={{ marginTop: 16 }}>Sem comissões multinível nem pagamentos pela simples adesão.</p>
-          </div>
-
-          {/* Creator network (s15) */}
-          <div className="ir-block">
-            <BlockHead label="Rede de criadores" title="As estrelas trazem atenção, os nichos trazem comunidades, os ícones trazem significado." />
-            <p className="ir-p ir-muted" style={{ margin: '20px 0 24px' }}>Seis áreas: música, moda, desporto, arte, design e empreendedorismo.</p>
-            <CreatorTiers />
-          </div>
-
-          {/* Defensibility (s18) */}
-          <div className="ir-block">
-            <BlockHead label="Defensibilidade" title="A barreira é o sistema: uma marca própria que nenhum criador controla sozinho." />
-            <div className="ir-cols ir-cols--4" style={{ borderTop: 0 }}>
-              {MOATS.map(([t, n, d]) => (
-                <div key={t}>
-                  <p className="ir-label">{t}</p>
-                  <span className="ir-big" style={{ marginTop: 12 }}>{n}</span>
-                  <p className="ir-note" style={{ marginTop: 8 }}>{d}</p>
-                </div>
-              ))}
-            </div>
+              <footer>Martim Neves · cofundador do FHP Group</footer>
+            </blockquote>
           </div>
         </div>
-      </section>
+      </Chapter>
 
-      {/* ——— BUSINESS MODEL ——— */}
-      <section id="modelo" className="ir-sec ir-sec--soft" aria-labelledby="h-modelo">
+      {/* ═════════ 02 · Visão · A tese (slides 6, 7) ═════════ */}
+      <Chapter id="tese" slides="6,7" nav="visao" theme="deep" num="02" label="Visão · A tese">
+        <Manifesto />
+        <div className="ir-panel ir-t-white">
+          <div className="ir-wrap">
+            <SlideHead n="07" kicker="A diferença OVER IT." title="As marcas tradicionais alugam atenção." em="A OVER IT constrói ativos duradouros." />
+            <Compare />
+          </div>
+        </div>
+      </Chapter>
+
+      {/* ═════════ 03 · Oportunidade · O quadrante em aberto (slide 3) ═════════ */}
+      <Chapter id="quadrante" slides="3" nav="oportunidade" theme="white" num="03" label="Oportunidade · O quadrante em aberto">
         <div className="ir-wrap">
-          <Head label="Modelo de negócio" title={<span id="h-modelo">Cocriamos produtos com as pessoas que a cultura segue.</span>}>
-            Elas recebem royalties. Nós ficamos com o cliente.
-          </Head>
+          <SlideHead n="03" kicker="O caso Michael Jordan e Kanye West." title="Uma personalidade já gera milhares de milhões em vendas." em="Milhares de criadores numa marca própria: o quadrante em aberto." />
+          <Quadrant />
+          <Note>
+            {QUADRANT_FOOTNOTE} Fontes no Anexo A4: Nike <Ref n={2} />, adidas <Ref n={3} />, Nude Project <Ref n={4} />, Fanatics <Ref n={8} />.
+          </Note>
+        </div>
+      </Chapter>
 
-          <div className="ir-flow" role="group" aria-label="Criador, OVER IT, Cliente">
-            <div className="ir-flow-node">
-              <p className="ir-label">Criador</p>
-              <p className="ir-item-title">História + comunidade</p>
-              <ul>
-                <li>Zero custos à cabeça</li>
-                <li>Recebe € royalties por unidade</li>
-              </ul>
-            </div>
-            <div className="ir-flow-arrow" aria-hidden="true">→</div>
-            <div className="ir-flow-node ir-flow-node--core">
-              <p className="ir-label">OVER IT</p>
-              <p className="ir-item-title">Desenha, fabrica, filma e vende internamente</p>
-              <ul>
-                <li>Financia tudo à cabeça</li>
-                <li>Fica com a margem, o cliente e os dados</li>
-              </ul>
-            </div>
-            <div className="ir-flow-arrow" aria-hidden="true">→</div>
-            <div className="ir-flow-node">
-              <p className="ir-label">Cliente</p>
-              <p className="ir-item-title">Compra nos canais próprios da OVER IT</p>
-            </div>
-          </div>
-
-          <div className="ir-block" style={{ marginTop: 48 }}>
-            <BlockHead
-              label="Exemplo ilustrativo"
-              title="Candeeiro edição limitada · 1.000 unidades a 125 €"
-              aside={<span className="ir-tag">Ilustrativo</span>}
-            />
-            <p className="ir-note" style={{ margin: '16px 0 16px' }}>Receita sem IVA: 101.626 €</p>
-            <div className="ir-stack" role="img" aria-label="Fabrico 25.000 €, Royalties do criador 30.000 €, Margem OVER IT 46.626 €">
-              <span style={{ width: `${(25000 / 101626) * 100}%`, background: '#c9c9c9' }} />
-              <span style={{ width: `${(30000 / 101626) * 100}%`, background: '#7a7a7a' }} />
-              <span style={{ width: `${(46626 / 101626) * 100}%`, background: '#111' }} />
-            </div>
-            <div className="ir-legend">
-              <div><i style={{ background: '#c9c9c9' }} />Fabrico <b className="ir-serif" style={{ fontSize: 18, marginLeft: 6 }}>25.000 €</b></div>
-              <div><i style={{ background: '#7a7a7a' }} />Royalties do criador <b className="ir-serif" style={{ fontSize: 18, marginLeft: 6 }}>30.000 €</b></div>
-              <div><i style={{ background: '#111' }} />Margem OVER IT <b className="ir-serif" style={{ fontSize: 18, marginLeft: 6 }}>46.626 €</b></div>
-            </div>
-            <p className="ir-note" style={{ marginTop: 16 }}>
-              Exemplos ilustrativos (sem parceria acordada): Coffee book — Mendo Dornellas; Candeeiro — Artista de cerâmica; Calças de ganga com estampa — Gustavo Ribeiro.
+      {/* ═════════ 04 · Oportunidade · O modelo numa imagem (slide 4) ═════════ */}
+      <Chapter id="modelo" slides="4" nav="oportunidade" theme="ink" num="04" label="Oportunidade · O modelo numa imagem">
+        <div className="ir-wrap">
+          <SlideHead n="04" kicker="O modelo de negócio numa imagem." title="Cocriamos produtos com as pessoas que a cultura segue." em="Elas recebem royalties. Nós ficamos com o cliente." />
+          <ModelFlow />
+          <ModelBar />
+          <div className="ir-examples">
+            <p className="ir-mini" data-reveal>
+              Exemplos de colaboração · ilustrativos
             </p>
-          </div>
-
-          {/* One collaboration → five assets (s11) */}
-          <div className="ir-block">
-            <BlockHead label="Fontes de receita" title="Uma só captação gera cinco ativos permanentes." />
-            <p className="ir-p ir-muted" style={{ margin: '20px 0 24px' }}>Uma colaboração: pessoa · história · criatividade.</p>
-            <ol className="ir-steps">
-              {FIVE_ASSETS.map(([n, t, d]) => (
-                <li key={n}>
-                  <span className="ir-num">{n}</span>
-                  <p className="ir-item-title">{t}</p>
-                  {d ? <p className="ir-note" style={{ margin: 0 }}>{d}</p> : null}
+            <ul>
+              {MODEL_EXAMPLES.map((e, i) => (
+                <li key={e.p} data-reveal style={v({ '--d': i })}>
+                  <span className="ir-ex-p">{e.p}</span>
+                  <span className="ir-ex-c">{e.c}</span>
                 </li>
-              ))}
-              <li>
-                <span className="ir-num">=</span>
-                <p className="ir-item-title">Audiência · Receita comercial · Património editorial</p>
-                <p className="ir-note" style={{ margin: 0 }}>Valor de marca permanente.</p>
-              </li>
-            </ol>
-            <p className="ir-note" style={{ marginTop: 16 }}>
-              104 colaborações × 29 conteúdos = 3.016 conteúdos por ano · até 26 projetos editoriais por ano.
-            </p>
-          </div>
-
-          {/* Audience (s17) + cumulative effect (s16) */}
-          <div className="ir-block ir-split">
-            <div>
-              <BlockHead label="Audiência" title="104 colaborações geram 3.016 conteúdos por ano, sem publicidade paga." />
-              <Table min={false}>
-                <tbody>
-                  {AUDIENCE.map(([l, v]) => (
-                    <tr key={l}>
-                      <th scope="row">{l}</th>
-                      <td className="r ir-serif" style={{ fontSize: 17 }}>{v}</td>
-                    </tr>
-                  ))}
-                  <tr className="ir-strong">
-                    <th scope="row">Conteúdos e ativações por ano</th>
-                    <td className="r ir-serif" style={{ fontSize: 17 }}>3.016</td>
-                  </tr>
-                </tbody>
-              </Table>
-              <p className="ir-note" style={{ marginTop: 12 }}>0 € de publicidade paga nas colaborações; os meios pagos vão para a coleção própria.</p>
-            </div>
-            <div>
-              <BlockHead label="Efeito cumulativo" title="A rede cresce mais depressa do que o catálogo." aside={<span className="ir-tag">Ilustrativo</span>} />
-              <span className="ir-big" style={{ fontSize: 'clamp(48px, 6vw, 88px)', marginTop: 24 }}>5.356</span>
-              <p className="ir-p" style={{ marginTop: 8 }}>ligações possíveis com 104 lançamentos; n × (n − 1) ÷ 2.</p>
-              <p className="ir-note">
-                Cada novo lançamento faz crescer as visualizações dos anteriores. Oportunidades teóricas de promoção cruzada, não impressões nem vendas.
-              </p>
-            </div>
-          </div>
-
-          {/* Publishing (s13) + Art & design (s14) */}
-          <div className="ir-block ir-split">
-            <div>
-              <img className="ir-img ir-img--cover" src={IMG.book} alt="Livro OVER IT aberto numa mesa de centro" loading="lazy" />
-              <p className="ir-label" style={{ marginTop: 24 }}>OVER IT Publishing</p>
-              <p className="ir-item-title">As colaborações tornam-se um livro: uma biblioteca de perspetivas humanas.</p>
-              <p className="ir-note">
-                Cidades/Países, Fotógrafos, Fashion Nosso, Pessoas, Desportos, Artes; edição anual. 60 € PVP por livro de mesa · tiragem mínima de 2.500 exemplares · 26 projetos editoriais por ano, no máximo. Livrarias · galerias · museus · concept stores · hotéis.
-              </p>
-            </div>
-            <div>
-              <img className="ir-img ir-img--cover" src={IMG.lamp} alt="Candeeiro de cerâmica com o olho OVER IT" loading="lazy" />
-              <p className="ir-label" style={{ marginTop: 24 }}>Colecionáveis, arte &amp; design</p>
-              <p className="ir-item-title">O criador escolhe o produto; o produto nunca limita o criador.</p>
-              <p className="ir-note">
-                <b className="ir-serif" style={{ fontSize: 20, color: '#111' }}>8%</b> da faturação do primeiro ano (cenário base): 463.725 € em arte, decoração e design · edições limitadas e numeradas. Fotógrafo, escritor, músico, artista visual. Fanatics levou a sua comunidade para os colecionáveis (Topps, 2021) [7].
-              </p>
-            </div>
-          </div>
-
-          {/* 104 collaborations (s19) */}
-          <div className="ir-block">
-            <BlockHead label="104 colaborações" title="Dois lançamentos por semana, organizados por temas." />
-            <div className="ir-cols ir-cols--4" style={{ borderTop: 0 }}>
-              {[
-                ['13', 'arte, decoração e design'],
-                ['26', 'livros de mesa'],
-                ['65', 'moda e acessórios'],
-                ['2', 'colaborações por semana, em 52 semanas'],
-              ].map(([n, t]) => (
-                <div key={t}>
-                  <span className="ir-big">{n}</span>
-                  <p className="ir-note" style={{ marginTop: 8 }}>{t}</p>
-                </div>
-              ))}
-            </div>
-            <p className="ir-label" style={{ margin: '28px 0 12px' }}>Temas (lista aberta)</p>
-            <ul className="ir-chips">
-              {THEMES.map((t) => (
-                <li key={t}>{t}</li>
               ))}
             </ul>
           </div>
         </div>
-      </section>
+      </Chapter>
 
-      {/* ——— FINANCIALS ——— */}
-      <section id="financeiros" className="ir-sec" aria-labelledby="h-financeiros">
+      {/* ═════════ 05 · Oportunidade · Três fases (slide 5) ═════════ */}
+      <Chapter id="fases" slides="5" nav="oportunidade" theme="stone" num="05" label="Oportunidade · Três fases">
         <div className="ir-wrap">
-          <Head label="Destaques financeiros" title={<span id="h-financeiros">Sem custos à cabeça para o criador, a OVER IT fica com a maior fatia.</span>}>
-            Simulações ilustrativas do pitch Seed. As projeções não estão validadas comercialmente.
-          </Head>
+          <SlideHead n="05" kicker="As três fases." title="Da prova de conceito a uma" em="marca global de consumo cultural de mil milhões." />
+          <Phases />
+          <Note>Fases I–II: objetivos de negócio. Fase III: ambição de longo prazo, não uma previsão financeira.</Note>
+        </div>
+      </Chapter>
 
-          {/* s20 */}
-          <BlockHead label="Economia por colaboração" title="Receita sem IVA, venda total, sem outros custos" aside={<span className="ir-tag">Ilustrativo</span>} />
-          <Table>
-            <thead>
-              <tr>
-                <th scope="col">Colaboração</th>
-                <th scope="col" className="r">Receita</th>
-                <th scope="col" className="r">Fabrico</th>
-                <th scope="col" className="r">Criador</th>
-                <th scope="col" className="r">Margem OVER IT</th>
-              </tr>
-            </thead>
-            <tbody>
-              {COLLAB_ECON.map((r) => (
-                <tr key={r.p}>
-                  <th scope="row">
-                    {r.p}
-                    <span className="ir-bars-sub" style={{ fontWeight: 400, maxWidth: 280 }}>{r.base}</span>
-                  </th>
-                  <td className="r">{r.rev}</td>
-                  <td className="r">{r.fab}</td>
-                  <td className="r">{r.cri}</td>
-                  <td className="r" style={{ fontWeight: 600 }}>{r.mar}</td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
+      <Interlude img={IMG.cover} slides="8" quote={<>Moda primeiro. <em>Cultura em todo o lado.</em></>} cite="OVER IT · Slide 08" />
 
-          {/* s21 */}
-          <div className="ir-block">
-            <BlockHead label="Breakout" title="3.596.000 € potencial do primeiro ano nos três níveis" />
-            <Table>
-              <thead>
-                <tr>
-                  <th scope="col">Nível</th>
-                  <th scope="col" className="r">Unidades / parceria</th>
-                  <th scope="col" className="r">Parcerias</th>
-                  <th scope="col" className="r">Potencial</th>
-                </tr>
-              </thead>
-              <tbody>
-                {BREAKOUT.map((r) => (
-                  <tr key={r[0]}>
-                    <th scope="row">{r[0]}</th>
-                    <td className="r">{r[1]}</td>
-                    <td className="r">{r[2]}</td>
-                    <td className="r">{r[3]}</td>
-                  </tr>
-                ))}
-                <tr className="ir-strong">
-                  <th scope="row">Total</th>
-                  <td className="r" />
-                  <td className="r">104</td>
-                  <td className="r">3.596.000 €</td>
-                </tr>
-              </tbody>
-            </Table>
-            <p className="ir-note" style={{ marginTop: 12 }}>5× o volume de um lançamento de nicho com uma colaboração de estrela (2.000 ÷ 400).</p>
-          </div>
-
-          {/* s22 */}
-          <div className="ir-block">
-            <BlockHead label="Aquisição e retenção" title="A métrica decisiva: transformar o fã de um criador num cliente recorrente da OVER IT." />
-            <div className="ir-cols ir-cols--4" style={{ borderTop: 0 }}>
-              <div>
-                <p className="ir-label">Visitas · cenário base</p>
-                <span className="ir-big" style={{ marginTop: 10 }}>4,10 M</span>
-                <p className="ir-note" style={{ marginTop: 8 }}>com 2,5% de conversão (base). 1,5% → 6,83 M visitas · 3,5% → 2,93 M.</p>
-              </div>
-              <div>
-                <p className="ir-label">Encomendas por ano</p>
-                <span className="ir-big" style={{ marginTop: 10 }}>102.457</span>
-                <p className="ir-note" style={{ marginTop: 8 }}>4,10 M visitas × 2,5% conversão</p>
-              </div>
-              <div>
-                <p className="ir-label">Produtos vendidos</p>
-                <span className="ir-big" style={{ marginTop: 10 }}>122.948</span>
-                <p className="ir-note" style={{ marginTop: 8 }}>× 1,2 por encomenda</p>
-              </div>
-              <div>
-                <p className="ir-label">Clientes recorrentes</p>
-                <span className="ir-big" style={{ marginTop: 10 }}>≥25%</span>
-                <p className="ir-note" style={{ marginTop: 8 }}>objetivo de retenção do primeiro ano</p>
-              </div>
-            </div>
-          </div>
-
-          {/* s23 */}
-          <div className="ir-block">
-            <BlockHead label="Cenários do 1.º ano" title="Simulação antes de impostos" aside={<span className="ir-tag">30,4% margem de contribuição nos quatro cenários</span>} />
-            <ScenarioExplorer />
-            <p className="ir-label" style={{ margin: '40px 0 0' }}>Os quatro cenários lado a lado</p>
-            <div>
-              <Table min={false}>
-                <thead>
-                  <tr>
-                    <th scope="col">Cenário</th>
-                    <th scope="col" className="r">Faturação</th>
-                    <th scope="col" className="r">EBITDA</th>
-                    <th scope="col" className="r">Margem</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SCENARIOS.map((r) => (
-                    <tr key={r.s} className={r.s === 'Base' ? 'ir-strong' : undefined}>
-                      <th scope="row">{r.s}</th>
-                      <td className="r">{r.rev}</td>
-                      <td className="r">{r.ebitda}</td>
-                      <td className="r">{r.m}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
-              <p className="ir-note" style={{ marginTop: 12 }}>¹ Adverso: menos 50% de volume comercial. Aceleração e Excecional: 2× e 2,5× o volume base. Simulação antes de impostos.</p>
-            </div>
-          </div>
-
-          {/* s27 */}
-          <div className="ir-block">
-            <BlockHead label="Potencial a cinco anos" title="16× faturação do 5.º ano face ao 1.º" aside={<span className="ir-tag">Ilustrativo</span>} />
-            <div className="ir-five">
-              <div>
-              <span className="ir-five-x ir-serif" aria-hidden="true">16<span>×</span></span>
-              <p className="ir-p" style={{ marginTop: 12 }}>faturação do 5.º ano face ao 1.º</p>
-              <Table min={false}>
-                <thead>
-                  <tr>
-                    <th scope="col">Ano</th>
-                    <th scope="col" className="r">Colaborações</th>
-                    <th scope="col" className="r">Faturação</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {FIVE_YEARS.map((r) => (
-                    <tr key={r.y}>
-                      <th scope="row">{r.y}</th>
-                      <td className="r">{r.c}</td>
-                      <td className="r">{r.d}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
-              <p className="ir-note" style={{ marginTop: 12 }}>Nota: produtividade comercial constante por colaboração, incl. coleção própria; efeito de catálogo não modelado separadamente; não validado comercialmente.</p>
-              </div>
-              <GrowthCurve />
-            </div>
-          </div>
-
-          {/* A2 */}
-          <div id="unitaria" className="ir-block ir-sub">
-            <BlockHead label="Anexo A2 · Economia unitária" title="Margem por produto" />
-            <Table>
-              <thead>
-                <tr>
-                  <th scope="col">Produto</th>
-                  <th scope="col" className="r">PVP</th>
-                  <th scope="col" className="r">Sem IVA</th>
-                  <th scope="col" className="r">Fabrico</th>
-                  <th scope="col" className="r">Royalties</th>
-                  <th scope="col" className="r">Margem¹</th>
-                </tr>
-              </thead>
-              <tbody>
-                {UNIT.map((r) => (
-                  <tr key={r[0]}>
-                    <th scope="row">{r[0]}</th>
-                    {r.slice(1).map((c, i) => (
-                      <td key={i} className="r" style={i === 4 ? { fontWeight: 600 } : undefined}>{c}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-            <p className="ir-note" style={{ marginTop: 12 }}>¹ Após fabrico e royalties, antes de outros custos comerciais. T-shirt: metade das unidades com 30% de desconto. Custos sujeitos a orçamentos industriais.</p>
-            <div style={{ marginTop: 48 }}>
-              <p className="ir-label" style={{ marginBottom: 12 }}>Estrutura de margem consolidada</p>
-              <Bars label="Estrutura de margem consolidada" max={100} rows={MARGIN.map((m) => ({ label: m.strong ? <b>{m.l}</b> : m.l, value: m.v, display: m.d, soft: !m.strong }))} />
-            </div>
-          </div>
-
-          {/* s26 */}
-          <div id="escala" className="ir-block ir-sub">
-            <BlockHead label="Trajetória de escala" title="Provado o motor, as colaborações duplicam todos os anos até 1.664 no ano 5." />
-            <div className="ir-split" style={{ marginTop: 24 }}>
-              <Bars label="Colaborações por ano" rows={TRAJECTORY.map((r) => ({ label: r.y, sub: r.r, value: r.v, display: r.d, soft: r.y === 'Ano 6+' }))} />
-              <div>
-                <span className="ir-big" style={{ fontSize: 'clamp(48px, 6vw, 88px)' }}>3.224</span>
-                <p className="ir-p" style={{ marginTop: 8 }}>colaborações nos primeiros cinco anos.</p>
-                <p className="ir-note">Ano 6+: 1.825 colaborações (5/dia, teto).</p>
-              </div>
+      {/* ═════════ 06 · Motor · Moda primeiro (slides 8, 12) ═════════ */}
+      <Chapter id="moda" slides="8,12" nav="motor" theme="stone" num="06" label="Motor · Moda primeiro">
+        <div className="ir-fashion">
+          <img className="ir-fashion-img" src={assetUrl(IMG.fashion)} alt="Detalhe editorial OVER IT: camisa de linho, colar e fio de telefone verde" loading="lazy" />
+          <div className="ir-fashion-panel" data-reveal>
+            <SlideHead n="08" kicker="Moda primeiro. Cultura em todo o lado." title="Uma marca global de moda" em="alimentada pelas comunidades criativas do mundo." />
+            <p className="ir-lede">Construída em torno da liberdade de expressão individual, do empreendedorismo e do hustle.</p>
+            <div className="ir-fashion-kpi">
+              <Count value="≥50%" className="ir-kpi-xl" />
+              <p>da receita de produto vem da coleção própria OVER IT</p>
             </div>
           </div>
         </div>
-      </section>
+        <div className="ir-wrap ir-coll">
+          <SlideHead n="12" kicker="Coleções próprias OVER IT." title="A coleção própria é o núcleo:" em="pelo menos metade da receita de produto." />
+          <p className="ir-mini" data-reveal>
+            Exemplos da nossa coleção
+          </p>
+          <div className="ir-coll-grid">
+            {COLLECTION_PHOTOS.map((p) => (
+              <Photo key={p.cap} src={p.src} alt={p.cap} cap={p.cap} />
+            ))}
+          </div>
+          <div className="ir-coll-foot">
+            <div data-reveal>
+              <Count value="≥50%" className="ir-kpi-xl ir-accent" />
+              <p>da receita líquida de produto vem da coleção própria</p>
+            </div>
+            <div data-reveal>
+              <p className="ir-serif-lg">Acessível. Distinta. Desejável.</p>
+              <ul className="ir-chips">
+                {CATEGORIES.split(' · ').map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+              <p className="ir-sr">{CATEGORIES}</p>
+            </div>
+          </div>
+        </div>
+      </Chapter>
 
-      {/* ——— Interlude ——— */}
-      <div aria-hidden="true">
-        <img className="ir-img" src={IMG.leather} alt="" loading="lazy" style={{ aspectRatio: '21 / 7', objectFit: 'cover' }} />
-      </div>
+      {/* ═════════ 07 · Motor · O motor de comércio criativo (slides 9, 10) ═════════ */}
+      <Chapter id="motor" slides="9,10" nav="motor" theme="ink" num="07" label="Motor · O motor de comércio criativo">
+        <div className="ir-wrap ir-fw-head">
+          <SlideHead n="09" kicker="O motor de comércio criativo." title="Seis passos transformam uma história humana num produto," em="numa só infraestrutura verticalmente integrada." />
+          <div className="ir-fw-vi" data-reveal>
+            <p className="ir-mini">Verticalmente integrado</p>
+            <p>Desenvolvimento de produto, prototipagem, fabrico, audiovisual, distribuição e vendas: tudo internamente.</p>
+          </div>
+        </div>
+        <Flywheel />
+        <div className="ir-panel ir-t-white">
+          <div className="ir-wrap">
+            <SlideHead n="10" kicker="Porque é que os criadores escolhem a OVER IT." title="Os criadores entram com" em="zero custos à cabeça" after=" e ganham em cada venda." />
+            <CreatorBenefits />
+            <Note>Sem comissões multinível nem pagamentos pela simples adesão. A direção criativa aprova cada projeto.</Note>
+          </div>
+        </div>
+      </Chapter>
 
-      {/* ——— ROADMAP ——— */}
-      <section id="roadmap" className="ir-sec" aria-labelledby="h-roadmap">
+      {/* ═════════ 08 · Motor · Uma colaboração, cinco ativos (slides 11, 13, 14) ═════════ */}
+      <Chapter id="ativos" slides="11,13,14" nav="motor" theme="stone" num="08" label="Motor · Uma colaboração, cinco ativos">
         <div className="ir-wrap">
-          <Head label="Roadmap" title={<span id="h-roadmap">Construir em Portugal, validar na Europa, escalar nos Estados Unidos.</span>} />
-
-          <ExpansionTrack />
-
-          {/* s24 */}
-          <div className="ir-block">
-            <BlockHead label="Infraestrutura global" title="Oito Creative Hubs, geridos a partir de Lisboa" />
-            <HubConstellation />
-          </div>
-
-          {/* s31 */}
-          <div className="ir-block">
-            <BlockHead label="Marcos do primeiro ano" title="Colaborações acumuladas por trimestre" />
-            <MilestoneTrack />
-            <div style={{ height: 40 }} />
-            <p className="ir-label" style={{ marginBottom: 12 }}>Quatro frentes</p>
-            <div className="ir-kpis">
-              {KPIS.map(([l, n, t]) => (
-                <div key={l}>
-                  <p className="ir-label">{l}</p>
-                  <span className="ir-serif">{n}</span>
-                  <p className="ir-note" style={{ marginTop: 8, marginBottom: 0 }}>{t}</p>
-                </div>
-              ))}
+          <SlideHead n="11" kicker="Uma colaboração, várias fontes de receita." title="Uma só captação gera" em="cinco ativos permanentes." />
+          <AssetsTree />
+          <p className="ir-formula" data-reveal>
+            104 colaborações × 29 conteúdos = <Count value="3.016" className="ir-accent" /> conteúdos por ano · até 26 projetos editoriais por ano.
+          </p>
+        </div>
+        <div className="ir-panel ir-t-deep ir-pub">
+          <div className="ir-wrap ir-pub-grid">
+            <div>
+              <SlideHead n="13" kicker="OVER IT Publishing." title="As colaborações tornam-se um livro:" em="uma biblioteca de perspetivas humanas." />
+              <Bookshelf />
+            </div>
+            <div className="ir-pub-side">
+              <div data-reveal>
+                <Count value="26" className="ir-kpi-xl ir-gold" />
+                <p>projetos editoriais por ano, no máximo</p>
+              </div>
+              <div data-reveal>
+                <Count value="60 €" className="ir-kpi-xl ir-gold" />
+                <p>PVP por livro de mesa · tiragem mínima de 2.500 exemplares</p>
+              </div>
+              <p className="ir-mini" data-reveal>
+                Livrarias · galerias · museus · concept stores · hotéis
+              </p>
+              <Photo src={IMG.book} alt="Livro de mesa OVER IT numa mesa de centro" />
             </div>
           </div>
-
-          {/* s28 */}
-          <div className="ir-block">
-            <BlockHead label="Para além da moda" title="Moda: o núcleo, no plano." />
-            <div className="ir-cols ir-cols--3" style={{ borderTop: 0 }}>
-              <div>
-                <p className="ir-label">Núcleo · no plano</p>
-                <p className="ir-item-title">Moda</p>
-              </div>
-              <div>
-                <p className="ir-label">Extensões</p>
-                <p className="ir-item-title">Edição · Arte &amp; design</p>
-              </div>
-              <div>
-                <p className="ir-label">Opções de longo prazo</p>
-                <p className="ir-item-title">Media · Colecionáveis · Experiências</p>
-                <p className="ir-note" style={{ margin: 0 }}>Não estão nas projeções a cinco anos.</p>
-              </div>
+        </div>
+        <div className="ir-wrap ir-coll-art">
+          <div>
+            <SlideHead n="14" kicker="Colecionáveis, arte & design." title="O criador escolhe o produto;" em="o produto nunca limita o criador." />
+            <CreatorMatrix />
+          </div>
+          <div className="ir-coll-art-side">
+            <Photo src={IMG.lamp} alt="Candeeiro de cerâmica OVER IT sobre um aparador" />
+            <div data-reveal>
+              <Count value="8%" className="ir-kpi-xl ir-accent" />
+              <p>
+                da faturação do primeiro ano (cenário base): <strong>463.725 €</strong> em arte, decoração e design · edições limitadas e numeradas
+              </p>
             </div>
-            <p className="ir-note" style={{ marginTop: 16 }}>
-              Referência: Fanatics cresceu do e-commerce desportivo para colecionáveis (Topps, 2021), apostas &amp; gaming e eventos [7].
+            <Note>
+              A Fanatics levou a sua comunidade para os colecionáveis (Topps, 2021) <Ref n={7} />.
+            </Note>
+          </div>
+        </div>
+      </Chapter>
+
+      {/* ═════════ 09 · Motor · Rede, efeito cumulativo e audiência (15–18) ═════════ */}
+      <Chapter id="rede" slides="15,16,17,18" nav="motor" theme="ink" num="09" label="Motor · Rede, efeito cumulativo e audiência">
+        <div className="ir-wrap">
+          <SlideHead n="15" kicker="A rede de criadores." title="As estrelas trazem atenção," em="os nichos trazem comunidades, os ícones trazem significado." />
+          <CreatorTiers />
+          <Note>
+            Exemplos na mesma área: hip-hop português. Exemplos de perfil para explicar os níveis, sem parceria acordada. A rede cobre seis áreas: música, moda, desporto, arte, design e empreendedorismo.
+          </Note>
+        </div>
+        <div className="ir-wrap ir-split ir-mt">
+          <div>
+            <SlideHead n="16" kicker="O efeito cumulativo." title="Cada lançamento promove todos os anteriores." em="A rede cresce mais depressa do que o catálogo." as="h2" />
+            <CumulativeChart />
+            <Note>Ilustrativo: sem escala nem dados reais. Cada novo lançamento faz crescer as visualizações dos anteriores.</Note>
+          </div>
+          <aside className="ir-formula-card" data-reveal>
+            <p className="ir-formula-f">n × (n − 1) ÷ 2</p>
+            <p>ligações possíveis entre n lançamentos: cada novo lançamento pode promover todos os anteriores.</p>
+            <Count value="5.356" className="ir-kpi-xl ir-gold" />
+            <p>ligações possíveis com 104 lançamentos</p>
+            <p className="ir-mini">Oportunidades teóricas de promoção cruzada, não impressões nem vendas.</p>
+            <Badge>Ilustrativo</Badge>
+          </aside>
+        </div>
+        <div className="ir-panel ir-t-stone">
+          <div className="ir-wrap ir-split">
+            <div>
+              <SlideHead n="17" kicker="Construir uma audiência global própria." title="104 colaborações geram" em="3.016 conteúdos por ano," after=" sem publicidade paga." />
+              <AudienceBars />
+            </div>
+            <aside className="ir-stat-col">
+              <div data-reveal>
+                <Count value="3.016" className="ir-kpi-xl ir-accent" />
+                <p>conteúdos e ativações por ano</p>
+              </div>
+              <div data-reveal>
+                <Count value="0 €" className="ir-kpi-xl" />
+                <p>de publicidade paga nas colaborações; os meios pagos vão para a coleção própria</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <div className="ir-wrap ir-mt">
+          <SlideHead n="18" kicker="Defensibilidade." title="A barreira é o sistema:" em="uma marca própria que nenhum criador controla sozinho." />
+          <MoatRings />
+        </div>
+      </Chapter>
+
+      <Interlude n={3} slides="16" quote={<>Cada lançamento promove <em>todos os anteriores.</em></>} cite="O efeito cumulativo · Slide 16" />
+
+      {/* ═════════ 10 · Economia · O primeiro ano (19–22) ═════════ */}
+      <Chapter id="primeiro-ano" slides="19,20,21,22" nav="economia" theme="white" num="10" label="Economia · O primeiro ano">
+        <div className="ir-wrap">
+          <SlideHead n="19" kicker="104 colaborações no primeiro ano." title="Dois lançamentos por semana:" em="104 colaborações, organizadas por temas." />
+          <div className="ir-split ir-split--wide">
+            <div>
+              <div className="ir-big104" data-reveal>
+                <Count value="104" className="ir-kpi-xxl ir-accent" />
+                <p>colaborações em 52 semanas</p>
+              </div>
+              <CollabDots />
+            </div>
+            <div>
+              <p className="ir-mini" data-reveal>
+                Temas · lista aberta, sem ordem nem ciclo fixo
+              </p>
+              <ul className="ir-themes">
+                {THEMES.map((t, i) => (
+                  <li key={t} data-reveal style={v({ '--d': i % 8 })}>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <Note>Os temas combinam-se ao longo do ano e a lista cresce com a rede de criadores.</Note>
+            </div>
+          </div>
+        </div>
+        <div className="ir-panel ir-t-stone">
+          <div className="ir-wrap">
+            <SlideHead n="20" kicker="A economia de uma colaboração." title="Sem custos à cabeça para o criador," em="a OVER IT fica com a maior fatia." />
+            <UnitStacks />
+            <Note>
+              Ilustrativo: receita sem IVA, venda total, sem outros custos. Detalhe:{' '}
+              <a href="#a2" onClick={(e) => (e.preventDefault(), scrollToId('a2'))}>
+                Anexo A2
+              </a>
+              .
+            </Note>
+          </div>
+        </div>
+        <div className="ir-wrap ir-split ir-mt">
+          <div>
+            <SlideHead n="21" kicker="O poder de uma colaboração de rutura." title="Uma colaboração com uma estrela move" em="cinco vezes o volume" after=" de um lançamento de nicho." />
+            <BreakoutBars />
+          </div>
+          <aside className="ir-stat-col">
+            <div data-reveal>
+              <span className="ir-kpi-xxl ir-accent">5×</span>
+              <p>o volume de um lançamento de nicho, com uma só colaboração de estrela (2.000 ÷ 400 unidades)</p>
+            </div>
+            <div data-reveal>
+              <Count value="3.596.000 €" className="ir-kpi-lg" />
+              <p>potencial do primeiro ano nos três níveis</p>
+            </div>
+          </aside>
+        </div>
+        <div className="ir-panel ir-t-ink">
+          <div className="ir-wrap">
+            <SlideHead n="22" kicker="Aquisição e retenção de clientes." title="A métrica decisiva:" em="transformar o fã de um criador num cliente recorrente da OVER IT." />
+            <Funnel />
+          </div>
+        </div>
+      </Chapter>
+
+      {/* ═════════ 11 · Economia · Cenários e margens (23, 35) ═════════ */}
+      <Chapter id="cenarios" slides="23,35" nav="economia" theme="deep" num="11" label="Economia · Cenários e margens">
+        <div className="ir-wrap">
+          <SlideHead n="23" kicker="Cenários financeiros." title="Em todos os cenários," em="a margem de contribuição mantém-se nos 30,4%." />
+          <ScenarioSimulator />
+          <div className="ir-sim-notes">
+            <p className="ir-note">
+              <strong className="ir-gold">30,4%</strong> de margem de contribuição nos quatro cenários. Faturação do primeiro ano, simulação antes de impostos.
             </p>
+            <p className="ir-note">¹ Adverso: menos 50% de volume comercial. Aceleração e Excecional: 2× e 2,5× o volume base.</p>
           </div>
-
-          {/* s32 */}
-          <div className="ir-block ir-split">
-            <div>
-              <BlockHead label="Para além da Seed" title="Procuramos um parceiro estratégico, não apenas capital." />
-              <ul className="ir-tl" style={{ borderTop: 0 }}>
-                {['Acelerar a expansão para os EUA', 'Abrir portas a criadores e parceiros', 'Ajudar a construir o negócio à escala'].map((t) => (
-                  <li key={t} style={{ gridTemplateColumns: '24px 1fr' }}>
-                    <b>—</b>
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <BlockHead label="Série A condicionada ao desempenho" title="Dimensão e calendário definidos pelos resultados." />
-              <ul className="ir-tl" style={{ borderTop: 0 }}>
-                {['104 colaborações entregues', '≥50% da coleção própria', '≥25% de clientes recorrentes', 'Procura validada nos EUA'].map((t) => (
-                  <li key={t} style={{ gridTemplateColumns: '24px 1fr' }}>
-                    <b>✓</b>
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <Fold summary="Tabela completa · Cenários financeiros do primeiro ano">
+            <ScenarioTable />
+          </Fold>
         </div>
-      </section>
-
-      {/* ——— SEED ROUND ——— */}
-      <section id="ronda" className="ir-sec ir-sec--soft" aria-labelledby="h-ronda">
-        <div className="ir-wrap">
-          <Head label="A ronda Seed" title={<span id="h-ronda">Procuramos 600.000 € por 40% para provar o modelo em 12 meses.</span>}>
-            Estrutura simplificada: fundador 60%, investidores Seed 40%.
-          </Head>
-
-          <div className="ir-split">
-            <div>
-              <BlockHead label="Termos" title="Termos propostos, sujeitos a negociação" />
-              <Table min={false}>
-                <tbody>
-                  {TERMS.map(([l, v, n]) => (
-                    <tr key={l}>
-                      <th scope="row">
-                        {l}
-                        {n ? <span className="ir-bars-sub" style={{ fontWeight: 400 }}>{n}</span> : null}
-                      </th>
-                      <td className="r ir-serif" style={{ fontSize: 22 }}>{v}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
-            </div>
-            <div>
-              <BlockHead label="Estrutura do capital" title="40% participação · o fundador mantém 60%" />
-              <div style={{ marginTop: 28 }}>
-                <CapStructure />
-              </div>
-            </div>
-          </div>
-
-          <div id="fundos" className="ir-block ir-sub">
-            <BlockHead label="Anexo A1 · Utilização dos fundos" title="Total 600.000 €" />
-            <FundsDonut />
-            <div className="ir-split" style={{ marginTop: 32 }}>
-              <p className="ir-lede" style={{ margin: 0 }}>Quase dois terços do investimento financiam a produção audiovisual e o stock inicial.</p>
-              <p className="ir-note" style={{ margin: 0 }}>Cenário base: tesouraria mínima 254.084 €; necessidade máxima de financiamento 345.916 €.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ——— FOUNDER & TEAM ——— */}
-      <section id="fundador" className="ir-sec" aria-labelledby="h-fundador">
-        <div className="ir-wrap">
-          <Head label="Fundador e equipa" title={<span id="h-fundador">Um fundador que constrói marcas desde os 15 anos, com uma equipa pequena desenhada para produção global.</span>} />
-          <div className="ir-split">
-            <div>
-              <BlockHead label="Fundador" title="Martim Neves" />
-              <ol className="ir-tl" style={{ borderTop: 0 }}>
-                <li><b>2012</b><span>Fundador da OVER IT, aos 15 anos</span></li>
-                <li><b>2015</b><span>A marca OVER IT para</span></li>
-                <li style={{ gridTemplateColumns: '1fr' }}>
-                  <span>
-                    <span className="ir-serif" style={{ fontSize: 20 }}>FHP Group / OFFSUIT</span>
-                    <br />Cofundador e managing partner · 100+ clientes em 5 anos
-                  </span>
-                </li>
-              </ol>
-            </div>
-            <div>
-              <BlockHead label="Equipa" title="Composição" />
-              <Table min={false}>
-                <tbody>
-                  <tr><th scope="row" className="ir-serif" style={{ fontSize: 22 }}>1</th><td>diretor criativo <span className="ir-bars-sub">direção de marca</span></td></tr>
-                  <tr><th scope="row" className="ir-serif" style={{ fontSize: 22 }}>6</th><td>editores <span className="ir-bars-sub">≈17 documentários por ano cada</span></td></tr>
-                  <tr><th scope="row" className="ir-serif" style={{ fontSize: 22 }}>2</th><td>videógrafos <span className="ir-bars-sub">≈52 colaborações por ano cada</span></td></tr>
-                </tbody>
-              </Table>
-            </div>
-          </div>
-          <p className="ir-note" style={{ marginTop: 24 }}>Nota: credenciais do fundador, não resultados da nova OVER IT.</p>
-        </div>
-      </section>
-
-      {/* ——— RISKS (A3) ——— */}
-      <section id="riscos" className="ir-sec ir-sec--soft" aria-labelledby="h-riscos">
-        <div className="ir-wrap">
-          <Head label="Anexo A3 · Riscos" title={<span id="h-riscos">Riscos e mitigação</span>} />
-          <Table min={false} stack>
-            <thead>
-              <tr>
-                <th scope="col" style={{ width: '40%' }}>Risco</th>
-                <th scope="col">Mitigação</th>
-              </tr>
-            </thead>
-            <tbody>
-              {RISKS.map(([r, m]) => (
-                <tr key={r}>
-                  <th scope="row">{r}</th>
-                  <td>{m}</td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </div>
-      </section>
-
-      {/* ——— DOCUMENTS & CONTACT ——— */}
-      <section id="contacto" className="ir-sec" aria-labelledby="h-contacto">
-        <div className="ir-wrap">
-          <Head label="Documentos e contacto" title={<span id="h-contacto">Apresentação a investidores · Seed</span>}>
-            Índice das secções e anexos da apresentação.
-          </Head>
-          <div className="ir-split">
-            <div>
-              <p className="ir-label" style={{ marginBottom: 12 }}>Índice</p>
-              <ul className="ir-docs">
-                {DOCS.map(([n, t, id]) => (
-                  <li key={n}>
-                    <Anchor to={id}>
-                      <span className="ir-num">{n}</span>
-                      <span className="ir-docs-t">{t}</span>
-                      <span className="ir-label" aria-hidden="true">Ver ↓</span>
-                    </Anchor>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="ir-label" style={{ marginBottom: 12 }}>Contacto com investidores</p>
-              <div className="ir-links">
-                <Link to="/pages/contact">Contactar a OVER IT <span aria-hidden="true">→</span></Link>
-                <Link to="/watch">OVER IT Watch <span aria-hidden="true">→</span></Link>
-                <Link to="/hospitality">OVER IT Gallery <span aria-hidden="true">→</span></Link>
-              </div>
-              <div id="fontes" className="ir-sub" style={{ marginTop: 48 }}>
-                <p className="ir-label" style={{ marginBottom: 12 }}>Anexo A4 · Fontes</p>
-                <p className="ir-p" style={{ marginTop: 0 }}>
-                  As projeções são ilustrativas e não estão validadas comercialmente. Os benchmarks mostram a oportunidade, não a faturação futura da OVER IT.
+        <div className="ir-panel ir-t-white" id="a2">
+          <div className="ir-wrap">
+            <SlideHead n="A2" kicker="Anexo A2 · Economia unitária" title="Produtos acessíveis. Margens disciplinadas." />
+            <div className="ir-split ir-split--a2">
+              <div>
+                <p className="ir-mini" data-reveal>
+                  Margem¹ por produto
                 </p>
-                <ol className="ir-ol">
-                  {SOURCES.map((s) => (
-                    <li key={s}>{s}</li>
+                <UnitTable />
+              </div>
+              <MarginWaterfall />
+            </div>
+            <Note>¹ Após fabrico e royalties, antes de outros custos comerciais. T-shirt: metade das unidades com 30% de desconto. Custos sujeitos a orçamentos industriais.</Note>
+          </div>
+        </div>
+      </Chapter>
+
+      <Interlude n={4} slides="18" quote={<>Uma marca própria que <em>nenhum criador controla sozinho.</em></>} cite="Defensibilidade · Slide 18" />
+
+      {/* ═════════ 12 · Escala · Infraestrutura global (24, 25) ═════════ */}
+      <Chapter id="hubs" slides="24,25" nav="escala" theme="ink" num="12" label="Escala · Infraestrutura global e expansão">
+        <div className="ir-wrap">
+          <SlideHead n="24" kicker="A infraestrutura criativa global." title="Oito Creative Hubs, geridos a partir de Lisboa," em="ligam a OVER IT às cenas criativas do mundo." />
+          <HubNetwork />
+          <Note>Cada hub pode começar com duas pessoas. Lisboa mantém a direção criativa, o produto, a tecnologia e as finanças.</Note>
+        </div>
+        <div className="ir-wrap ir-mt">
+          <SlideHead n="25" kicker="Construir. Validar. Escalar." title="Construir em Portugal, validar na Europa," em="escalar nos Estados Unidos com três Creative Hubs." />
+          <ExpansionSteps />
+          <Note>Três Creative Hubs nos EUA. Primeiro ano, 3.º trimestre: testar a procura. Enquadramento qualitativo; sem dimensionamento de mercado de terceiros.</Note>
+        </div>
+      </Chapter>
+
+      {/* ═════════ 13 · Escala · Trajetória e potencial (26, 27) ═════════ */}
+      <Chapter id="trajetoria" slides="26,27" nav="escala" theme="white" num="13" label="Escala · Trajetória e potencial">
+        <div className="ir-wrap ir-split ir-split--wide">
+          <div>
+            <SlideHead n="26" kicker="Trajetória de escala." title="Provado o motor, as colaborações duplicam todos os anos" em="até 1.664 no ano 5." />
+            <CadenceBars />
+          </div>
+          <aside className="ir-stat-col">
+            <div data-reveal>
+              <Count value="3.224" className="ir-kpi-xl ir-accent" />
+              <p>colaborações nos primeiros cinco anos</p>
+            </div>
+            <p className="ir-lede" data-reveal>
+              As colaborações anuais seguem a curva do fundador: duplicar todos os anos até 5 por dia.
+            </p>
+          </aside>
+        </div>
+        <div className="ir-t-ink ir-curve-wrap">
+          <GrowthCurve />
+        </div>
+      </Chapter>
+
+      {/* ═════════ 14 · Escala · Para lá da moda (28) ═════════ */}
+      <Chapter id="para-la" slides="28" nav="escala" theme="stone" num="14" label="Escala · Para lá da moda">
+        <div className="ir-wrap ir-split ir-split--wide">
+          <div>
+            <SlideHead n="28" kicker="Para lá da moda." title="A moda é o núcleo;" em="a mesma comunidade pode estender-se a media, colecionáveis e experiências." />
+            <BeyondRings />
+          </div>
+          <aside className="ir-stat-col">
+            <div className="ir-refcard" data-reveal>
+              <p className="ir-mini">Referência estratégica</p>
+              <p>
+                A Fanatics cresceu do e-commerce desportivo para colecionáveis (Topps, 2021), apostas &amp; gaming e eventos. <Ref n={7} />
+              </p>
+            </div>
+            <Note>As opções de longo prazo não estão nas projeções a cinco anos.</Note>
+          </aside>
+        </div>
+      </Chapter>
+
+      {/* ═════════ 15 · Investimento · O fundador e a equipa (29) ═════════ */}
+      <Chapter id="equipa" slides="29" nav="investimento" theme="white" num="15" label="Investimento · O fundador e a equipa">
+        <div className="ir-wrap">
+          <SlideHead n="29" kicker="O fundador e a equipa." title="Um fundador que constrói marcas desde os 15 anos," em="com uma equipa pequena desenhada para produção global." />
+          <div className="ir-split ir-split--even">
+            <div>
+              <p className="ir-founder-name" data-reveal>
+                Martim Neves
+              </p>
+              <Spine items={FOUNDER_CV} testid="cv-spine" />
+            </div>
+            <ul className="ir-team">
+              {TEAM.map((t) => (
+                <li key={t.r} data-reveal>
+                  <Count value={t.n} className="ir-team-n" />
+                  <div>
+                    <p className="ir-team-r">{t.r}</p>
+                    <p>{t.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Note>Credenciais do fundador, não resultados da nova OVER IT.</Note>
+        </div>
+      </Chapter>
+
+      {/* ═════════ 16 · Investimento · A ronda Seed (30, 34) ═════════ */}
+      <Chapter id="ronda" slides="30,34" nav="investimento" theme="ink" num="16" label="Investimento · A ronda Seed">
+        <div className="ir-wrap">
+          <SlideHead n="30" kicker="A oportunidade de investimento." title="Procuramos" em={'600.000\u00A0€ por 40%'} after=" para provar o modelo em 12 meses." />
+          <CapBar />
+          <dl className="ir-terms">
+            {TERMS.map((t) => (
+              <div key={t.k} data-reveal>
+                <dt>{t.k}</dt>
+                <dd>
+                  <Count value={t.v} className="ir-terms-v" />
+                  {t.note ? (
+                    t.link ? (
+                      <a href={`#${t.link}`} onClick={(e) => (e.preventDefault(), scrollToId(t.link!))}>
+                        {t.note}
+                      </a>
+                    ) : (
+                      <span>{t.note}</span>
+                    )
+                  ) : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <Note>Estrutura simplificada: fundador 60%, investidores Seed 40%. Termos propostos, sujeitos a negociação.</Note>
+        </div>
+        <div className="ir-panel ir-t-deep" id="a1">
+          <div className="ir-wrap">
+            <SlideHead n="A1" kicker="Anexo A1 · Utilização dos fundos" title="Quase dois terços do investimento financiam a produção audiovisual e o stock inicial." />
+            <FundsDonut />
+            <Note>Total de 600.000 €. Cenário base, simulação antes de impostos: tesouraria mínima 254.084 €; necessidade máxima de financiamento 345.916 €.</Note>
+          </div>
+        </div>
+      </Chapter>
+
+      {/* ═════════ 17 · Investimento · Marcos e Série A (31, 32) ═════════ */}
+      <Chapter id="marcos" slides="31,32" nav="investimento" theme="stone" num="17" label="Investimento · Marcos e Série A">
+        <div className="ir-wrap">
+          <SlideHead n="31" kicker="Marcos do primeiro ano." title="Em 12 meses validamos um negócio escalável," em="medido em quatro frentes." />
+          <MilestoneTrack />
+          <ul className="ir-fronts">
+            {FRONTS.map((f, i) => (
+              <li key={f.k} data-reveal style={v({ '--d': i })}>
+                <p className="ir-mini">{f.k}</p>
+                <Count value={f.v} className="ir-fronts-v" />
+                <p>{f.d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="ir-panel ir-t-deep">
+          <div className="ir-wrap">
+            <SlideHead n="32" kicker="Para lá do Seed." title="Procuramos um parceiro estratégico," em="não apenas capital." />
+            <div className="ir-split ir-split--even">
+              <div>
+                <ol className="ir-partner">
+                  {PARTNER.map((p) => (
+                    <li key={p} data-reveal>
+                      <Star />
+                      {p}
+                    </li>
                   ))}
                 </ol>
+                <p className="ir-lede" data-reveal>
+                  Para o parceiro certo, o valor estratégico pode superar largamente o investimento inicial.
+                </p>
               </div>
+              <SeriesAChecklist />
             </div>
           </div>
         </div>
-      </section>
+      </Chapter>
 
-      {/* ——— CLOSING (s33) ——— */}
-      <section className="ir-band" aria-labelledby="h-close">
-        <img src={IMG.hero} alt="" loading="lazy" />
-        <div className="ir-wrap ir-band-inner">
-          <h2 id="h-close" className="ir-serif">Uma marca. Milhares de criadores. Milhões de histórias.</h2>
-          <ul>
-            <li>A visão é global.</li>
-            <li>O modelo de negócio é escalável.</li>
-            <li>O fundador está obcecado em construí-lo.</li>
+      {/* ═════════ 18 · Fecho (33) ═════════ */}
+      <section id="fecho" className="ir-close ir-t-ink" data-slides="33" data-nav="investimento" aria-labelledby="ir-close-h">
+        <div className="ir-close-media">
+          <Cine n={5} />
+        </div>
+        <div className="ir-close-shade" aria-hidden="true" />
+        <div className="ir-wrap ir-close-in">
+          <h2 id="ir-close-h" className="ir-close-h" data-reveal>
+            Uma marca. <em>Milhares de criadores.</em> Milhões de histórias.
+          </h2>
+          <ul className="ir-close-pts">
+            {CLOSING_POINTS.map((p) => (
+              <li key={p} data-reveal>
+                <Star />
+                {p}
+              </li>
+            ))}
           </ul>
-          <p className="ir-final">DARE TO BE OVER IT.</p>
+          <p className="ir-close-sig" data-reveal>
+            DARE TO BE OVER IT.
+          </p>
+          <div className="ir-close-ctas" data-reveal>
+            <Link to={CONTACT} className="ir-btn ir-btn--solid">
+              Pedir a apresentação completa
+            </Link>
+            <Link to={CONTACT} className="ir-btn ir-btn--line">
+              Marcar reunião com o Martim
+            </Link>
+            <Link to="/watch" className="ir-btn-link">
+              Ver os filmes em OVER IT Watch →
+            </Link>
+          </div>
+          <img className="ir-close-still" src={assetUrl(IMG.closing)} alt="Criador OVER IT no estúdio de gravação" loading="lazy" data-reveal />
         </div>
       </section>
+
+      {/* ═════════ 19 · Anexos · Riscos e Fontes (36, 37 + 34, 35) ═════════ */}
+      <Chapter id="anexos" slides="36,37" nav="anexos" theme="white" num="19" label="Anexos">
+        <div className="ir-wrap">
+          <nav className="ir-annex-nav" aria-label="Anexos" data-reveal>
+            {[
+              ['a1', 'A1 · Utilização dos fundos'],
+              ['a2', 'A2 · Economia unitária'],
+              ['a3', 'A3 · Riscos e mitigação'],
+              ['a4', 'A4 · Fontes e notas'],
+            ].map(([id, l]) => (
+              <a key={id} href={`#${id}`} onClick={(e) => (e.preventDefault(), scrollToId(id))}>
+                {l}
+              </a>
+            ))}
+          </nav>
+          <div id="a3" className="ir-sub">
+            <SlideHead n="A3" kicker="Anexo A3 · Riscos e mitigação" title="Riscos identificados e como os mitigamos." />
+            <ol className="ir-risks">
+              {RISKS.map(([r, m], i) => (
+                <li key={r} data-reveal style={v({ '--d': i % 4 })}>
+                  <span className="ir-risk-n">{String(i + 1).padStart(2, '0')}</span>
+                  <p className="ir-risk-r">{r}</p>
+                  <span className="ir-risk-arrow" aria-hidden="true" />
+                  <p className="ir-risk-m">{m}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div id="a4" className="ir-sub ir-mt">
+            <SlideHead n="A4" kicker="Anexo A4 · Fontes e notas" title="Fontes e notas." />
+            <ol className="ir-sources">
+              {SOURCES.map((s, i) => (
+                <li key={i} id={`fonte-${i + 1}`} data-reveal>
+                  <span className="ir-sources-n">[{i + 1}]</span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="ir-disclaimer" data-reveal>
+              {DISCLAIMER}
+            </p>
+          </div>
+        </div>
+      </Chapter>
     </div>
   )
 }
+
+/* Slide 4 · illustrative stacked bar (fills segment by segment) */
+function ModelBar() {
+  const ref = useRef<HTMLDivElement>(null)
+  useScrollProgress(ref, 'enter')
+  const total = MODEL_BAR.reduce((a, b) => a + b.n, 0)
+  return (
+    <div ref={ref} className="ir-mbar3" data-testid="model-bar">
+      <p className="ir-mini">
+        <Badge>Ilustrativo</Badge> candeeiro de edição limitada, 1.000 unidades a 125 €, receita sem IVA
+      </p>
+      <div className="ir-mbar3-bar">
+        {MODEL_BAR.map((m, i) => (
+          <span key={m.k} className={`ir-mbar3-seg ir-u${i}`} style={v({ '--w': m.n / total, '--j': i })} />
+        ))}
+      </div>
+      <dl className="ir-mbar3-vals">
+        {MODEL_BAR.map((m, i) => (
+          <div key={m.k}>
+            <dt>
+              <span className={`ir-sw ir-u${i}`} />
+              {m.k}
+            </dt>
+            <dd>
+              <Count value={m.v} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
