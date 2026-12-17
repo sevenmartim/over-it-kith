@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Film } from '../data'
 import FilmCard, { type FilmCardVariant } from './FilmCard'
+import { img } from '../assets'
 
 export function SectionTitle({ children, as: Tag = 'h2' }: { children: ReactNode; as?: 'h1' | 'h2' }) {
   return <Tag className="nw-title">{children}</Tag>
@@ -11,7 +12,7 @@ export function Banner({ title, subtitle, image, focus }: { title: string; subti
   return (
     <div className="nw-container">
       <header className={`nw-banner${image ? ' nw-banner--image' : ''}`}>
-        {image ? <img className="nw-banner__img" src={image} alt="" style={focus ? { objectPosition: focus } : undefined} /> : null}
+        {image ? <img className="nw-banner__img" src={img(image)} alt="" style={focus ? { objectPosition: focus } : undefined} /> : null}
         <div className="nw-banner__inner">
           <h1 className="nw-banner__title">{title}</h1>
           {subtitle ? <p className="nw-banner__sub">{subtitle}</p> : null}
