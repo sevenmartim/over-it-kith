@@ -288,7 +288,7 @@ export default function CheckoutFlow({ open, variant = 'overlay', onClose, onCom
     <>
       <div ref={topRef} className="border-b border-hair scroll-mt-0">
         <div className="mx-auto max-w-[1200px] h-16 px-5 md:px-10 flex items-center justify-between">
-          <BoxLogo />
+          <BoxLogo height={30} />
           <span className="micro !text-[10px] text-muted hidden sm:inline">Secure Checkout</span>
           <button onClick={close} aria-label="Close checkout" className="p-2 -mr-2 hover:opacity-60">
             <CloseIcon />

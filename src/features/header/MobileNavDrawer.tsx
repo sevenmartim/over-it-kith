@@ -100,7 +100,7 @@ export default function MobileNavDrawer({
             <CloseIcon />
           </button>
           <Link to="/" onClick={onClose} aria-label="Home">
-            {logo ?? <BoxLogo className="!text-[13px]" />}
+            {logo ?? <BoxLogo height={28} />}
           </Link>
           <div className="flex items-center">
             <button onClick={go(onOpenSearch)} aria-label="Search" className="p-2 hover:opacity-60">

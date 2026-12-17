@@ -143,6 +143,7 @@ export default function AdvancedCollectionPage({
           title={heading}
           description={blurb}
           height="short"
+          focalPoint={collection?.heroPosition}
           headingLevel="h1"
           titleSize="md"
           priority

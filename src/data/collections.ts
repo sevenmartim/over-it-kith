@@ -5,18 +5,54 @@ export interface Collection {
   title: string
   description?: string
   heroImage?: string
+  /** object-position for the header image (brand photography is square). */
+  heroPosition?: string
   editorial?: boolean
   filter: (p: Product) => boolean
 }
 
 const has = (tag: string) => (p: Product) => p.tags.includes(tag)
+/** Home objects and books are genderless — keep them out of the Mens / Womens apparel edits. */
+const isApparel = (p: Product) => p.category !== 'home' && p.category !== 'books'
 
 export const collections: Collection[] = [
   { slug: 'all', title: 'Shop All', filter: () => true },
   { slug: 'new', title: 'New Arrivals', description: 'The latest releases from OVER IT, updated weekly.', filter: (p) => p.tags.includes('new') },
   { slug: 'best-sellers', title: 'Best Sellers', filter: has('best-seller') },
-  { slug: 'mens', title: 'Mens', filter: (p) => p.gender === 'mens' || p.gender === 'unisex' },
-  { slug: 'womens', title: 'Womens', filter: (p) => p.gender === 'womens' || p.gender === 'unisex' },
+  {
+    slug: 'mens',
+    title: 'Mens',
+    description: 'Heavyweight tees, washed fleece, leather and denim from the OVER IT studio.',
+    heroImage: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+    heroPosition: '50% 30%',
+    filter: (p) => isApparel(p) && (p.gender === 'mens' || p.gender === 'unisex'),
+  },
+  {
+    slug: 'womens',
+    title: 'Womens',
+    description: 'Oversized fleece, graphic tees and soft layers — cut to be borrowed and kept.',
+    heroImage: '/images/overit-brand/over-it-crewneck-ecru.jpg',
+    heroPosition: '50% 45%',
+    filter: (p) => isApparel(p) && (p.gender === 'womens' || p.gender === 'unisex'),
+  },
+  {
+    slug: 'over-it-core',
+    title: "I'm Over It — The Core Collection",
+    description: 'The pieces that say it for you. Heavyweight tees, washed fleece and leather carrying the OVER IT eye.',
+    heroImage: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
+    heroPosition: '50% 40%',
+    filter: has('over-it-core'),
+  },
+  {
+    slug: 'home-objects',
+    title: 'OVER IT Home: Objects & Books',
+    description: 'Hand-thrown ceramic lamps, sculptural objects and cloth-bound photo books from OVER IT Publishing.',
+    heroImage: '/images/overit-brand/ceramic-objects-interior.jpg',
+    heroPosition: '50% 55%',
+    filter: has('home'),
+  },
+  { slug: 'home', title: 'Home & Objects', filter: (p) => p.category === 'home' },
+  { slug: 'books', title: 'Books', filter: (p) => p.category === 'books' },
   { slug: 'kids', title: 'Kids', description: 'Mini essentials for the next generation.', filter: (p) => p.gender === 'kids' },
   {
     slug: 'lookbook',
@@ -52,6 +88,10 @@ export const productsIn = (slug: string): Product[] => {
 }
 
 export const lookbookLooks = [
+  { image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg', title: 'The Crew', products: ['over-it-x-plutonio-tee-black', 'built-from-nothing-tee-cream', 'wide-leg-vintage-denim-light'] },
+  { image: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg', title: 'Studio Hours', products: ['im-over-it-hoodie-burgundy', 'eye-patch-selvedge-jean-indigo', 'eye-logo-washed-cap-burgundy'] },
+  { image: '/images/overit-brand/washed-leather-jacket-back.jpg', title: 'Golden Hour', products: ['washed-leather-jacket-brown', 'nothing-was-given-tee-black', 'eye-patch-selvedge-jean-indigo'] },
+  { image: '/images/overit-brand/eye-knit-sweater-ecru.jpg', title: 'Slow Sunday', products: ['eye-intarsia-knit-sweater-ecru', 'ceramic-eye-table-lamp', 'tokyo-after-hours-book'] },
   { image: '/images/editorial/ed-11.jpg', title: 'Look 01', products: ['moto-leather-jacket-black', 'classic-logo-tee-black'] },
   { image: '/images/editorial/ed-12.jpg', title: 'Look 02', products: ['womens-overcoat-powder-blue', 'studded-shoulder-bag-silver'] },
   { image: '/images/editorial/ed-01.jpg', title: 'Look 03', products: ['sherpa-denim-jacket-indigo', 'tapered-chino-khaki'] },

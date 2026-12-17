@@ -1,4 +1,5 @@
 import { catalog } from '../features/catalog/catalog'
+import { overitBrandProducts } from './overitBrand'
 
 export type Gender = 'mens' | 'womens' | 'unisex' | 'kids'
 export type Category =
@@ -11,6 +12,8 @@ export type Category =
   | 'shirts'
   | 'knitwear'
   | 'dresses'
+  | 'home'
+  | 'books'
 
 export interface ProductColor {
   name: string
@@ -86,6 +89,8 @@ const DEFAULT_DETAILS: Record<Category, string[]> = {
   shirts: ['Regular fit', 'Button-down collar', 'Mother-of-pearl buttons', 'Back box pleat'],
   knitwear: ['Relaxed fit', 'Fully fashioned shoulders', 'Ribbed trims', 'Hand-finished in Portugal'],
   dresses: ['Fitted bodice, relaxed skirt', 'Button front', 'Chest flap pockets', 'Midi length'],
+  home: ['Handmade in Portugal', 'Each piece is unique', 'Ships in protective packaging'],
+  books: ['Hardcover', 'Published by OVER IT Publishing'],
 }
 
 const DEFAULT_FABRIC: Record<Category, string> = {
@@ -98,6 +103,8 @@ const DEFAULT_FABRIC: Record<Category, string> = {
   shirts: '100% cotton oxford. Machine wash 30°, iron medium heat.',
   knitwear: '70% merino wool, 30% cashmere. Hand wash cold, dry flat.',
   dresses: '100% cotton chambray. Machine wash cold, line dry.',
+  home: 'Glazed stoneware. Wipe clean with a dry cloth.',
+  books: 'Hardcover book. Keep away from direct sunlight.',
 }
 
 const seeds: Seed[] = [
@@ -190,6 +197,8 @@ function describe(s: Seed): string {
     shirts: 'A wardrobe workhorse with sharp tailoring details and a relaxed, modern fit.',
     knitwear: 'A tactile knit spun from a soft, warm blend and finished by hand.',
     dresses: 'A relaxed, utilitarian silhouette with a feminine, fitted bodice.',
+    home: 'A hand-finished object for the home, made in small batches.',
+    books: 'A cloth-bound photographic book from OVER IT Publishing.',
   }
   return `${lead[s.category]} The ${s.title} arrives in ${s.color.name.toLowerCase()} as part of the ${who} offering from ${s.tags.includes('winter-2026') ? 'OVER IT Winter 2026' : s.tags.includes('atelier') ? 'the OVER IT Atelier line' : 'OVER IT'}.`
 }
@@ -207,16 +216,20 @@ export const baseProducts: Product[] = seeds.map((s, i) => ({
 
 /**
  * Single product source for the whole storefront: Session 01 base products + the Session 06
- * expanded catalog (src/features/catalog), de-duplicated by slug (base wins).
+ * expanded catalog (src/features/catalog), de-duplicated by slug (base wins), led by the real
+ * OVER IT brand line (src/data/overitBrand.ts).
  */
 export const products: Product[] = (() => {
-  const seen = new Set(baseProducts.map((p) => p.slug))
-  // Kith-style studio packshots (light-grey seamless, on hanger) lead every card; the original
+  const brandSlugs = new Set(overitBrandProducts.map((p) => p.slug))
+  const seen = new Set([...brandSlugs, ...baseProducts.map((p) => p.slug)])
+  // Kith-style studio packshots (light-grey seamless, on hanger) lead every legacy card; the original
   // lifestyle photography becomes the hover / gallery images. Files: public/images/products/studio/<slug>.jpg
-  return [...baseProducts, ...catalog.filter((p) => !seen.has(p.slug))].map((p) => ({
+  const legacy = [...baseProducts.filter((p) => !brandSlugs.has(p.slug)), ...catalog.filter((p) => !seen.has(p.slug))].map((p) => ({
     ...p,
     images: [studioImage(p.slug), ...p.images.filter((src) => src !== studioImage(p.slug))],
   }))
+  // Real OVER IT brand products lead the catalog and keep their own photography (no studio file exists).
+  return [...overitBrandProducts, ...legacy]
 })()
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug)
@@ -239,4 +252,6 @@ export const categoryLabels: Record<Category, string> = {
   shirts: 'Shirts',
   knitwear: 'Knitwear',
   dresses: 'Dresses',
+  home: 'Home & Objects',
+  books: 'Books',
 }

@@ -226,7 +226,7 @@ export default function CollectionPage() {
     <div>
       {collection.heroImage ? (
         <section className="relative h-[42vh] min-h-[300px] bg-neutral-900 text-white overflow-hidden">
-          <img src={collection.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={collection.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: collection.heroPosition }} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-black/5" />
           <div className="absolute bottom-0 inset-x-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10">
             <h1 className="text-[28px] md:text-[44px] font-normal leading-tight">{collection.title}</h1>

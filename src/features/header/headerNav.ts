@@ -7,25 +7,25 @@ import type { HeaderEditorialTile, HeaderNavItem } from './types'
  */
 const editorialByLabel: Record<string, HeaderEditorialTile[]> = {
   New: [
-    { image: '/images/editorial/ed-11.jpg', title: 'Winter 2026', cta: 'Shop Now', to: '/collections/winter-2026' },
-    { image: '/images/editorial/ed-05.jpg', title: 'Atelier Essentials', cta: 'Shop Now', to: '/collections/atelier-essentials' },
+    { image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg', title: 'OVER IT Winter 2026', cta: 'Shop Now', to: '/collections/new' },
+    { image: '/images/overit-brand/ceramic-objects-interior.jpg', title: 'OVER IT Home', cta: 'Shop Objects & Books', to: '/collections/home-objects' },
   ],
   Mens: [
-    { image: '/images/editorial/ed-13.jpg', title: 'Technical Outerwear', cta: 'Shop Now', to: '/collections/technical-outerwear' },
-    { image: '/images/editorial/ed-02.jpg', title: 'Leather Season', cta: 'Shop Outerwear', to: '/collections/outerwear' },
+    { image: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg', title: 'The Core Collection', cta: 'Shop Now', to: '/collections/over-it-core' },
+    { image: '/images/overit-brand/washed-leather-jacket-back.jpg', title: 'Washed Leather', cta: 'Shop Outerwear', to: '/collections/outerwear' },
   ],
   Womens: [
-    { image: '/images/editorial/ed-03.jpg', title: 'Womens Winter 2026', cta: 'Discover', to: '/collections/womens-winter-2026' },
-    { image: '/images/editorial/ed-10.jpg', title: 'The Wool Coat', cta: 'Shop Coats', to: '/collections/outerwear' },
+    { image: '/images/overit-brand/over-it-crewneck-ecru.jpg', title: 'OVER IT Crewneck', cta: 'Shop Now', to: '/products/over-it-crewneck-ecru' },
+    { image: '/images/overit-brand/im-over-it-repeat-tee-white.jpg', title: "I'm Over It Repeat Tee", cta: 'Shop Tees', to: '/collections/tees' },
   ],
   Kids: [
     { image: '/images/products/1622290291468-a28f7a7dc6a8.jpg', title: 'Kids Box Logo', cta: 'Shop Kids', to: '/collections/kids' },
     { image: '/images/products/1519238263530-99bdd11df2ea.jpg', title: 'Mini Knitwear', cta: 'Shop Now', to: '/collections/kids' },
   ],
   Lookbook: [
-    { image: '/images/lookbook/hero.jpg', title: 'Winter 2026 Lookbook', cta: 'View', to: '/lookbook' },
-    { image: '/images/lookbook/journal-01.jpg', title: 'The Journal', cta: 'Read', to: '/journal' },
-    { image: '/images/editorial/ed-16.jpg', title: 'Release Calendar', cta: 'View Drops', to: '/releases' },
+    { image: '/images/overit-brand/eye-knit-sweater-ecru.jpg', title: "I'm Over It Lookbook", cta: 'View', to: '/lookbook' },
+    { image: '/images/overit-brand/book-open-coffee-table.jpg', title: 'The Journal', cta: 'Read', to: '/journal' },
+    { image: '/images/overit-brand/burgundy-stack-lamp-interior.jpg', title: 'OVER IT Home', cta: 'Shop Now', to: '/collections/home-objects' },
   ],
 }
 

@@ -173,6 +173,8 @@ const DETAILS: Record<Category, string[]> = {
   shirts: ['Regular fit', 'Mother-of-pearl buttons', 'Split yoke', 'Curved hem'],
   knitwear: ['Relaxed fit', 'Fully fashioned shoulders', 'Ribbed trims', 'Hand-finished in Portugal'],
   dresses: ['Relaxed fit', 'Midi length'],
+  home: ['Handmade in Portugal', 'Each piece is unique'],
+  books: ['Hardcover', 'Published by OVER IT Publishing'],
 }
 
 const FABRIC: Record<Category, string> = {
@@ -185,6 +187,8 @@ const FABRIC: Record<Category, string> = {
   shirts: '100% Egyptian cotton poplin, two-ply 120s. Machine wash 30°, iron medium heat.',
   knitwear: '70% merino wool, 30% cashmere, 12-gauge. Hand wash cold, dry flat.',
   dresses: '100% cotton. Machine wash cold.',
+  home: 'Glazed stoneware. Wipe clean with a dry cloth.',
+  books: 'Hardcover book. Keep away from direct sunlight.',
 }
 
 const LEAD: Record<Category, string> = {
@@ -197,6 +201,8 @@ const LEAD: Record<Category, string> = {
   shirts: 'A wardrobe workhorse with sharp tailoring details and a relaxed, modern fit.',
   knitwear: 'A tactile knit spun from a soft, warm yarn and finished by hand.',
   dresses: 'A relaxed silhouette in a refined fabric.',
+  home: 'A hand-finished object for the home, made in small batches.',
+  books: 'A cloth-bound photographic book from OVER IT Publishing.',
 }
 
 // ——— Seeds ————————————————————————————————————————————————————————

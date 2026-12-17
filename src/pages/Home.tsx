@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { BagLineIcon } from '../components/Icons'
 import ProductCard from '../components/ProductCard'
 import { productsIn } from '../data/collections'
-import { products } from '../data/products'
+import { overitBrandProducts } from '../data/overitBrand'
+import type { Product } from '../data/products'
 import { HomeSeo } from '../features/a11y'
 import ProductRail from '../features/carousel/ProductRail'
 import KithHeroCarousel, { type KithHeroSlide } from '../features/hero/KithHeroCarousel'
@@ -13,59 +14,81 @@ import { useHeroPreload } from '../features/perf'
  * Every image below is a real file under /public/images.
  */
 
-const byNewest = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-const renderCard = (p: (typeof products)[number], i: number) => <ProductCard product={p} priority={i < 5} />
+const byNewest = (list: Product[]) => [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+const renderCard = (p: Product, i: number) => <ProductCard product={p} priority={i < 5} />
 
+/** Real OVER IT apparel (brand photography) — leads the homepage. */
+const brandApparel = byNewest(overitBrandProducts.filter((p) => p.category !== 'home' && p.category !== 'books'))
+
+/*
+ * Brand photography is 1024×1024. Focal points keep faces / back prints in frame for the 2:1 desktop
+ * crop (shows the middle 50% of the height) and the 3:5 mobile crop (shows 60% of the width).
+ */
 const openingSlides: KithHeroSlide[] = [
   {
-    image: '/images/hero/winter-2026.jpg',
-    mobileImage: '/images/hero/winter-2026-mobile.jpg',
+    image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
     title: 'OVER IT Winter 2026',
     description:
-      'A study in weight and texture. Heavy leathers, brushed fleece and cold-weather staples cut for the city after dark, with outerwear, knitwear and accessories built to outlast the season.',
-    href: '/collections/winter-2026',
-    ctas: [
-      { label: 'Shop Now', to: '/collections/winter-2026' },
-      { label: 'A Closer Look', to: '/lookbook' },
-    ],
-  },
-  {
-    image: '/images/hero/lookbook.jpg',
-    mobileImage: '/images/hero/lookbook-mobile.jpg',
-    title: 'After Dark: The Winter 2026 Lookbook',
-    description: 'Ten looks from the season, photographed across Lisbon after hours. Shop every piece from the lookbook.',
-    href: '/lookbook',
-    ctas: [
-      { label: 'Shop Now', to: '/collections/winter-2026' },
-      { label: 'A Closer Look', to: '/lookbook' },
-    ],
-  },
-  {
-    image: '/images/lookbook/spread-01.jpg',
-    mobileImage: '/images/editorial/ed-01.jpg',
-    title: 'Mens Winter 2026',
-    description: 'Heavyweight fleece, leather and technical layers for the colder months.',
-    href: '/collections/mens',
-    ctas: [{ label: 'Shop Now', to: '/collections/mens' }],
-  },
-  {
-    image: '/images/lookbook/spread-02.jpg',
-    mobileImage: '/images/editorial/ed-04.jpg',
-    title: 'New Arrivals',
-    description: 'The latest releases from the OVER IT studio, updated weekly.',
+      'Shot after hours in a Lisbon rehearsal room. Heavyweight tees, washed denim and the OVER IT × Plutónio capsule, worn by the crew that made it.',
     href: '/collections/new',
-    ctas: [{ label: 'Shop Now', to: '/collections/new' }],
+    focalPoint: '50% 32%',
+    mobileFocalPoint: '50% 50%',
+    ctas: [
+      { label: 'Shop Now', to: '/collections/new' },
+      { label: 'A Closer Look', to: '/lookbook' },
+    ],
+  },
+  {
+    image: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
+    title: "I'm Over It — The Core Collection",
+    description: 'The pieces that say it for you. Washed fleece and heavyweight jersey, puff-printed and finished with the OVER IT eye.',
+    href: '/collections/over-it-core',
+    focalPoint: '50% 52%',
+    mobileFocalPoint: '38% 50%',
+    ctas: [{ label: 'Shop Now', to: '/collections/over-it-core' }],
+  },
+  {
+    image: '/images/overit-brand/built-from-nothing-tee-back.jpg',
+    title: 'Built From Nothing',
+    description: 'OVER IT × Plutónio. Graphic tees from the studio sessions — no shortcuts, nothing given.',
+    href: '/products/built-from-nothing-tee-cream',
+    focalPoint: '50% 40%',
+    mobileFocalPoint: '55% 50%',
+    ctas: [{ label: 'Shop Now', to: '/collections/tees' }],
+  },
+  {
+    image: '/images/overit-brand/washed-leather-jacket-back.jpg',
+    title: 'Washed Leather',
+    description: 'Vegetable-tanned lambskin, washed and distressed by hand, with the message debossed across the back.',
+    href: '/products/washed-leather-jacket-brown',
+    focalPoint: '50% 38%',
+    mobileFocalPoint: '62% 50%',
+    ctas: [{ label: 'Shop Now', to: '/products/washed-leather-jacket-brown' }],
   },
 ]
 
-const womensHero: KithHeroSlide = {
-  image: '/images/hero/womens-winter-2026.jpg',
-  mobileImage: '/images/hero/womens-winter-2026-mobile.jpg',
-  title: 'OVER IT Womens Winter 2026',
+const homeHero: KithHeroSlide = {
+  image: '/images/overit-brand/ceramic-objects-interior.jpg',
+  title: 'OVER IT Home: Objects & Books',
   description:
-    'Tailored wool coats, soft-shouldered outerwear and refined layers in a palette of powder, camel and ink, alongside knitwear and leather accessories.',
-  href: '/collections/womens-winter-2026',
-  ctas: [{ label: 'Shop Now', to: '/collections/womens-winter-2026' }],
+    'Hand-thrown ceramic lamps, sculptural vessels and cloth-bound photo books from OVER IT Publishing. Made in small batches in Portugal.',
+  href: '/collections/home-objects',
+  focalPoint: '50% 58%',
+  mobileFocalPoint: '45% 50%',
+  ctas: [{ label: 'Shop Now', to: '/collections/home-objects' }],
+}
+
+const knitHero: KithHeroSlide = {
+  image: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
+  title: 'The Eye, In Wool',
+  description: 'A chunky ecru intarsia knit, washed burgundy fleece and rugby stripes for the colder months.',
+  href: '/collections/over-it-core',
+  focalPoint: '50% 30%',
+  mobileFocalPoint: '50% 50%',
+  ctas: [
+    { label: 'Shop Now', to: '/collections/over-it-core' },
+    { label: 'A Closer Look', to: '/lookbook' },
+  ],
 }
 
 const technicalHero: KithHeroSlide = {
@@ -74,26 +97,18 @@ const technicalHero: KithHeroSlide = {
   title: 'OVER IT Technical Outerwear',
   description: 'Seam-sealed shells, insulated parkas and weatherproof layers engineered for altitude and asphalt alike.',
   href: '/collections/technical-outerwear',
-  ctas: [
-    { label: 'Shop Now', to: '/collections/technical-outerwear' },
-    { label: 'A Closer Look', to: '/lookbook' },
-  ],
+  ctas: [{ label: 'Shop Now', to: '/collections/technical-outerwear' }],
 }
 
-const atelierHero: KithHeroSlide = {
-  image: '/images/hero/atelier-essentials.jpg',
-  mobileImage: '/images/hero/atelier-essentials-mobile.jpg',
-  title: 'OVER IT Atelier Essentials',
-  description: 'Undyed knits, garment-washed fleece and loopback cotton. The quiet foundation of every wardrobe.',
-  href: '/collections/atelier-essentials',
-  ctas: [{ label: 'Shop Now', to: '/collections/atelier-essentials' }],
-}
+/** Core carousel leads with fleece, knit, leather and denim (the tees already lead New Arrivals). */
+const core = productsIn('over-it-core')
+const coreEdit = [...core.filter((p) => p.category !== 'tees'), ...core.filter((p) => p.category === 'tees')].slice(0, 12)
 
 const looks = [
-  { image: '/images/lookbook/look-01.jpg', label: 'Shop look 01' },
-  { image: '/images/lookbook/look-02.jpg', label: 'Shop look 02' },
-  { image: '/images/lookbook/look-03.jpg', label: 'Shop look 03' },
-  { image: '/images/lookbook/look-04.jpg', label: 'Shop look 04' },
+  { image: '/images/overit-brand/eye-box-tee-cream.jpg', to: '/products/eye-box-logo-tee-cream', label: 'Shop the look: Eye Box Logo Tee', position: '50% 50%' },
+  { image: '/images/overit-brand/im-over-it-tee-black-back.jpg', to: '/products/im-over-it-heavyweight-tee-black', label: "Shop the look: I'm Over It Heavyweight Tee", position: '45% 50%' },
+  { image: '/images/overit-brand/over-it-tee-green.jpg', to: '/products/over-it-wavy-tee-green', label: 'Shop the look: OVER IT Wavy Tee', position: '62% 50%' },
+  { image: '/images/overit-brand/im-over-it-repeat-tee-white.jpg', to: '/products/im-over-it-repeat-tee-white', label: "Shop the look: I'm Over It Repeat Tee", position: '50% 50%' },
 ]
 
 /** Kith "shop the look" row: four 3:4 portraits, 18px gaps, 24px gutters, round bag button, no text. */
@@ -103,8 +118,8 @@ function ShopTheLookRow() {
       <ul className="grid grid-cols-2 lg:grid-cols-4 gap-[18px]">
         {looks.map((l) => (
           <li key={l.image}>
-            <Link to="/lookbook" aria-label={l.label} className="group relative block aspect-[3/4] overflow-hidden bg-tile">
-              <img src={l.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
+            <Link to={l.to} aria-label={l.label} className="group relative block aspect-[3/4] overflow-hidden bg-tile">
+              <img src={l.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: l.position }} className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
               <span aria-hidden className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#333] shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
                 <BagLineIcon width={15} height={15} />
               </span>
@@ -124,18 +139,18 @@ export default function Home() {
       <HomeSeo />
 
       <KithHeroCarousel slides={openingSlides} headingLevel="h1" priority label="Featured campaigns" />
-      <ProductRail variant="kith" title="New Arrivals" products={byNewest.slice(0, 12)} shopAllHref="/collections/new" renderCard={renderCard} />
+      <ProductRail variant="kith" title="New Arrivals" products={brandApparel.slice(0, 12)} shopAllHref="/collections/new" renderCard={renderCard} />
 
-      <KithHeroCarousel slides={[womensHero]} />
-      <ProductRail variant="kith" title="Womens Winter 2026" products={productsIn('womens-winter-2026').slice(0, 12)} shopAllHref="/collections/womens-winter-2026" renderCard={renderCard} />
+      <KithHeroCarousel slides={[homeHero]} />
+      <ProductRail variant="kith" title="Home, Objects & Books" products={byNewest(productsIn('home-objects')).slice(0, 12)} shopAllHref="/collections/home-objects" renderCard={renderCard} />
 
-      <KithHeroCarousel slides={[technicalHero]} />
-      <ProductRail variant="kith" title="Technical Outerwear" products={productsIn('technical-outerwear').slice(0, 12)} shopAllHref="/collections/technical-outerwear" renderCard={renderCard} />
+      <KithHeroCarousel slides={[knitHero]} />
+      <ProductRail variant="kith" title="The Core Collection" products={coreEdit} shopAllHref="/collections/over-it-core" renderCard={renderCard} />
 
       <ShopTheLookRow />
 
-      <KithHeroCarousel slides={[atelierHero]} />
-      <ProductRail variant="kith" title="Atelier Essentials" products={productsIn('atelier-essentials').slice(0, 12)} shopAllHref="/collections/atelier-essentials" renderCard={renderCard} />
+      <KithHeroCarousel slides={[technicalHero]} />
+      <ProductRail variant="kith" title="Technical Outerwear" products={productsIn('technical-outerwear').filter((p) => !p.tags.includes('over-it-core')).slice(0, 12)} shopAllHref="/collections/technical-outerwear" renderCard={renderCard} />
     </>
   )
 }

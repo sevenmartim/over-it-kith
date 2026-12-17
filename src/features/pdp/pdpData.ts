@@ -18,7 +18,29 @@ const EDITORIAL_BY_SUBJECT = {
   womens: [3, 10, 12, 16].map(ed),
   neutral: [4, 8, 9, 14].map(ed),
 }
+/** Real OVER IT brand campaign frames — used for the brand line so galleries stay on-brand. */
+const BRAND_EDITORIAL = {
+  apparel: [
+    '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+    '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
+    '/images/overit-brand/built-from-nothing-tee-studio.jpg',
+    '/images/overit-brand/eye-box-tee-cream-seated.jpg',
+    '/images/overit-brand/im-over-it-repeat-tee-concrete.jpg',
+    '/images/overit-brand/rugby-stripe-polo-chocolate.jpg',
+  ],
+  home: [
+    '/images/overit-brand/ceramic-objects-interior.jpg',
+    '/images/overit-brand/burgundy-stack-lamp-interior.jpg',
+    '/images/overit-brand/book-open-coffee-table.jpg',
+    '/images/overit-brand/new-york-book-leather-sofa.jpg',
+  ],
+}
+const isBrandProduct = (product: Product) => product.images.some((src) => src.includes('/overit-brand/'))
+
 function editorialPoolFor(product: Product): string[] {
+  if (isBrandProduct(product)) {
+    return product.category === 'home' || product.category === 'books' ? BRAND_EDITORIAL.home : BRAND_EDITORIAL.apparel
+  }
   const { mens, womens, neutral } = EDITORIAL_BY_SUBJECT
   if (product.gender === 'womens') return [...womens, ...neutral]
   if (product.gender === 'mens') return [...mens, ...neutral]
@@ -262,6 +284,8 @@ const COMPLEMENTS: Record<Category, Category[]> = {
   shirts: ['pants', 'knitwear', 'sneakers', 'accessories'],
   knitwear: ['pants', 'outerwear', 'sneakers', 'accessories'],
   dresses: ['outerwear', 'accessories', 'sneakers', 'knitwear'],
+  home: ['books', 'home', 'accessories', 'knitwear'],
+  books: ['home', 'books', 'tees', 'accessories'],
 }
 
 /**

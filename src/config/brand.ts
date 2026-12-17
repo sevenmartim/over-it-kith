@@ -120,6 +120,8 @@ export const navigation: NavItem[] = [
         title: 'Latest',
         links: [
           { label: 'New Arrivals', to: '/collections/new' },
+          { label: "I'm Over It — Core", to: '/collections/over-it-core' },
+          { label: 'Home, Objects & Books', to: '/collections/home-objects' },
           { label: 'Winter 2026', to: '/collections/winter-2026' },
           { label: 'Atelier Essentials', to: '/collections/atelier-essentials' },
           { label: 'Technical Outerwear', to: '/collections/technical-outerwear' },
@@ -173,6 +175,7 @@ export const navigation: NavItem[] = [
       {
         title: 'Collections',
         links: [
+          { label: "I'm Over It — Core", to: '/collections/over-it-core' },
           { label: 'Winter 2026', to: '/collections/winter-2026' },
           { label: 'Atelier Essentials', to: '/collections/atelier-essentials' },
           { label: 'Technical Outerwear', to: '/collections/technical-outerwear' },

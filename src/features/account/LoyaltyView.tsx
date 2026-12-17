@@ -16,7 +16,7 @@ export function TierCard({ status, name }: { status: LoyaltyStatus; name?: strin
           <p className="text-[28px] md:text-[40px] font-semibold leading-none mt-3 tracking-tight">{tier.name}</p>
           <p className="text-[13px] text-white/70 mt-3">{tier.summary}</p>
         </div>
-        <BoxLogo className="!text-[11px] md:!text-[13px] shrink-0" />
+        <BoxLogo tone="light" height={34} />
       </div>
       <div className="mt-10 md:mt-14">
         <div className="flex items-end justify-between gap-4 mb-3">

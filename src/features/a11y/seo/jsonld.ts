@@ -16,7 +16,7 @@ export function organizationJsonLd(): JsonLdObject {
     name: brand.name,
     legalName: brand.legalName,
     url: `${SITE_URL}/`,
-    logo: absUrl('/favicon.svg'),
+    logo: absUrl('/favicon.png'),
     description: DEFAULT_DESCRIPTION,
     sameAs: SOCIAL_PROFILES,
     location: footer.stores.map((s) => ({

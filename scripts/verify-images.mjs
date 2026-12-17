@@ -33,7 +33,7 @@ function dims(buf, ext) {
 }
 
 let bad = 0
-const files = walk(join(root, 'public/images'))
+const files = walk(join(root, 'public/images')).filter((f) => /\.(jpe?g|png|svg|webp)$/i.test(f)) // skip manifests etc.
 for (const r of [...refs].sort()) {
   const p = join(root, 'public', r)
   if (!existsSync(p)) { console.error('MISSING  ', r); bad++; continue }
