@@ -3,6 +3,7 @@ import BoxLogo from '../../components/BoxLogo'
 import { CheckIcon } from '../../components/Icons'
 import { accountActions, formatDate, type Customer, type Order } from './account'
 import { drops, loyaltyStatus, pointsFor, tierRank, tiers, type LoyaltyStatus } from './loyalty'
+import { assetUrl } from '../../utils/assetUrl'
 
 const nf = new Intl.NumberFormat('en-IE')
 
@@ -58,7 +59,7 @@ export default function LoyaltyView({ customer, orders, onSignIn }: LoyaltyViewP
       ) : (
         <div className="grid md:grid-cols-2 bg-tile">
           <div className="aspect-[4/3] md:aspect-auto bg-tile">
-            <img src="/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg" alt="The OVER IT crew on a studio sofa" className="h-full w-full object-cover" loading="lazy" />
+            <img src={assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg')} alt="The OVER IT crew on a studio sofa" className="h-full w-full object-cover" loading="lazy" />
           </div>
           <div className="p-6 md:p-12 flex flex-col justify-center">
             <p className="micro text-muted">OVER IT Loyalty</p>
@@ -110,7 +111,7 @@ export default function LoyaltyView({ customer, orders, onSignIn }: LoyaltyViewP
             return (
               <li key={d.id} className="flex gap-4 md:gap-6 py-5 items-center">
                 <Link to={`/products/${d.product.slug}`} className="w-20 md:w-24 aspect-[4/5] bg-white shrink-0">
-                  <img src={d.product.images[0]} alt={d.product.title} className="h-full w-full object-cover" loading="lazy" />
+                  <img src={assetUrl(d.product.images[0])} alt={d.product.title} className="h-full w-full object-cover" loading="lazy" />
                 </Link>
                 <div className="flex-1 min-w-0 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-6">
                   <div>

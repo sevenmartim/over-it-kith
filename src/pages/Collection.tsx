@@ -7,6 +7,7 @@ import { useStore } from '../context/StoreContext'
 import { collectionBySlug, lookbookLooks } from '../data/collections'
 import { categoryLabels, productBySlug, products, type Category, type Product } from '../data/products'
 import NotFound from './NotFound'
+import { assetUrl } from '../utils/assetUrl'
 
 type Sort = 'featured' | 'price-asc' | 'price-desc' | 'newest'
 const SORTS: { id: Sort; label: string }[] = [
@@ -127,7 +128,7 @@ function Lookbook() {
             <article key={look.title} className={`grid md:grid-cols-12 gap-6 md:gap-10 items-end`}>
               <div className={`md:col-span-7 ${flip ? 'md:order-2 md:col-start-6' : ''}`}>
                 <div className="aspect-[4/5] bg-tile overflow-hidden">
-                  <img src={look.image} alt={look.title} loading={i < 2 ? 'eager' : 'lazy'} className="h-full w-full object-cover" />
+                  <img src={assetUrl(look.image)} alt={look.title} loading={i < 2 ? 'eager' : 'lazy'} className="h-full w-full object-cover" />
                 </div>
               </div>
               <div className={`md:col-span-4 ${flip ? 'md:order-1 md:col-start-1' : 'md:col-start-9'}`}>
@@ -138,7 +139,7 @@ function Lookbook() {
                     <li key={p.id}>
                       <Link to={`/products/${p.slug}`} className="flex items-center gap-4 group">
                         <span className="w-16 aspect-[4/5] bg-white overflow-hidden shrink-0">
-                          <img src={p.images[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
+                          <img src={assetUrl(p.images[0])} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
                         </span>
                         <span className="text-[13px]">
                           <span className="block font-medium group-hover:underline">{p.title}</span>
@@ -209,7 +210,7 @@ export default function CollectionPage() {
     return (
       <>
         <section className="relative h-[70vh] min-h-[420px] bg-neutral-900 text-white overflow-hidden">
-          <img src={collection.heroImage} alt={collection.title} className="absolute inset-0 h-full w-full object-cover" />
+          <img src={collection.heroImage ? assetUrl(collection.heroImage) : undefined} alt={collection.title} className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10" />
           <div className="absolute bottom-0 inset-x-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-12">
             <p className="micro">Lookbook</p>
@@ -226,7 +227,7 @@ export default function CollectionPage() {
     <div>
       {collection.heroImage ? (
         <section className="relative h-[42vh] min-h-[300px] bg-neutral-900 text-white overflow-hidden">
-          <img src={collection.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: collection.heroPosition }} />
+          <img src={assetUrl(collection.heroImage)} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: collection.heroPosition }} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-black/5" />
           <div className="absolute bottom-0 inset-x-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10">
             <h1 className="text-[28px] md:text-[44px] font-normal leading-tight">{collection.title}</h1>

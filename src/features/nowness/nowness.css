@@ -799,6 +799,38 @@
 .nowness-root .nw-stage.is-playing .nw-screen__img {
   animation-play-state: running;
 }
+/* Real film files: letterboxed, no simulated Ken-Burns or flicker. */
+.nowness-root .nw-screen__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.nowness-root .nw-screen__img--still {
+  position: absolute;
+  inset: 0;
+}
+.nowness-root .nw-stage.is-real .nw-screen__grain {
+  display: none;
+}
+
+/* Silent hover preview on film cards (fine pointers only; touch keeps the still). */
+.nowness-root .nw-thumb__preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.nowness-root .nw-thumb__preview.is-on {
+  opacity: 1;
+}
+
 .nowness-root .nw-screen__mark {
   position: absolute;
   top: 18px;

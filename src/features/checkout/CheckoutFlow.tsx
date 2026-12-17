@@ -6,6 +6,7 @@ import { CheckIcon, ChevronDown, CloseIcon } from '../../components/Icons'
 import { useStore, type CartLineDetailed } from '../../context/StoreContext'
 import { computeTotals, SHIPPING_METHODS, useCheckoutExtras, type ShippingMethod, type Totals } from './checkoutState'
 import { OrderNote, PromoField, TotalsRows } from './parts'
+import { assetUrl } from '../../utils/assetUrl'
 
 export const CHECKOUT_STEPS = ['Information', 'Shipping', 'Payment', 'Review', 'Confirmation'] as const
 export type CheckoutStep = (typeof CHECKOUT_STEPS)[number]
@@ -133,7 +134,7 @@ function LineList({ lines }: { lines: CartLineDetailed[] }) {
       {lines.map((l) => (
         <li key={l.key} className="flex gap-4 items-center">
           <div className="relative w-16 aspect-[4/5] bg-white border border-hair shrink-0">
-            <img src={l.product.images[0]} alt={l.product.title} className="h-full w-full object-cover" />
+            <img src={assetUrl(l.product.images[0])} alt={l.product.title} className="h-full w-full object-cover" />
             <span className="absolute -top-2 -right-2 h-5 min-w-5 px-1 bg-black text-white text-[10px] flex items-center justify-center">{l.qty}</span>
           </div>
           <div className="flex-1 min-w-0 text-[12px]">

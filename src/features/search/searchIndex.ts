@@ -4,6 +4,7 @@ import { campaigns } from '../../config/brand'
 import { collections, lookbookLooks, productsIn } from '../../data/collections'
 import { infoPages } from '../../data/pages'
 import { categoryLabels, products, type Product } from '../../data/products'
+import { assetUrl } from '../../utils/assetUrl'
 
 /* ------------------------------------------------------------------ */
 /* Types                                                              */
@@ -165,7 +166,7 @@ const editorialEntries: EditorialHit[] = [
     title: 'Release Calendar — Upcoming Drops',
     excerpt: 'Countdowns, drop dates and Notify Me alerts for every upcoming OVER IT release. Archive of past drops.',
     href: '/releases',
-    image: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
+    image: assetUrl('/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg'),
   },
   ...stores.map((st) => ({
     id: `store-${st.slug}`,
@@ -181,7 +182,7 @@ const editorialEntries: EditorialHit[] = [
     title: 'OVER IT Gallery',
     excerpt: 'Rotating exhibitions, sculptural objects and photography monographs curated in-house. Gallery spaces in Lisbon and Porto.',
     href: '/hospitality',
-    image: '/images/nowness/oi-im-over-it-black-tee-gallery.jpg',
+    image: assetUrl('/images/nowness/oi-im-over-it-black-tee-gallery.jpg'),
   },
   ...Object.entries(infoPages).map(([slug, page]) => ({
     id: `page-${slug}`,

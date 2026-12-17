@@ -6,6 +6,7 @@ import { CloseIcon, SearchIcon } from '../../components/Icons'
 import Price from '../../components/Price'
 import { featuredEditorial, highlight, search, suggestTerms, trendingProducts, type EditorialHit, type SearchLimits } from './searchIndex'
 import { useRecentSearches } from './useRecentSearches'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface AdvancedSearchOverlayProps {
   /** Whether the overlay is visible. */
@@ -362,7 +363,7 @@ export default function AdvancedSearchOverlay({
                           <Link to={c.href} tabIndex={-1} onClick={(e) => (e.preventDefault(), go(c.href))} className="flex items-center gap-3 px-2 py-2">
                             {c.image ? (
                               <span className="h-12 w-10 shrink-0 bg-tile overflow-hidden">
-                                <img src={c.image} alt="" className="h-full w-full object-cover" loading="lazy" />
+                                <img src={assetUrl(c.image)} alt="" className="h-full w-full object-cover" loading="lazy" />
                               </span>
                             ) : null}
                             <span className="flex-1 min-w-0">
@@ -466,7 +467,7 @@ function ProductTile({
     >
       <div className="aspect-[4/5] bg-white overflow-hidden">
         <img
-          src={p.images[0]}
+          src={assetUrl(p.images[0])}
           alt={p.title}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 group-data-[active]:scale-105"
@@ -508,7 +509,7 @@ function EditorialTile({
     >
       {hit.image ? (
         <div className={`${large ? 'aspect-[16/9]' : 'aspect-[3/2]'} bg-tile overflow-hidden`}>
-          <img src={hit.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 group-data-[active]:scale-105" />
+          <img src={assetUrl(hit.image)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 group-data-[active]:scale-105" />
         </div>
       ) : (
         <div className={`${large ? 'aspect-[16/9]' : 'aspect-[3/2]'} bg-tile flex items-center justify-center`}>

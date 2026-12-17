@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { getStore, stores } from './data'
 import { OpenBadge, StoreDetail } from './StoreParts'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface StoreDetailPageProps {
   /** Store slug. If omitted, read from the `:slug` route param. */
@@ -46,7 +47,7 @@ export default function StoreDetailPage({ slug: slugProp, storesHref = '/stores'
             <li key={s.slug}>
               <Link to={`${storesHref}/${s.slug}`} className="group block">
                 <div className="aspect-[4/5] bg-tile overflow-hidden">
-                  <img src={s.image} alt={s.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                  <img src={assetUrl(s.image)} alt={s.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                 </div>
                 <p className="mt-3 text-[15px] font-semibold">{s.city}</p>
                 <p className="text-[12px] text-muted">{s.neighborhood}</p>

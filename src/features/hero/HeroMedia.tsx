@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface HeroMediaProps {
   image: string
@@ -23,9 +24,9 @@ export default function HeroMedia({ image, mobileImage, alt, priority, focalPoin
   } as CSSProperties
   return (
     <picture>
-      {mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
+      {mobileImage && <source media="(max-width: 767px)" srcSet={assetUrl(mobileImage)} />}
       <img
-        src={image}
+        src={assetUrl(image)}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}

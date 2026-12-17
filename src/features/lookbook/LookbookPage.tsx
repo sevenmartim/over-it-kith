@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import AmbientVideo from '../../components/AmbientVideo'
 import { PlusIcon } from '../../components/Icons'
+import { overitClips, type OverItClip } from '../../data/overitVideos'
 import { lookbook as defaultChapter, productsForLook, type Look, type LookbookChapter } from './data'
 import ShopTheLookDrawer from './ShopTheLookDrawer'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface LookbookPageProps {
   /** Lookbook chapter to render. Defaults to Winter 2026 — Chapter Two. */
@@ -47,7 +50,7 @@ function LookImage({ look, onShop, eager, className = '' }: { look: Look; onShop
   return (
     <div className={`group relative bg-tile overflow-hidden ${className}`}>
       <img
-        src={look.image}
+        src={assetUrl(look.image)}
         alt={`Look ${pad(look.number)} — ${look.title}`}
         loading={eager ? 'eager' : 'lazy'}
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
@@ -119,11 +122,37 @@ function PairSpread({ looks, onShop }: { looks: Look[]; onShop: (l: Look) => voi
 function Interlude({ image, eyebrow, title }: { image: string; eyebrow: string; title: string }) {
   return (
     <section className="relative h-[60vh] min-h-[360px] md:h-[80vh] bg-tile overflow-hidden">
-      <img src={image} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={assetUrl(image)} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-black/25" />
       <div className="relative h-full flex flex-col items-center justify-center text-center text-white px-6">
         <p className="micro">{eyebrow}</p>
         <h2 className="text-[30px] md:text-[56px] font-normal leading-none mt-4">{title}</h2>
+      </div>
+    </section>
+  )
+}
+
+/** Small silent motion frames placed after a look (by look id) — never full-bleed, sources are ~640px. */
+const motionAfterLook: Record<string, { clip: OverItClip; caption: string }[]> = {
+  'look-01': [
+    { clip: overitClips['clip-01'], caption: 'Motion — Night Portraits' },
+    { clip: overitClips['clip-02'], caption: 'Motion — On Set, After Dark' },
+  ],
+  'look-07': [{ clip: overitClips['clip-04'], caption: 'Motion — Behind the Scenes' }],
+}
+
+function MotionFrames({ frames }: { frames: { clip: OverItClip; caption: string }[] }) {
+  return (
+    <section aria-label="Motion" className="bg-white px-5 md:px-10 py-10 md:py-16">
+      <div className={`mx-auto grid gap-3 md:gap-[18px] ${frames.length > 1 ? 'grid-cols-2 max-w-[1280px]' : 'max-w-[640px]'}`}>
+        {frames.map(({ clip, caption }) => (
+          <figure key={clip.id}>
+            <div className="relative aspect-[16/9] bg-tile overflow-hidden">
+              <AmbientVideo clip={clip} label={clip.description} className="absolute inset-0 h-full w-full" />
+            </div>
+            <figcaption className="micro text-muted mt-3">{caption}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )
@@ -149,8 +178,8 @@ export default function LookbookPage({ chapter = defaultChapter, journalPath = '
       {/* Hero */}
       <section className="relative h-[calc(100svh-64px)] min-h-[520px] md:h-[calc(100vh-64px)] max-h-[960px] bg-tile overflow-hidden">
         <picture>
-          <source media="(max-width: 767px)" srcSet={chapter.heroMobile} />
-          <img src={chapter.hero} alt={`${chapter.title} — ${chapter.season}`} className="absolute inset-0 h-full w-full object-cover" />
+          <source media="(max-width: 767px)" srcSet={assetUrl(chapter.heroMobile)} />
+          <img src={assetUrl(chapter.hero)} alt={`${chapter.title} — ${chapter.season}`} className="absolute inset-0 h-full w-full object-cover" />
         </picture>
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 px-5 md:px-10 pb-10 md:pb-16 text-white">
@@ -196,6 +225,7 @@ export default function LookbookPage({ chapter = defaultChapter, journalPath = '
               ) : (
                 <PairSpread looks={g} onShop={onShop} />
               )}
+              {motionAfterLook[last.id] ? <MotionFrames frames={motionAfterLook[last.id]} /> : null}
               {interlude ? <Interlude {...interlude} /> : null}
             </div>
           )

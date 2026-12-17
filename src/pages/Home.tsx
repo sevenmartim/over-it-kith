@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
 import { BagLineIcon } from '../components/Icons'
+import AmbientVideo from '../components/AmbientVideo'
 import ProductCard from '../components/ProductCard'
 import { productsIn } from '../data/collections'
 import { overitBrandProducts } from '../data/overitBrand'
+import { overitClips } from '../data/overitVideos'
 import type { Product } from '../data/products'
 import { HomeSeo } from '../features/a11y'
 import ProductRail from '../features/carousel/ProductRail'
 import KithHeroCarousel, { type KithHeroSlide } from '../features/hero/KithHeroCarousel'
 import { useHeroPreload } from '../features/perf'
+import { assetUrl } from '../utils/assetUrl'
 
 /*
  * Kith homepage cadence — nothing else: [hero] → [carousel] → [hero] → [carousel] … → footer.
@@ -26,7 +29,7 @@ const brandApparel = byNewest(overitBrandProducts.filter((p) => p.category !== '
  */
 const openingSlides: KithHeroSlide[] = [
   {
-    image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+    image: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
     title: 'OVER IT Winter 2026',
     description:
       'Shot after hours in a Lisbon rehearsal room. Heavyweight tees, washed denim and the OVER IT × Plutónio capsule, worn by the crew that made it.',
@@ -39,7 +42,7 @@ const openingSlides: KithHeroSlide[] = [
     ],
   },
   {
-    image: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
+    image: assetUrl('/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg'),
     title: "I'm Over It — The Core Collection",
     description: 'The pieces that say it for you. Washed fleece and heavyweight jersey, puff-printed and finished with the OVER IT eye.',
     href: '/collections/over-it-core',
@@ -48,7 +51,7 @@ const openingSlides: KithHeroSlide[] = [
     ctas: [{ label: 'Shop Now', to: '/collections/over-it-core' }],
   },
   {
-    image: '/images/overit-brand/built-from-nothing-tee-back.jpg',
+    image: assetUrl('/images/overit-brand/built-from-nothing-tee-back.jpg'),
     title: 'Built From Nothing',
     description: 'OVER IT × Plutónio. Graphic tees from the studio sessions — no shortcuts, nothing given.',
     href: '/products/built-from-nothing-tee-cream',
@@ -57,7 +60,7 @@ const openingSlides: KithHeroSlide[] = [
     ctas: [{ label: 'Shop Now', to: '/collections/tees' }],
   },
   {
-    image: '/images/overit-brand/washed-leather-jacket-back.jpg',
+    image: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
     title: 'Washed Leather',
     description: 'Vegetable-tanned lambskin, washed and distressed by hand, with the message debossed across the back.',
     href: '/products/washed-leather-jacket-brown',
@@ -68,7 +71,7 @@ const openingSlides: KithHeroSlide[] = [
 ]
 
 const homeHero: KithHeroSlide = {
-  image: '/images/overit-brand/ceramic-objects-interior.jpg',
+  image: assetUrl('/images/overit-brand/ceramic-objects-interior.jpg'),
   title: 'OVER IT Home: Objects & Books',
   description:
     'Hand-thrown ceramic lamps, sculptural vessels and cloth-bound photo books from OVER IT Publishing. Made in small batches in Portugal.',
@@ -79,7 +82,7 @@ const homeHero: KithHeroSlide = {
 }
 
 const knitHero: KithHeroSlide = {
-  image: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
+  image: assetUrl('/images/overit-brand/eye-knit-sweater-ecru.jpg'),
   title: 'The Eye, In Wool',
   description: 'A chunky ecru intarsia knit, washed burgundy fleece and rugby stripes for the colder months.',
   href: '/collections/over-it-core',
@@ -92,8 +95,8 @@ const knitHero: KithHeroSlide = {
 }
 
 const technicalHero: KithHeroSlide = {
-  image: '/images/overit-brand/washed-leather-jacket-back.jpg',
-  mobileImage: '/images/overit-brand/washed-leather-jacket-back.jpg',
+  image: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
+  mobileImage: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
   title: 'OVER IT Technical Outerwear',
   description: 'Washed leather and cold-weather layers, built to be worn in and handed down.',
   href: '/collections/technical-outerwear',
@@ -105,10 +108,10 @@ const core = productsIn('over-it-core')
 const coreEdit = [...core.filter((p) => p.category !== 'tees'), ...core.filter((p) => p.category === 'tees')].slice(0, 12)
 
 const looks = [
-  { image: '/images/overit-brand/eye-box-tee-cream.jpg', to: '/products/eye-box-logo-tee-cream', label: 'Shop the look: Eye Box Logo Tee', position: '50% 50%' },
-  { image: '/images/overit-brand/im-over-it-tee-black-back.jpg', to: '/products/im-over-it-heavyweight-tee-black', label: "Shop the look: I'm Over It Heavyweight Tee", position: '45% 50%' },
-  { image: '/images/overit-brand/over-it-tee-green.jpg', to: '/products/over-it-wavy-tee-green', label: 'Shop the look: OVER IT Wavy Tee', position: '62% 50%' },
-  { image: '/images/overit-brand/im-over-it-repeat-tee-white.jpg', to: '/products/im-over-it-repeat-tee-white', label: "Shop the look: I'm Over It Repeat Tee", position: '50% 50%' },
+  { image: assetUrl('/images/overit-brand/eye-box-tee-cream.jpg'), to: '/products/eye-box-logo-tee-cream', label: 'Shop the look: Eye Box Logo Tee', position: '50% 50%' },
+  { image: assetUrl('/images/overit-brand/im-over-it-tee-black-back.jpg'), to: '/products/im-over-it-heavyweight-tee-black', label: "Shop the look: I'm Over It Heavyweight Tee", position: '45% 50%' },
+  { image: assetUrl('/images/overit-brand/over-it-tee-green.jpg'), to: '/products/over-it-wavy-tee-green', label: 'Shop the look: OVER IT Wavy Tee', position: '62% 50%' },
+  { image: assetUrl('/images/overit-brand/im-over-it-repeat-tee-white.jpg'), to: '/products/im-over-it-repeat-tee-white', label: "Shop the look: I'm Over It Repeat Tee", position: '50% 50%' },
 ]
 
 /** Kith "shop the look" row: four 3:4 portraits, 18px gaps, 24px gutters, round bag button, no text. */
@@ -119,7 +122,7 @@ function ShopTheLookRow() {
         {looks.map((l) => (
           <li key={l.image}>
             <Link to={l.to} aria-label={l.label} className="group relative block aspect-[3/4] overflow-hidden bg-tile">
-              <img src={l.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: l.position }} className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
+              <img src={assetUrl(l.image)} alt="" loading="lazy" decoding="async" style={{ objectPosition: l.position }} className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
               <span aria-hidden className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#333] shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
                 <BagLineIcon width={15} height={15} />
               </span>
@@ -127,6 +130,24 @@ function ShopTheLookRow() {
           </li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+/** A quiet motion moment in the lower half: two small, silent landscape frames with a micro caption. */
+const motionPair = [overitClips['clip-03'], overitClips['clip-01']]
+
+function MotionPair() {
+  return (
+    <section aria-label="OVER IT in motion" className="px-[18px] lg:px-6 pb-[60px]">
+      <ul className="mx-auto grid max-w-[1120px] grid-cols-2 gap-[18px]">
+        {motionPair.map((c) => (
+          <li key={c.id} className="relative aspect-[16/9] overflow-hidden bg-tile">
+            <AmbientVideo clip={c} label={c.description} className="absolute inset-0 h-full w-full" />
+          </li>
+        ))}
+      </ul>
+      <p className="micro text-muted mx-auto mt-3 max-w-[1120px]">OVER IT Essentials — In Motion</p>
     </section>
   )
 }
@@ -148,6 +169,7 @@ export default function Home() {
       <ProductRail variant="kith" title="The Core Collection" products={coreEdit} shopAllHref="/collections/over-it-core" renderCard={renderCard} />
 
       <ShopTheLookRow />
+      <MotionPair />
 
       <KithHeroCarousel slides={[technicalHero]} />
       <ProductRail variant="kith" title="Technical Outerwear" products={productsIn('technical-outerwear').filter((p) => !p.tags.includes('over-it-core')).slice(0, 12)} shopAllHref="/collections/technical-outerwear" renderCard={renderCard} />

@@ -9,6 +9,7 @@ import ColorSwatches from './ColorSwatches'
 import QuickAddBar from './QuickAddBar'
 import { useQuickAdd } from './useQuickAdd'
 import type { AddToCartHandler } from './types'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface EnhancedProductCardProps {
   product: Product
@@ -118,7 +119,7 @@ export default function EnhancedProductCard({
         <Link to={href} aria-label={`${current.title} — ${current.color.name}`} className="block h-full w-full" draggable={false}>
           <img
             key={primary}
-            src={primary}
+            src={assetUrl(primary)}
             alt={`${current.title} — ${current.color.name}`}
             loading={priority ? 'eager' : 'lazy'}
             draggable={false}
@@ -129,7 +130,7 @@ export default function EnhancedProductCard({
           {secondary ? (
             <img
               key={secondary}
-              src={secondary}
+              src={assetUrl(secondary)}
               alt=""
               aria-hidden="true"
               loading="lazy"

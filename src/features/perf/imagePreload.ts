@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { assetUrl } from '../../utils/assetUrl'
 
 const warmed = new Set<string>()
 
@@ -21,7 +22,7 @@ export function preloadImages(urls: string[]): Promise<void> {
             warmed.delete(u)
             resolve()
           }
-          img.src = u
+          img.src = assetUrl(u)
         }),
     ),
   ).then(() => undefined)
@@ -33,6 +34,7 @@ export function preloadImages(urls: string[]): Promise<void> {
  */
 export function addImagePreloadHint(href: string, opts: { media?: string; fetchPriority?: 'high' | 'low' | 'auto' } = {}): () => void {
   if (typeof document === 'undefined') return () => {}
+  href = assetUrl(href)
   const selector = `link[rel="preload"][as="image"][href="${CSS.escape(href)}"]`
   if (document.head.querySelector(selector)) return () => {}
   const link = document.createElement('link')

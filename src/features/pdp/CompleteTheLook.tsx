@@ -5,6 +5,7 @@ import { CheckIcon, ChevronDown } from '../../components/Icons'
 import { useStore } from '../../context/StoreContext'
 import type { Product } from '../../data/products'
 import { completeTheLook } from './pdpData'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface CompleteTheLookProps {
   product: Product
@@ -81,7 +82,7 @@ export default function CompleteTheLook({ product, items: itemsProp, image: imag
 
       <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 md:gap-10 lg:gap-16">
         <div className="relative bg-tile aspect-[4/5] overflow-hidden md:sticky md:top-[120px] md:self-start">
-          <img src={image} alt={`${product.title} styled in an OVER IT look`} loading="lazy" className="h-full w-full object-cover" />
+          <img src={assetUrl(image)} alt={`${product.title} styled in an OVER IT look`} loading="lazy" className="h-full w-full object-cover" />
           <span className="absolute bottom-4 left-4 micro !text-[10px] bg-white px-2 py-1">Shop the Look</span>
         </div>
 
@@ -105,7 +106,7 @@ export default function CompleteTheLook({ product, items: itemsProp, image: imag
                   </button>
                   <Link to={`/products/${p.slug}`} className="shrink-0 w-[84px] md:w-[112px] aspect-[4/5] bg-white overflow-hidden group">
                     <img
-                      src={p.images[0]}
+                      src={assetUrl(p.images[0])}
                       alt={`${p.title} — ${p.color.name}`}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"

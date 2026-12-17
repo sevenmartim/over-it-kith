@@ -1,3 +1,4 @@
+import { assetUrl } from '../../../utils/assetUrl'
 import { brand, footer } from '../../../config/brand'
 import type { Collection } from '../../../data/collections'
 import type { Product } from '../../../data/products'
@@ -16,7 +17,7 @@ export function organizationJsonLd(): JsonLdObject {
     name: brand.name,
     legalName: brand.legalName,
     url: `${SITE_URL}/`,
-    logo: absUrl('/favicon.png'),
+    logo: absUrl(assetUrl('/favicon.png')),
     description: DEFAULT_DESCRIPTION,
     sameAs: SOCIAL_PROFILES,
     location: footer.stores.map((s) => ({

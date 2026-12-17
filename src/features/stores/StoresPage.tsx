@@ -5,6 +5,7 @@ import { openStatus } from './hours'
 import StoreMap, { type MapView } from './StoreMap'
 import { OpenBadge, StoreDetail } from './StoreParts'
 import { useNow } from './useNow'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface StoresPageProps {
   /** Override the store list (defaults to all OVER IT flagships). */
@@ -22,7 +23,7 @@ type RegionFilter = Region | 'all'
  * dot-matrix map with pins, store list, and a full detail panel for the selected store.
  * Selection is mirrored to `?store=<slug>` so locations are linkable.
  */
-export default function StoresPage({ stores = allStores, heroImage = '/images/overit-brand/burgundy-stack-lamp-interior.jpg', hospitalityHref = '/hospitality' }: StoresPageProps) {
+export default function StoresPage({ stores = allStores, heroImage = assetUrl('/images/overit-brand/burgundy-stack-lamp-interior.jpg'), hospitalityHref = '/hospitality' }: StoresPageProps) {
   const [params, setParams] = useSearchParams()
   const [region, setRegion] = useState<RegionFilter>('all')
   const [openOnly, setOpenOnly] = useState(false)
@@ -70,7 +71,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/ov
     <div className="bg-white">
       {/* Hero */}
       <section className="relative h-[62vh] min-h-[420px] max-h-[720px] overflow-hidden bg-tile">
-        <img src={heroImage} alt="Burgundy stacked ceramic lamp in a warmly lit OVER IT interior" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={assetUrl(heroImage)} alt="Burgundy stacked ceramic lamp in a warmly lit OVER IT interior" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10 md:pb-14 text-white">
           <p className="micro">Flagship Stores</p>
@@ -161,7 +162,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/ov
                         className={`group w-full text-left flex gap-4 py-4 pl-3 pr-2 border-l-2 transition-colors ${active ? 'border-black bg-tile' : 'border-transparent hover:bg-tile/60'}`}
                       >
                         <div className="w-[88px] md:w-[104px] aspect-[4/5] shrink-0 bg-tile overflow-hidden">
-                          <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                          <img src={assetUrl(s.image)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                         </div>
                         <div className="min-w-0 flex-1 py-0.5">
                           <div className="flex items-start justify-between gap-3">
@@ -212,7 +213,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/ov
                 className="group text-left shrink-0 w-[62%] sm:w-[40%] md:w-auto snap-start"
               >
                 <div className="relative aspect-[3/4] bg-tile overflow-hidden">
-                  <img src={s.image} alt={`${s.name}: ${s.alts.image}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                  <img src={assetUrl(s.image)} alt={`${s.name}: ${s.alts.image}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                   <p className="absolute bottom-4 left-4 text-white text-[18px] font-semibold">{s.city}</p>
                 </div>
@@ -227,7 +228,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/ov
       <section className="mt-20 md:mt-28 bg-tile">
         <div className="mx-auto max-w-[1440px] grid md:grid-cols-2">
           <div className="aspect-[4/3] md:aspect-auto md:min-h-[520px] overflow-hidden">
-            <img src="/images/nowness/oi-im-over-it-black-tee-gallery.jpg" alt="The I'm Over It tee in black, photographed in the OVER IT Gallery" loading="lazy" className="h-full w-full object-cover" />
+            <img src={assetUrl('/images/nowness/oi-im-over-it-black-tee-gallery.jpg')} alt="The I'm Over It tee in black, photographed in the OVER IT Gallery" loading="lazy" className="h-full w-full object-cover" />
           </div>
           <div className="flex flex-col justify-center px-6 py-12 md:px-16 lg:px-24">
             <p className="micro text-muted">Art Gallery</p>

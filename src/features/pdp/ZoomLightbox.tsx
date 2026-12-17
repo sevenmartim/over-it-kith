@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent, type Pointer
 import { ChevronLeft, ChevronRight, CloseIcon, MinusIcon, PlusIcon } from '../../components/Icons'
 import type { GalleryImage } from './pdpData'
 import { useModalBehavior } from './useModalBehavior'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface ZoomLightboxProps {
   images: GalleryImage[]
@@ -61,7 +62,7 @@ export default function ZoomLightbox({ images, index, onIndexChange, onClose, ti
     if (index === null) return
     ;[index + 1, index - 1].forEach((i) => {
       const img = new Image()
-      img.src = images[(i + count) % count].src
+      img.src = assetUrl(images[(i + count) % count].src)
     })
   }, [index, images, count])
 
@@ -156,7 +157,7 @@ export default function ZoomLightbox({ images, index, onIndexChange, onClose, ti
           {!loaded ? <div className="absolute inset-0 flex items-center justify-center micro text-muted">Loading</div> : null}
           <img
             key={current.src}
-            src={current.src}
+            src={assetUrl(current.src)}
             alt={current.alt}
             draggable={false}
             onLoad={() => setLoaded(true)}
@@ -199,7 +200,7 @@ export default function ZoomLightbox({ images, index, onIndexChange, onClose, ti
               aria-current={i === index}
               className={`shrink-0 h-16 w-[52px] md:h-20 md:w-16 bg-white border transition-colors ${i === index ? 'border-black' : 'border-transparent hover:border-neutral-400'}`}
             >
-              <img src={img.src} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <img src={assetUrl(img.src)} alt="" className="h-full w-full object-cover" loading="lazy" />
             </button>
           ))}
         </div>

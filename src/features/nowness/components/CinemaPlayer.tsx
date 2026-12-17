@@ -29,11 +29,15 @@ const isTyping = (t: EventTarget | null) => {
 }
 
 /**
- * Simulated cinema player: the film still plays as an ambient Ken-Burns "video" while a
- * requestAnimationFrame clock advances the timeline. Mount with `key={film.slug}` to reset.
+ * Cinema player. Films with a `videoSrc` play the real file (duration from its metadata); the rest
+ * are simulated — the still plays as an ambient Ken-Burns "video" while a requestAnimationFrame
+ * clock advances the timeline. Mount with `key={film.slug}` to reset.
  */
 export default function CinemaPlayer({ film, prev, next, list }: Props) {
-  const total = durationToSeconds(film.duration)
+  const real = !!film.videoSrc
+  const video = useRef<HTMLVideoElement>(null)
+  const [metaDuration, setMetaDuration] = useState<number | null>(null)
+  const total = metaDuration ?? durationToSeconds(film.duration)
   const stage = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLDivElement>(null)
   const timeRef = useRef(0)
@@ -49,9 +53,36 @@ export default function CinemaPlayer({ film, prev, next, list }: Props) {
   const [idle, setIdle] = useState(false)
   const [hover, setHover] = useState<number | null>(null)
 
-  /* ---- clock ---- */
+  /* ---- real video: mirror play state, mute and position ---- */
   useEffect(() => {
-    if (!playing) return
+    const v = video.current
+    if (!real || !v) return
+    if (playing) void v.play().catch(() => setPlaying(false))
+    else v.pause()
+  }, [playing, real])
+
+  useEffect(() => {
+    if (video.current) video.current.muted = muted
+  }, [muted])
+
+  useEffect(() => {
+    if (!real || !playing) return
+    let raf = 0
+    const tick = () => {
+      const v = video.current
+      if (v && !dragging.current) {
+        timeRef.current = v.currentTime
+        setTime(v.currentTime)
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [playing, real])
+
+  /* ---- simulated clock ---- */
+  useEffect(() => {
+    if (!playing || real) return
     let raf = 0
     let last = performance.now()
     const tick = (now: number) => {
@@ -70,15 +101,16 @@ export default function CinemaPlayer({ film, prev, next, list }: Props) {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [playing, total])
+  }, [playing, total, real])
 
   const seek = useCallback(
     (sec: number) => {
       timeRef.current = Math.max(0, Math.min(total, sec))
       setTime(timeRef.current)
+      if (real && video.current) video.current.currentTime = timeRef.current
       if (timeRef.current < total) setEnded(false)
     },
-    [total],
+    [total, real],
   )
 
   const play = useCallback(() => {
@@ -179,7 +211,7 @@ export default function CinemaPlayer({ film, prev, next, list }: Props) {
   return (
     <div
       ref={stage}
-      className={`nw-stage${playing ? ' is-playing' : ''}${started ? ' is-started' : ''}${fullscreen ? ' is-fullscreen' : ''}${showControls ? '' : ' is-idle'}`}
+      className={`nw-stage${real ? ' is-real' : ''}${playing ? ' is-playing' : ''}${started ? ' is-started' : ''}${fullscreen ? ' is-fullscreen' : ''}${showControls ? '' : ' is-idle'}`}
       onPointerMove={poke}
     >
       {prev ? (
@@ -190,7 +222,33 @@ export default function CinemaPlayer({ film, prev, next, list }: Props) {
 
       <div className="nw-screen">
         <div className="nw-screen__media" onClick={toggle} aria-hidden="true">
-          <img src={img(film.image)} alt="" className="nw-screen__img" draggable={false} style={{ objectPosition: focusOf(film.image, film.focus) }} />
+          {real ? (
+            <video
+              ref={video}
+              src={film.videoSrc}
+              className="nw-screen__video"
+              preload="metadata"
+              playsInline
+              disablePictureInPicture
+              onLoadedMetadata={(e) => {
+                const d = e.currentTarget.duration
+                if (Number.isFinite(d) && d > 0) setMetaDuration(d)
+              }}
+              onEnded={() => {
+                setPlaying(false)
+                setEnded(true)
+              }}
+            />
+          ) : null}
+          {!real || !started ? (
+            <img
+              src={img(film.image)}
+              alt=""
+              className={`nw-screen__img${real ? ' nw-screen__img--still' : ''}`}
+              draggable={false}
+              style={{ objectPosition: focusOf(film.image, film.focus) }}
+            />
+          ) : null}
           <div className="nw-screen__grain" />
         </div>
         <EyeMark tone="white" className="nw-screen__mark" />
@@ -230,7 +288,7 @@ export default function CinemaPlayer({ film, prev, next, list }: Props) {
               {playing ? <IconPause size={16} /> : <IconPlay size={16} />}
             </button>
             <span className="nw-controls__time" aria-live="off">
-              {formatTime(time)} <span className="nw-controls__sep">/</span> {film.duration}
+              {formatTime(time)} <span className="nw-controls__sep">/</span> {formatTime(total)}
             </span>
             <div
               ref={bar}
@@ -241,7 +299,7 @@ export default function CinemaPlayer({ film, prev, next, list }: Props) {
               aria-valuemin={0}
               aria-valuemax={total}
               aria-valuenow={Math.round(time)}
-              aria-valuetext={`${formatTime(time)} of ${film.duration}`}
+              aria-valuetext={`${formatTime(time)} of ${formatTime(total)}`}
               onPointerDown={onBarDown}
               onPointerMove={onBarMove}
               onPointerUp={onBarUp}

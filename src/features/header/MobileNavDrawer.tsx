@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import BoxLogo from '../../components/BoxLogo'
 import { BagIcon, ChevronLeft, ChevronRight, CloseIcon, SearchIcon, UserIcon } from '../../components/Icons'
 import type { HeaderCurrencyOption, HeaderNavItem, NavLink } from './types'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface MobileNavDrawerProps {
   open: boolean
@@ -157,7 +158,7 @@ export default function MobileNavDrawer({
                   {featured.map((t) => (
                     <Link key={t.image} to={t.to} onClick={onClose} className="snap-start shrink-0 w-[42%] min-w-[140px]">
                       <div className="aspect-[4/5] bg-tile overflow-hidden">
-                        <img src={t.image} alt={t.title} loading="lazy" className="h-full w-full object-cover" />
+                        <img src={assetUrl(t.image)} alt={t.title} loading="lazy" className="h-full w-full object-cover" />
                       </div>
                       <p className="micro mt-2 !text-[10px]">{t.title}</p>
                     </Link>
@@ -238,7 +239,7 @@ export default function MobileNavDrawer({
                     {sub.editorial.slice(0, 2).map((t) => (
                       <Link key={t.image} to={t.to} onClick={onClose} className="block">
                         <div className="aspect-[4/5] bg-tile overflow-hidden">
-                          <img src={t.image} alt={t.title} loading="lazy" className="h-full w-full object-cover" />
+                          <img src={assetUrl(t.image)} alt={t.title} loading="lazy" className="h-full w-full object-cover" />
                         </div>
                         <p className="micro mt-2 !text-[10px]">{t.title}</p>
                         <p className="micro mt-0.5 !text-[10px] text-muted underline underline-offset-4">{t.cta}</p>

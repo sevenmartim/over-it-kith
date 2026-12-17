@@ -5,6 +5,7 @@ import Price from '../../components/Price'
 import { useStore } from '../../context/StoreContext'
 import type { Product } from '../../data/products'
 import { productsForLook, type Look } from './data'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface ShopTheLookDrawerProps {
   /** Whether the drawer is visible. */
@@ -99,7 +100,7 @@ export default function ShopTheLookDrawer({ open, onClose, look }: ShopTheLookDr
         <div className="flex-1 overflow-y-auto overscroll-contain">
           <div className="flex gap-4 p-5 border-b border-hair">
             <div className="w-20 aspect-[3/4] bg-tile overflow-hidden shrink-0">
-              <img src={look.image} alt={look.title} className="h-full w-full object-cover" />
+              <img src={assetUrl(look.image)} alt={look.title} className="h-full w-full object-cover" />
             </div>
             <div className="min-w-0">
               <p className="micro text-muted">{label}</p>
@@ -114,7 +115,7 @@ export default function ShopTheLookDrawer({ open, onClose, look }: ShopTheLookDr
               <li key={p.id} className="p-5 border-b border-hair">
                 <div className="flex gap-4">
                   <Link to={`/products/${p.slug}`} onClick={onClose} className="w-24 aspect-[4/5] bg-white overflow-hidden shrink-0 block">
-                    <img src={p.images[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
+                    <img src={assetUrl(p.images[0])} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
                   </Link>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-3">

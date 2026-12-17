@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import AmbientVideo from '../../components/AmbientVideo'
 import Price from '../../components/Price'
+import { overitClips } from '../../data/overitVideos'
 import { galleryFeatures, galleryWall, gallerySpaces as allSpaces, getStore, programme, type GallerySpace } from './data'
 import { HoursTable, OpenBadge } from './StoreParts'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface HospitalityPageProps {
   spaces?: GallerySpace[]
@@ -16,7 +19,7 @@ export interface HospitalityPageProps {
  * (exhibitions / objects / monographs / talks), what's on view, features and a photo wall.
  * The route keeps its legacy path so existing links keep working.
  */
-export default function HospitalityPage({ spaces = allSpaces, heroImage = '/images/nowness/oi-im-over-it-black-tee-gallery.jpg', storesHref = '/stores' }: HospitalityPageProps) {
+export default function HospitalityPage({ spaces = allSpaces, heroImage = assetUrl('/images/nowness/oi-im-over-it-black-tee-gallery.jpg'), storesHref = '/stores' }: HospitalityPageProps) {
   const [tab, setTab] = useState(0)
   const section = programme[tab] ?? programme[0]
 
@@ -24,7 +27,7 @@ export default function HospitalityPage({ spaces = allSpaces, heroImage = '/imag
     <div className="bg-white">
       {/* Hero */}
       <section className="relative h-[78vh] min-h-[480px] max-h-[860px] overflow-hidden bg-tile">
-        <img src={heroImage} alt="The I'm Over It tee in black, photographed in the OVER IT Gallery" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={assetUrl(heroImage)} alt="The I'm Over It tee in black, photographed in the OVER IT Gallery" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10 md:pb-16 text-white">
           <p className="micro">OVER IT Art Gallery</p>
@@ -45,6 +48,12 @@ export default function HospitalityPage({ spaces = allSpaces, heroImage = '/imag
         <p className="mt-5 text-[20px] md:text-[30px] leading-[1.3] font-medium tracking-[-0.01em]">
           Every OVER IT store was built around a wall worth looking at. The OVER IT Gallery is where we show the work that shapes ours — free to visit, no purchase necessary.
         </p>
+        <figure className="mt-12 md:mt-16 mx-auto max-w-[560px]">
+          <div className="relative aspect-[16/9] bg-tile overflow-hidden">
+            <AmbientVideo clip={overitClips['clip-04']} label={overitClips['clip-04'].description} className="absolute inset-0 h-full w-full" />
+          </div>
+          <figcaption className="micro text-muted mt-3">Behind the Scenes</figcaption>
+        </figure>
       </section>
 
       {/* Locations */}
@@ -60,7 +69,7 @@ export default function HospitalityPage({ spaces = allSpaces, heroImage = '/imag
             return (
               <li key={c.slug} className="flex flex-col">
                 <Link to={`${storesHref}?store=${c.storeSlug}`} className="group block aspect-[4/3] bg-tile overflow-hidden">
-                  <img src={c.image} alt={c.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                  <img src={assetUrl(c.image)} alt={c.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                 </Link>
                 <div className="mt-4 flex items-start justify-between gap-4">
                   <div>
@@ -90,7 +99,7 @@ export default function HospitalityPage({ spaces = allSpaces, heroImage = '/imag
               Exhibitions are free to visit. Objects and monographs on view are made or published by OVER IT and can be taken home.
             </p>
             <div className="mt-8 hidden lg:block aspect-[4/5] bg-white overflow-hidden">
-              <img src="/images/nowness/oi-ceramics-sideboard.jpg" alt="Hand-thrown OVER IT ceramics on a sideboard" loading="lazy" className="h-full w-full object-cover" />
+              <img src={assetUrl('/images/nowness/oi-ceramics-sideboard.jpg')} alt="Hand-thrown OVER IT ceramics on a sideboard" loading="lazy" className="h-full w-full object-cover" />
             </div>
           </div>
           <div className="lg:col-span-8">
@@ -147,7 +156,7 @@ export default function HospitalityPage({ spaces = allSpaces, heroImage = '/imag
         {galleryFeatures.map((f, i) => (
           <div key={f.title} className="grid gap-6 md:gap-12 md:grid-cols-2 md:items-center">
             <div className={`aspect-[4/3] bg-tile overflow-hidden ${i % 2 ? 'md:order-2' : ''}`}>
-              <img src={f.image} alt={f.imageAlt} loading="lazy" className="h-full w-full object-cover" />
+              <img src={assetUrl(f.image)} alt={f.imageAlt} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="md:px-8 lg:px-16">
               <p className="micro text-muted">{f.eyebrow}</p>
@@ -172,7 +181,7 @@ export default function HospitalityPage({ spaces = allSpaces, heroImage = '/imag
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3">
           {galleryWall.map((g) => (
             <div key={g.src} className="aspect-square bg-tile overflow-hidden">
-              <img src={g.src} alt={g.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
+              <img src={assetUrl(g.src)} alt={g.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
             </div>
           ))}
         </div>
@@ -180,7 +189,7 @@ export default function HospitalityPage({ spaces = allSpaces, heroImage = '/imag
 
       {/* Evenings banner */}
       <section className="relative overflow-hidden bg-black text-white">
-        <img src="/images/nowness/oi-eye-tee-gallery-sofa.jpg" alt="The OVER IT eye tee on a sofa in the gallery" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-55" />
+        <img src={assetUrl('/images/nowness/oi-eye-tee-gallery-sofa.jpg')} alt="The OVER IT eye tee on a sofa in the gallery" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-55" />
         <div className="relative mx-auto max-w-[1440px] px-5 md:px-10 py-20 md:py-32 text-center">
           <p className="micro">Thursday – Saturday</p>
           <h2 className="mt-4 text-[30px] md:text-[52px] font-normal leading-[1.02]">Late Viewings in Lisbon</h2>

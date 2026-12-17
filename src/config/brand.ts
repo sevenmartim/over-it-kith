@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assetUrl'
 // Central brand configuration — edit this file to re-skin the storefront.
 
 export type Currency = 'EUR' | 'USD' | 'GBP'
@@ -69,8 +70,8 @@ export const campaigns: Campaign[] = [
     title: 'OVER IT Winter 2026',
     description:
       'A study in weight and texture. Heavy leathers, brushed fleece and cold-weather staples cut for the city after dark.',
-    image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
-    mobileImage: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+    image: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
+    mobileImage: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
     ctas: [
       { label: 'Shop Now', to: '/collections/winter-2026' },
       { label: 'Explore Lookbook', to: '/lookbook' },
@@ -82,8 +83,8 @@ export const campaigns: Campaign[] = [
     title: 'OVER IT Atelier Essentials',
     description:
       'Undyed knits, garment-washed fleece and heavyweight cotton. The quiet foundation of every wardrobe.',
-    image: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
-    mobileImage: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
+    image: assetUrl('/images/overit-brand/eye-knit-sweater-ecru.jpg'),
+    mobileImage: assetUrl('/images/overit-brand/eye-knit-sweater-ecru.jpg'),
     ctas: [{ label: 'Shop Essentials', to: '/collections/atelier-essentials' }],
   },
   {
@@ -92,8 +93,8 @@ export const campaigns: Campaign[] = [
     title: 'OVER IT Technical Outerwear',
     description:
       'Washed leather and cold-weather layers, built to be worn in and handed down.',
-    image: '/images/overit-brand/washed-leather-jacket-back.jpg',
-    mobileImage: '/images/overit-brand/washed-leather-jacket-back.jpg',
+    image: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
+    mobileImage: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
     ctas: [{ label: 'Shop Outerwear', to: '/collections/technical-outerwear' }],
   },
   {
@@ -102,8 +103,8 @@ export const campaigns: Campaign[] = [
     title: 'OVER IT Womens Winter 2026',
     description:
       'Soft eye knits, washed fleece and oversized layers in a palette of ecru, black and burgundy.',
-    image: '/images/overit-brand/eye-knit-cardigan-ecru.jpg',
-    mobileImage: '/images/overit-brand/eye-knit-cardigan-ecru.jpg',
+    image: assetUrl('/images/overit-brand/eye-knit-cardigan-ecru.jpg'),
+    mobileImage: assetUrl('/images/overit-brand/eye-knit-cardigan-ecru.jpg'),
     ctas: [
       { label: 'Shop Womens', to: '/collections/womens-winter-2026' },
       { label: 'Explore', to: '/collections/womens' },
@@ -141,7 +142,7 @@ export const navigation: NavItem[] = [
       },
     ],
     promo: {
-      image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+      image: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
       title: 'Winter 2026',
       cta: 'Shop Now',
       to: '/collections/winter-2026',
@@ -183,7 +184,7 @@ export const navigation: NavItem[] = [
       },
     ],
     promo: {
-      image: '/images/overit-brand/washed-leather-jacket-back.jpg',
+      image: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
       title: 'Technical Outerwear',
       cta: 'Shop Now',
       to: '/collections/technical-outerwear',
@@ -222,7 +223,7 @@ export const navigation: NavItem[] = [
       },
     ],
     promo: {
-      image: '/images/overit-brand/eye-knit-cardigan-ecru.jpg',
+      image: assetUrl('/images/overit-brand/eye-knit-cardigan-ecru.jpg'),
       title: 'Womens Winter 2026',
       cta: 'Discover',
       to: '/collections/womens-winter-2026',
@@ -265,7 +266,7 @@ export const navigation: NavItem[] = [
       },
     ],
     promo: {
-      image: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
+      image: assetUrl('/images/overit-brand/eye-knit-sweater-ecru.jpg'),
       title: 'The Lookbook',
       cta: 'View',
       to: '/lookbook',
@@ -287,7 +288,7 @@ export const navigation: NavItem[] = [
       },
     ],
     promo: {
-      image: '/images/overit-brand/book-open-coffee-table.jpg',
+      image: assetUrl('/images/overit-brand/book-open-coffee-table.jpg'),
       title: 'The Journal',
       cta: 'Read',
       to: '/journal',

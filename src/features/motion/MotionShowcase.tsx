@@ -5,6 +5,7 @@ import { useToast } from './Toast'
 import Reveal, { RevealGroup } from './Reveal'
 import { FadeImage, ProductCardSkeleton, ProductGridSkeleton } from './Skeleton'
 import useReducedMotion, { setReducedMotionOverride } from './useReducedMotion'
+import { assetUrl } from '../../utils/assetUrl'
 
 /**
  * QA / style-guide page for the motion module (optional route, e.g. /pages/motion).
@@ -59,7 +60,7 @@ export default function MotionShowcase() {
           <ProductCardSkeleton />
           {sample.slice(4, 7).map((p) => (
             <figure key={p.id}>
-              <FadeImage src={p.images[0]} alt={p.title} wrapperClassName="aspect-[4/5]" loading="lazy" />
+              <FadeImage src={assetUrl(p.images[0])} alt={p.title} wrapperClassName="aspect-[4/5]" loading="lazy" />
               <figcaption className="micro !text-[10px] text-muted mt-2">FadeImage</figcaption>
             </figure>
           ))}

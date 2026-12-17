@@ -4,6 +4,7 @@ import { CloseIcon } from '../../components/Icons'
 import Price from '../../components/Price'
 import type { Product } from '../../data/products'
 import { useLockBodyScroll } from './hooks/useLockBodyScroll'
+import { assetUrl } from '../../utils/assetUrl'
 import './mobile.css'
 
 export interface MobileSizeSheetProps {
@@ -53,7 +54,7 @@ export default function MobileSizeSheet({ open, product, selected, onSelect, onC
         </div>
         <div className="flex gap-3 px-4 pt-4">
           <div className="h-[75px] w-[60px] shrink-0 bg-white overflow-hidden">
-            <img src={product.images[0]} alt="" className="h-full w-full object-cover" />
+            <img src={assetUrl(product.images[0])} alt="" className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0">
             <p className="text-[13px] font-medium leading-snug line-clamp-2">{product.title}</p>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { HeaderNavItem } from './types'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface MegaMenuProps {
   /** The nav item whose panel to render. `null` renders nothing (panel closed). */
@@ -82,7 +83,7 @@ export default function MegaMenu({ item: requested, onNavigate, onMouseEnter, on
                 >
                   <div className="aspect-[4/5] overflow-hidden bg-tile">
                     <img
-                      src={t.image}
+                      src={assetUrl(t.image)}
                       alt={t.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

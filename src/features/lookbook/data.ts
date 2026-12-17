@@ -1,7 +1,8 @@
 import { productBySlug, type Product } from '../../data/products'
+import { assetUrl } from '../../utils/assetUrl'
 
 /** Real OVER IT brand photography (public/images/overit-brand). */
-const L = (name: string) => `/images/overit-brand/${name}.jpg`
+const L = (name: string) => assetUrl(`/images/overit-brand/${name}.jpg`)
 
 /* ———————————————————————————————— LOOKBOOK ———————————————————————————————— */
 
@@ -33,111 +34,129 @@ export const lookbook: LookbookChapter = {
   title: "I'm Over It",
   intro:
     "Shot between a Lisbon rehearsal room, a recording studio and a few living rooms we borrowed. I'm Over It is the core of the house: heavyweight tees, washed fleece, hand-washed leather and the objects we live with. It continues into After Dark, photographed across the Serra da Estrela. Every piece in every look is available to shop.",
-  hero: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
-  heroMobile: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+  hero: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
+  heroMobile: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
   looks: [
     {
-      id: 'oi-01', number: 1, title: 'The Crew',
+      id: 'ws-01', number: 1, title: 'Stripes',
+      caption: 'The Striped Chunky Zip Cardigan: black chunky knit, ribbed funnel neck and cream double stripes.',
+      image: L('striped-chunky-zip-cardigan-black-editorial-1'),
+      products: ['over-it-striped-chunky-zip-cardigan-black', 'eye-patch-selvedge-jean-indigo', 'over-it-canvas-field-backpack-olive'],
+    },
+    {
+      id: 'ws-02', number: 2, title: 'Control Room',
+      caption: 'The Striped Chunky Zip Cardigan zipped to the funnel neck over a white heavyweight tee, in a leather chair by the desk.',
+      image: L('striped-chunky-zip-cardigan-black-editorial-2'),
+      products: ['over-it-striped-chunky-zip-cardigan-black', 'im-over-it-heavyweight-tee-cream', 'wide-leg-vintage-denim-light'],
+    },
+    {
+      id: 'ws-03', number: 3, title: 'Selvedge',
+      caption: 'Indigo selvedge with the faded eye at the pocket and the burgundy OVER IT tab. Worn under everything.',
+      image: L('denim-jeans-eye-patch-detail'),
+      products: ['eye-patch-selvedge-jean-indigo', 'over-it-striped-chunky-zip-cardigan-black'],
+    },
+    {
+      id: 'oi-01', number: 4, title: 'The Crew',
       caption: 'OVER IT × Plutónio. Collaboration tees, Built From Nothing in cream and wide-leg vintage denim.',
-      image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+      image: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
       products: ['over-it-x-plutonio-tee-black', 'built-from-nothing-tee-cream', 'wide-leg-vintage-denim-light', 'eye-patch-selvedge-jean-indigo'],
     },
     {
-      id: 'oi-02', number: 2, title: 'Studio Hours',
+      id: 'oi-02', number: 5, title: 'Studio Hours',
       caption: "Washed burgundy fleece with the I'M OVER IT back print, selvedge denim and a faded eye cap.",
-      image: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
+      image: assetUrl('/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg'),
       products: ['im-over-it-hoodie-burgundy', 'eye-patch-selvedge-jean-indigo', 'eye-logo-washed-cap-burgundy'],
     },
     {
-      id: 'oi-03', number: 3, title: 'Golden Hour',
+      id: 'oi-03', number: 6, title: 'Golden Hour',
       caption: 'Hand-washed lambskin over a black graphic tee. Message on the back, as always.',
-      image: '/images/overit-brand/washed-leather-jacket-back.jpg',
+      image: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
       products: ['washed-leather-jacket-brown', 'nothing-was-given-tee-black', 'eye-patch-selvedge-jean-indigo'],
     },
     {
-      id: 'oi-04', number: 4, title: 'Slow Sunday',
+      id: 'oi-04', number: 7, title: 'Slow Sunday',
       caption: 'The eye intarsia knit on a leather sofa, with a lamp and a book worth keeping.',
-      image: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
+      image: assetUrl('/images/overit-brand/eye-knit-sweater-ecru.jpg'),
       products: ['eye-intarsia-knit-sweater-ecru', 'ceramic-eye-table-lamp', 'tokyo-after-hours-book'],
     },
     {
-      id: 'oi-05', number: 5, title: 'Clubhouse',
+      id: 'oi-05', number: 8, title: 'Clubhouse',
       caption: "Chocolate and cream rugby stripes with \"I'm over it.\" stitched at the chest.",
-      image: '/images/overit-brand/rugby-stripe-polo-chocolate.jpg',
+      image: assetUrl('/images/overit-brand/rugby-stripe-polo-chocolate.jpg'),
       products: ['rugby-stripe-polo-chocolate', 'wide-leg-vintage-denim-light', 'eye-logo-washed-cap-burgundy'],
     },
     {
-      id: 'oi-06', number: 6, title: 'Walk It Off',
+      id: 'oi-06', number: 9, title: 'Walk It Off',
       caption: "Ecru fleece, hand-lettered in rust. F*ck, I'm over it.",
-      image: '/images/overit-brand/im-over-it-hoodie-ecru-street.jpg',
+      image: assetUrl('/images/overit-brand/im-over-it-hoodie-ecru-street.jpg'),
       products: ['im-over-it-hoodie-ecru', 'eye-patch-selvedge-jean-indigo', 'im-over-it-heavyweight-tee-black'],
     },
     {
-      id: 'look-01', number: 7, title: 'The Night Shift',
+      id: 'look-01', number: 10, title: 'The Night Shift',
       caption: 'The eye knit cardigan in black, worn open over selvedge denim. Field backpack for the walk home.',
       image: L('eye-knit-cardigan-black'),
       products: ['over-it-eye-knit-cardigan-black', 'eye-patch-selvedge-jean-indigo', 'over-it-canvas-field-backpack-olive', 'im-over-it-heavyweight-tee-black'],
     },
     {
-      id: 'look-02', number: 8, title: 'Office Hours',
+      id: 'look-02', number: 11, title: 'Office Hours',
       caption: 'A blue striped oxford, cut loose, with wide-leg vintage denim and a faded eye cap.',
       image: L('striped-oxford-shirt-blue'),
       products: ['over-it-striped-oxford-shirt-blue', 'wide-leg-vintage-denim-light', 'eye-logo-washed-cap-burgundy'],
     },
     {
-      id: 'look-03', number: 9, title: 'Ecru Morning',
+      id: 'look-03', number: 12, title: 'Ecru Morning',
       caption: 'The eye knit cardigan in ecru over a cream heavyweight tee. A darkroom monograph on the side.',
       image: L('eye-knit-cardigan-ecru'),
       products: ['over-it-eye-knit-cardigan-ecru', 'im-over-it-heavyweight-tee-cream', 'mendo-dornellas-darkroom-book'],
     },
     {
-      id: 'look-04', number: 10, title: 'Field Day',
+      id: 'look-04', number: 13, title: 'Field Day',
       caption: 'Waxed olive canvas, built to carry a camera, a book and a change of tee.',
       image: L('canvas-field-backpack-olive'),
       products: ['over-it-canvas-field-backpack-olive', 'after-hours-tee-green', 'wide-leg-vintage-denim-light'],
     },
     {
-      id: 'look-05', number: 11, title: 'Soft Layers',
+      id: 'look-05', number: 14, title: 'Soft Layers',
       caption: 'The OVER IT crewneck in ecru — washed loopback fleece, worn with light vintage denim.',
       image: L('over-it-crewneck-ecru'),
       products: ['over-it-crewneck-ecru', 'wide-leg-vintage-denim-light', 'eye-logo-washed-cap-burgundy'],
     },
     {
-      id: 'look-06', number: 12, title: 'Concrete',
+      id: 'look-06', number: 15, title: 'Concrete',
       caption: "The I'm Over It repeat tee against bare concrete. Selvedge denim, nothing else.",
       image: L('im-over-it-repeat-tee-concrete'),
       products: ['im-over-it-repeat-tee-white', 'eye-patch-selvedge-jean-indigo'],
     },
     {
-      id: 'look-07', number: 13, title: 'Built From Nothing',
+      id: 'look-07', number: 16, title: 'Built From Nothing',
       caption: 'Cream heavyweight jersey with the Built From Nothing back print, shot in the studio.',
       image: L('built-from-nothing-tee-studio'),
       products: ['built-from-nothing-tee-cream', 'wide-leg-vintage-denim-light', 'washed-leather-jacket-brown'],
     },
     {
-      id: 'look-08', number: 14, title: 'Chocolate',
+      id: 'look-08', number: 17, title: 'Chocolate',
       caption: 'The wavy OVER IT tee in chocolate, back print forward, with a burgundy eye cap.',
       image: L('over-it-tee-chocolate-back'),
       products: ['over-it-wavy-tee-chocolate', 'eye-patch-selvedge-jean-indigo', 'eye-logo-washed-cap-burgundy'],
     },
     {
-      id: 'look-09', number: 15, title: 'Sit Down',
+      id: 'look-09', number: 18, title: 'Sit Down',
       caption: 'The eye box logo tee in cream, worn slouched on a studio stool.',
       image: L('eye-box-tee-cream-seated'),
       products: ['eye-box-logo-tee-cream', 'wide-leg-vintage-denim-light', 'over-it-striped-oxford-shirt-blue'],
     },
     {
-      id: 'look-10', number: 16, title: 'Living Room',
+      id: 'look-10', number: 19, title: 'Living Room',
       caption: "The I'm Over It heavyweight tee in cream on a leather sofa, the way it is meant to be worn.",
       image: L('im-over-it-tee-cream-sofa'),
       products: ['im-over-it-heavyweight-tee-cream', 'eye-patch-selvedge-jean-indigo', 'people-who-make-things-book'],
     },
   ],
   interludes: [
-    { image: '/images/overit-brand/ceramic-objects-interior.jpg', afterIndex: 2, eyebrow: 'Interlude I', title: 'OVER IT Home' },
-    { image: '/images/overit-brand/burgundy-stack-lamp-interior.jpg', afterIndex: 5, eyebrow: 'Interlude II', title: 'After Dark — Chapter Two' },
-    { image: L('book-coffee-table-living-room'), afterIndex: 9, eyebrow: 'Interlude III', title: 'The Reading Room' },
-    { image: L('new-york-book-leather-sofa'), afterIndex: 14, eyebrow: 'Interlude IV', title: 'New York: The Art of Making It' },
+    { image: assetUrl('/images/overit-brand/ceramic-objects-interior.jpg'), afterIndex: 5, eyebrow: 'Interlude I', title: 'OVER IT Home' },
+    { image: assetUrl('/images/overit-brand/burgundy-stack-lamp-interior.jpg'), afterIndex: 8, eyebrow: 'Interlude II', title: 'After Dark — Chapter Two' },
+    { image: L('book-coffee-table-living-room'), afterIndex: 12, eyebrow: 'Interlude III', title: 'The Reading Room' },
+    { image: L('new-york-book-leather-sofa'), afterIndex: 17, eyebrow: 'Interlude IV', title: 'New York: The Art of Making It' },
   ],
 }
 

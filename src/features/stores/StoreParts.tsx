@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { gallerySpaces, type StoreLocation, type WeeklyHours } from './data'
 import { compactHours, formatDay, openStatus, WEEKDAYS } from './hours'
 import { useNow } from './useNow'
+import { assetUrl } from '../../utils/assetUrl'
 
 export function directionsUrl(store: StoreLocation) {
   const q = encodeURIComponent(`${store.name}, ${store.address.join(', ')}`)
@@ -72,11 +73,11 @@ export function StoreDetail({ store, as: H = 'h2', hospitalityHref = '/hospitali
       {/* Gallery: large lead image + stacked pair */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
         <div className="col-span-2 md:row-span-2 aspect-[4/3] md:aspect-auto bg-tile overflow-hidden">
-          <img src={store.image} alt={store.alts.image} className="h-full w-full object-cover" />
+          <img src={assetUrl(store.image)} alt={store.alts.image} className="h-full w-full object-cover" />
         </div>
         {[store.interior, store.gallery[0]].map((src, i) => (
           <div key={src + i} className="aspect-square md:aspect-[4/3] bg-tile overflow-hidden">
-            <img src={src} alt={i === 0 ? store.alts.interior : store.alts.gallery[0]} loading="lazy" className="h-full w-full object-cover" />
+            <img src={assetUrl(src)} alt={i === 0 ? store.alts.interior : store.alts.gallery[0]} loading="lazy" className="h-full w-full object-cover" />
           </div>
         ))}
       </div>
@@ -114,7 +115,7 @@ export function StoreDetail({ store, as: H = 'h2', hospitalityHref = '/hospitali
           {space ? (
             <Link to={hospitalityHref} className="group mt-10 flex items-stretch border border-hair hover:border-black transition-colors">
               <div className="w-28 md:w-40 shrink-0 bg-tile overflow-hidden">
-                <img src={space.image} alt={space.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={assetUrl(space.image)} alt={space.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-4 md:p-6">
                 <p className="micro text-muted">Art Gallery</p>

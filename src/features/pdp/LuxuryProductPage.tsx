@@ -12,6 +12,7 @@ import CompleteTheLook from './CompleteTheLook'
 import PdpGallery from './PdpGallery'
 import SizeGuideModal from './SizeGuideModal'
 import { chartFor, galleryFor, relatedFor, variantsFor } from './pdpData'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface LuxuryProductPageProps {
   /** Optional slug override; defaults to the `:slug` route param */
@@ -50,7 +51,7 @@ export function MobileStickyAddBar({
         visible ? 'translate-y-0' : 'translate-y-full'
       }`}
     >
-      <img src={product.images[0]} alt="" className="h-12 w-10 object-cover bg-white shrink-0" />
+      <img src={assetUrl(product.images[0])} alt="" className="h-12 w-10 object-cover bg-white shrink-0" />
       <div className="min-w-0 flex-1">
         <p className="text-[12px] font-medium truncate">{product.title}</p>
         <p className="text-[12px] text-muted">
@@ -122,7 +123,7 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
     if (!p) return
     p.images.forEach((src) => {
       const img = new Image()
-      img.src = src
+      img.src = assetUrl(src)
     })
   }
 

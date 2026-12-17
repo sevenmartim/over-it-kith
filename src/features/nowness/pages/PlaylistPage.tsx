@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { img } from '../assets'
+import { Thumb } from '../components/FilmCard'
 import { IconPlay } from '../components/Icons'
 import { Banner } from '../components/Section'
 import { NW } from '../context'
@@ -33,10 +34,7 @@ export default function PlaylistPage() {
             <li key={f.slug}>
               <Link to={NW.film(f.slug, p.slug)} className="nw-track">
                 <span className="nw-track__n">{String(i + 1).padStart(2, '0')}</span>
-                <span className="nw-thumb">
-                  <img src={img(f.image)} alt="" loading="lazy" style={{ objectPosition: focusOf(f.image, f.focus) }} />
-                  <span className="nw-badge">{f.duration}</span>
-                </span>
+                <Thumb film={f} as="span" />
                 <span className="nw-track__text">
                   <span className="nw-card__kicker">{seriesBySlug(f.series)?.title}</span>
                   <span className="nw-track__title">{f.title}</span>

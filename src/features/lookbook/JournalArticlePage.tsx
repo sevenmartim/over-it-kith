@@ -14,6 +14,7 @@ import {
   type Look,
 } from './data'
 import ShopTheLookDrawer from './ShopTheLookDrawer'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface JournalArticlePageProps {
   /** Article slug. If omitted, read from the `:slug` route param. */
@@ -29,7 +30,7 @@ function InlineLook({ look, onShop, lookbookPath }: { look: Look; onShop: (l: Lo
   return (
     <div className="my-12 md:my-16 grid md:grid-cols-2 bg-tile">
       <div className="aspect-[3/4] overflow-hidden">
-        <img src={look.image} alt={look.title} loading="lazy" className="h-full w-full object-cover" />
+        <img src={assetUrl(look.image)} alt={look.title} loading="lazy" className="h-full w-full object-cover" />
       </div>
       <div className="flex flex-col justify-center px-5 py-8 md:p-10">
         <p className="micro text-muted">Look {String(look.number).padStart(2, '0')}</p>
@@ -38,7 +39,7 @@ function InlineLook({ look, onShop, lookbookPath }: { look: Look; onShop: (l: Lo
           {items.slice(0, 4).map((p) => (
             <li key={p.id} className="flex items-center gap-3">
               <span className="w-12 aspect-[4/5] bg-white overflow-hidden shrink-0">
-                <img src={p.images[0]} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <img src={assetUrl(p.images[0])} alt="" loading="lazy" className="h-full w-full object-cover" />
               </span>
               <span className="text-[13px] min-w-0">
                 <span className="block truncate">{p.title}</span>
@@ -67,7 +68,7 @@ function ProductRow({ title, slugs }: { title: string; slugs: string[] }) {
         {items.map((p) => (
           <Link key={p.id} to={`/products/${p.slug}`} className="group snap-start shrink-0 w-[44%] sm:w-[30%] md:w-[calc(25%-9px)]">
             <div className="aspect-[4/5] bg-tile overflow-hidden">
-              <img src={p.images[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+              <img src={assetUrl(p.images[0])} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
             </div>
             <p className="text-[12px] font-medium mt-2 leading-snug group-hover:underline">{p.title}</p>
             <Price eur={p.price} compareAt={p.compareAt} className="text-[12px] text-muted" />
@@ -95,7 +96,7 @@ function Block({ b, onShop, lookbookPath }: { b: ArticleBlock; onShop: (l: Look)
       return (
         <figure className={`my-10 md:my-14 ${b.wide ? 'md:-mx-[12%]' : ''}`}>
           <div className={`${b.wide ? 'aspect-[3/2]' : 'aspect-[4/5]'} bg-tile overflow-hidden`}>
-            <img src={b.src} alt={b.alt} loading="lazy" className="h-full w-full object-cover" />
+            <img src={assetUrl(b.src)} alt={b.alt} loading="lazy" className="h-full w-full object-cover" />
           </div>
           {b.caption ? <figcaption className="text-[12px] text-muted mt-3">{b.caption}</figcaption> : null}
         </figure>
@@ -106,7 +107,7 @@ function Block({ b, onShop, lookbookPath }: { b: ArticleBlock; onShop: (l: Look)
           <div className="grid grid-cols-2 gap-2 md:gap-3">
             {b.images.map((im) => (
               <div key={im.src} className="aspect-[4/5] bg-tile overflow-hidden">
-                <img src={im.src} alt={im.alt} loading="lazy" className="h-full w-full object-cover" />
+                <img src={assetUrl(im.src)} alt={im.alt} loading="lazy" className="h-full w-full object-cover" />
               </div>
             ))}
           </div>
@@ -163,7 +164,7 @@ export default function JournalArticlePage({ slug: slugProp, basePath = '/journa
       </header>
 
       <div className="aspect-[4/5] sm:aspect-[3/2] md:aspect-[21/9] bg-tile overflow-hidden">
-        <img src={article.cover} alt={article.title} className="h-full w-full object-cover" />
+        <img src={assetUrl(article.cover)} alt={article.title} className="h-full w-full object-cover" />
       </div>
 
       <div className="px-5 md:px-10 py-10 md:py-16">
@@ -188,7 +189,7 @@ export default function JournalArticlePage({ slug: slugProp, basePath = '/journa
               {more.map((a) => (
                 <Link key={a.slug} to={`${basePath}/${a.slug}`} className="group block">
                   <div className="aspect-[3/2] bg-tile overflow-hidden">
-                    <img src={a.cover} alt={a.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <img src={assetUrl(a.cover)} alt={a.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   </div>
                   <p className="micro text-muted mt-4">{a.category}</p>
                   <p className="text-[17px] font-semibold leading-snug mt-2 group-hover:underline underline-offset-4 decoration-1">{a.title}</p>

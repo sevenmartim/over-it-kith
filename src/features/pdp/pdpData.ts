@@ -1,6 +1,7 @@
 // Session 08 — Luxury PDP data helpers. Read-only consumers of src/data/*.
 import { lookbookLooks } from '../../data/collections'
 import { isArchive, productBySlug, products, siblingForColor, type Category, type Product, type ProductColor } from '../../data/products'
+import { assetUrl } from '../../utils/assetUrl'
 
 /* ───────────────────────── Gallery ───────────────────────── */
 
@@ -14,18 +15,18 @@ export interface GalleryImage {
 /** Real OVER IT brand campaign frames — used for the brand line so galleries stay on-brand. */
 const BRAND_EDITORIAL = {
   apparel: [
-    '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
-    '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
-    '/images/overit-brand/built-from-nothing-tee-studio.jpg',
-    '/images/overit-brand/eye-box-tee-cream-seated.jpg',
-    '/images/overit-brand/im-over-it-repeat-tee-concrete.jpg',
-    '/images/overit-brand/rugby-stripe-polo-chocolate.jpg',
+    assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
+    assetUrl('/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg'),
+    assetUrl('/images/overit-brand/built-from-nothing-tee-studio.jpg'),
+    assetUrl('/images/overit-brand/eye-box-tee-cream-seated.jpg'),
+    assetUrl('/images/overit-brand/im-over-it-repeat-tee-concrete.jpg'),
+    assetUrl('/images/overit-brand/rugby-stripe-polo-chocolate.jpg'),
   ],
   home: [
-    '/images/overit-brand/ceramic-objects-interior.jpg',
-    '/images/overit-brand/burgundy-stack-lamp-interior.jpg',
-    '/images/overit-brand/book-open-coffee-table.jpg',
-    '/images/overit-brand/new-york-book-leather-sofa.jpg',
+    assetUrl('/images/overit-brand/ceramic-objects-interior.jpg'),
+    assetUrl('/images/overit-brand/burgundy-stack-lamp-interior.jpg'),
+    assetUrl('/images/overit-brand/book-open-coffee-table.jpg'),
+    assetUrl('/images/overit-brand/new-york-book-leather-sofa.jpg'),
   ],
 }
 

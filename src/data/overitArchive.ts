@@ -1,4 +1,5 @@
 import type { Product, ProductColor } from './products'
+import { assetUrl } from '../utils/assetUrl'
 
 /*
  * OVER IT ARCHIVE — "Peças antigas OVER IT": the original 2016 OVER IT Essentials line
@@ -12,7 +13,7 @@ import type { Product, ProductColor } from './products'
  * Only `import type` from './products' (erased at compile time) — no runtime circular import.
  */
 
-const IMG = '/images/overit-brand/archive/'
+const IMG = assetUrl('/images/overit-brand/archive/')
 const SIZES = ['XS', 'S', 'M', 'L', 'XL']
 const FABRIC = '80% cotton, 20% polyester brushed fleece, 300gsm. Machine wash cold, inside out.'
 const CREATED = '2016-04-21'

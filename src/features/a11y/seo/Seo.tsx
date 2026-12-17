@@ -4,6 +4,7 @@ import { brand } from '../../../config/brand'
 import JsonLd from './JsonLd'
 import type { JsonLdObject } from './jsonld'
 import { absUrl, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, TITLE_SUFFIX } from './siteConfig'
+import { assetUrl } from '../../../utils/assetUrl'
 
 export interface SeoProps {
   /** Page title without brand suffix. Omit on Home for "OVER IT — tagline". */
@@ -59,7 +60,7 @@ export default function Seo({ title, description = DEFAULT_DESCRIPTION, image = 
   const { pathname } = useLocation()
   const fullTitle = title ? `${title}${TITLE_SUFFIX}` : `${brand.name} — ${brand.tagline}`
   const url = absUrl(canonicalPath ?? pathname)
-  const img = absUrl(image)
+  const img = absUrl(assetUrl(image))
 
   useEffect(() => {
     document.title = fullTitle

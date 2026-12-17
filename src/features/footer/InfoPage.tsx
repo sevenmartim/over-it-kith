@@ -5,6 +5,7 @@ import NotFound from '../../pages/NotFound'
 import FaqAccordion from './FaqAccordion'
 import { INFO_NAV, infoContent, resolveInfoSlug, type InfoBlock, type InfoContent } from './content'
 import { formatMoney, useCurrency, type FooterCurrency } from './currency'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface InfoPageProps {
   /** Page slug. Omit to read `:slug` from the route (e.g. `/pages/:slug`). */
@@ -58,7 +59,7 @@ function Block({ block, currency }: { block: InfoBlock; currency: FooterCurrency
       return (
         <figure>
           <div className="bg-tile aspect-[4/5] sm:aspect-[16/10] overflow-hidden">
-            <img src={block.src} alt={block.alt} loading="lazy" className="w-full h-full object-cover" />
+            <img src={assetUrl(block.src)} alt={block.alt} loading="lazy" className="w-full h-full object-cover" />
           </div>
           {block.caption ? <figcaption className="micro text-muted mt-3">{block.caption}</figcaption> : null}
         </figure>
@@ -105,8 +106,8 @@ export default function InfoPage({ slug: slugProp, currency: currencyProp, pages
       {page.hero ? (
         <div className="relative bg-tile">
           <picture>
-            {page.hero.mobileSrc ? <source media="(max-width: 767px)" srcSet={page.hero.mobileSrc} /> : null}
-            <img src={page.hero.src} alt={page.hero.alt} className="w-full h-[56vh] md:h-[62vh] object-cover" />
+            {page.hero.mobileSrc ? <source media="(max-width: 767px)" srcSet={assetUrl(page.hero.mobileSrc)} /> : null}
+            <img src={assetUrl(page.hero.src)} alt={page.hero.alt} className="w-full h-[56vh] md:h-[62vh] object-cover" />
           </picture>
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" aria-hidden />
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10 md:pb-14 text-white">

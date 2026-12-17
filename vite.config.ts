@@ -23,9 +23,30 @@ function spaFallback(): Plugin {
   }
 }
 
+/**
+ * Bake the deploy base into static asset literals at build time: `assetUrl('/images/…')` becomes
+ * `assetUrl('/over-it-kith/images/…')`, so no root-relative /images/ or /videos/ path ships in the
+ * bundle. `assetUrl` is idempotent, so the runtime call then returns the literal unchanged.
+ */
+function prefixAssetLiterals(): Plugin {
+  let base = '/'
+  return {
+    name: 'prefix-asset-literals',
+    enforce: 'pre',
+    configResolved(c) {
+      base = c.base
+    },
+    transform(code, id) {
+      if (base === '/' || !/[\\/]src[\\/].*\.tsx?$/.test(id) || !code.includes('assetUrl(')) return null
+      const out = code.replace(/assetUrl\((['"`])\/(images|videos)\//g, (_m, q: string, dir: string) => `assetUrl(${q}${base}${dir}/`)
+      return out === code ? null : { code: out, map: null }
+    },
+  }
+}
+
 // Session 19 perf recommendations (src/features/perf/VITE_CONFIG.md), applied in Session 20.
 export default defineConfig({
-  plugins: [react(), tailwindcss(), spaFallback()],
+  plugins: [prefixAssetLiterals(), react(), tailwindcss(), spaFallback()],
   build: {
     target: 'es2022',
     cssCodeSplit: true,

@@ -6,6 +6,8 @@
  * `node scripts/verify-nowness-images.mjs` asserts every image exists and every `shopProducts` slug is a real catalog product.
  */
 
+import { overitClips } from '../../data/overitVideos'
+
 export type TopicSlug = 'art-and-design' | 'culture-and-lifestyles' | 'fashion-and-beauty' | 'food-and-travel' | 'music-and-dance'
 
 export type SeriesSlug =
@@ -33,6 +35,11 @@ export interface Film {
   director: string
   /** "m:ss" */
   duration: string
+  /**
+   * Real film file (mp4, BASE_URL-resolved). When set, the cinema player plays it and cards show a
+   * silent preview on hover; otherwise the still plays as an ambient "video".
+   */
+  videoSrc?: string
   /** ISO date, YYYY-MM-DD */
   date: string
   location: string
@@ -565,7 +572,8 @@ export const films: Film[] = [
     series: 'photostream',
     topic: 'art-and-design',
     director: 'Dev Arora',
-    duration: '4:33',
+    duration: overitClips['clip-04'].duration,
+    videoSrc: overitClips['clip-04'].src,
     date: '2026-11-22',
     location: 'New York',
     dek: 'A portrait on the cover, a hundred portraits inside: the photographer behind OVER IT’s first monograph',
@@ -664,7 +672,8 @@ export const films: Film[] = [
     series: 'in-motion',
     topic: 'culture-and-lifestyles',
     director: 'Saskia Lindqvist',
-    duration: '1:42',
+    duration: overitClips['clip-01'].duration,
+    videoSrc: overitClips['clip-01'].src,
     date: '2026-11-12',
     location: 'London',
     dek: 'A cream slogan hoodie walks the length of an industrial street — and says exactly what everyone is thinking',
@@ -745,7 +754,8 @@ export const films: Film[] = [
     series: 'over-it-picks',
     topic: 'fashion-and-beauty',
     director: 'Jonah Whitlock',
-    duration: '18:36',
+    duration: overitClips['clip-02'].duration,
+    videoSrc: overitClips['clip-02'].src,
     date: '2026-11-04',
     location: 'London',
     dek: 'Three friends, one vintage room and forty rolls of film: Jonah Whitlock’s behind-the-scenes documentary of an OVER IT campaign shot entirely on analogue',
@@ -806,7 +816,8 @@ export const films: Film[] = [
     series: 'in-motion',
     topic: 'food-and-travel',
     director: 'Saskia Lindqvist',
-    duration: '4:52',
+    duration: overitClips['clip-03'].duration,
+    videoSrc: overitClips['clip-03'].src,
     date: '2026-10-29',
     location: 'Sintra',
     dek: 'A vintage brown leather jacket, an old coupé and the back roads of Sintra as the leaves turn',
@@ -887,7 +898,8 @@ export const films: Film[] = [
     series: 'define-beauty',
     topic: 'fashion-and-beauty',
     director: 'Marguerite Okafor',
-    duration: '4:12',
+    duration: overitClips['clip-05'].duration,
+    videoSrc: overitClips['clip-05'].src,
     date: '2026-10-21',
     location: 'Lisbon',
     dek: 'A white I’M OVER IT tee, a raw concrete wall and hard afternoon sun: Marguerite Okafor on the beauty of saying it plainly',

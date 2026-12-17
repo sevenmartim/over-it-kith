@@ -14,6 +14,7 @@ import {
 } from './releaseData'
 import { useReleaseAlerts } from './releaseAlerts'
 import { useNow } from './useCountdown'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface ReleasesPageProps {
   /** Override the drop list (defaults to the built-in calendar) */
@@ -198,7 +199,7 @@ function FeaturedDrop({ release, now, onComplete }: { release: Release; now: num
       <div className="grid md:grid-cols-2 gap-6 md:gap-12 lg:gap-16 items-start">
         <div className="relative aspect-[4/5] bg-white overflow-hidden">
           <img
-            src={release.image}
+            src={assetUrl(release.image)}
             alt={release.title}
             className="absolute inset-0 h-full w-full object-cover"
             loading="eager"
@@ -250,7 +251,7 @@ function FeaturedDrop({ release, now, onComplete }: { release: Release; now: num
                   <li key={p.id}>
                     <Link to={`/products/${p.slug}`} className="group block">
                       <div className="aspect-[4/5] bg-white overflow-hidden">
-                        <img src={p.images[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                        <img src={assetUrl(p.images[0])} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                       </div>
                       <p className="text-[11px] md:text-[12px] font-medium mt-2 leading-snug line-clamp-1">{p.title}</p>
                       <Price eur={p.price} className="block text-[11px] md:text-[12px] text-muted mt-0.5" />
@@ -288,14 +289,14 @@ function UpcomingRow({ release, now, onComplete }: { release: Release; now: numb
 
         {/* Image — beside info on mobile, own column on desktop */}
         <div className="hidden md:block aspect-[4/5] bg-white overflow-hidden">
-          <img src={release.image} alt={release.title} loading="lazy" className="h-full w-full object-cover" />
+          <img src={assetUrl(release.image)} alt={release.title} loading="lazy" className="h-full w-full object-cover" />
         </div>
 
         {/* Info */}
         <div className="min-w-0">
           <div className="flex gap-3 md:block">
             <div className="md:hidden w-[84px] shrink-0 aspect-[4/5] bg-white overflow-hidden">
-              <img src={release.image} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
+              <img src={assetUrl(release.image)} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="min-w-0">
               <p className="micro !text-[10px] text-muted">{release.eyebrow}</p>
@@ -350,7 +351,7 @@ function ArchiveTile({ release }: { release: Release }) {
       <Link to={release.shopTo} className="block">
         <div className="relative aspect-[4/5] bg-white overflow-hidden">
           <img
-            src={release.image}
+            src={assetUrl(release.image)}
             alt={release.title}
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover grayscale-[35%] transition-[transform,filter] duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
@@ -362,7 +363,7 @@ function ArchiveTile({ release }: { release: Release }) {
             <div className="absolute bottom-0 inset-x-0 hidden md:flex gap-1.5 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
               {thumbs.map((p) => (
                 <div key={p.id} className="w-14 aspect-[4/5] bg-white overflow-hidden border border-white">
-                  <img src={p.images[0]} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
+                  <img src={assetUrl(p.images[0])} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
                 </div>
               ))}
             </div>
@@ -397,7 +398,7 @@ function MyAlerts({ items, now }: { items: { alert: { email: string }; release: 
             return (
               <li key={release.id} className="flex items-center gap-3 md:gap-5 p-3 md:p-4">
                 <div className="w-12 md:w-14 aspect-[4/5] bg-white overflow-hidden shrink-0">
-                  <img src={release.image} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
+                  <img src={assetUrl(release.image)} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[13px] font-medium truncate">{release.title}</p>

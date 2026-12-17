@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import AmbientVideo from '../../components/AmbientVideo'
+import { overitClips, type OverItClip } from '../../data/overitVideos'
 import { formatJournalDate, journalArticles, journalCategories, type JournalArticle, type JournalCategory } from './data'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface JournalPageProps {
   /** Articles to list (newest first). Defaults to the built-in journal. */
@@ -9,12 +12,21 @@ export interface JournalPageProps {
   basePath?: string
 }
 
+/** Quiet motion covers for a few stories (reduced motion shows the clip's poster as a still). */
+const motionCovers: Record<string, OverItClip> = {
+  'the-uniform-five-essentials': overitClips['clip-05'],
+}
+
 function ArticleCard({ a, basePath }: { a: JournalArticle; basePath: string }) {
   return (
     <article>
       <Link to={`${basePath}/${a.slug}`} className="group block">
         <div className="aspect-[3/2] bg-tile overflow-hidden">
-          <img src={a.cover} alt={a.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+          {motionCovers[a.slug] ? (
+            <AmbientVideo clip={motionCovers[a.slug]} label={a.title} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+          ) : (
+            <img src={assetUrl(a.cover)} alt={a.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+          )}
         </div>
         <div className="flex items-center gap-3 mt-4 micro text-muted">
           <span>{a.category}</span>
@@ -48,7 +60,7 @@ export default function JournalPage({ articles = journalArticles, basePath = '/j
         <section className="px-0 md:px-10">
           <Link to={`${basePath}/${featured.slug}`} className="group grid md:grid-cols-12 max-w-[1440px] mx-auto">
             <div className="md:col-span-8 aspect-[3/2] bg-tile overflow-hidden">
-              <img src={featured.cover} alt={featured.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+              <img src={assetUrl(featured.cover)} alt={featured.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
             </div>
             <div className="md:col-span-4 flex items-center bg-tile">
               <div className="px-5 py-8 md:p-12">

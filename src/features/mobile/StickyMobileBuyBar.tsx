@@ -5,6 +5,7 @@ import type { Product } from '../../data/products'
 import MobileSizeSheet from './MobileSizeSheet'
 import { MQ, useMediaQuery } from './hooks/useMediaQuery'
 import { useElementOutOfView } from './hooks/useElementOutOfView'
+import { assetUrl } from '../../utils/assetUrl'
 import './mobile.css'
 
 export interface StickyMobileBuyBarProps {
@@ -128,7 +129,7 @@ export default function StickyMobileBuyBar({
       >
         <div className="mx-auto max-w-[1024px] flex items-center gap-3 px-4 md:px-10 py-2.5">
           <div className="h-[55px] w-11 shrink-0 bg-white overflow-hidden">
-            <img src={product.images[0]} alt="" className="h-full w-full object-cover" loading="lazy" />
+            <img src={assetUrl(product.images[0])} alt="" className="h-full w-full object-cover" loading="lazy" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[12px] font-medium leading-tight truncate">{product.title}</p>

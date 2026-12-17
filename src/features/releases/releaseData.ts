@@ -4,6 +4,7 @@
 // so drops move into the archive automatically once their window closes.
 
 import { productBySlug, type Product } from '../../data/products'
+import { assetUrl } from '../../utils/assetUrl'
 
 export type ReleaseMethod = 'Online & In-Store' | 'Online Only' | 'Raffle' | 'In-Store Only'
 export type ReleaseCategory = 'Apparel' | 'Outerwear' | 'Footwear' | 'Accessories' | 'Womens' | 'Kids'
@@ -46,8 +47,8 @@ export const releases: Release[] = [
     description:
       'Lambskin washed by hand until it softens, with a message on the back. A numbered run of the Washed Leather Jacket, released alongside the Nothing Was Given tee.',
     date: '2026-12-19T11:00:00Z',
-    image: '/images/overit-brand/washed-leather-jacket-back.jpg',
-    heroImage: '/images/overit-brand/washed-leather-jacket-back.jpg',
+    image: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
+    heroImage: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'),
     category: 'Outerwear',
     method: 'Online & In-Store',
     location: 'overit.com · Lisbon · Porto',
@@ -63,7 +64,7 @@ export const releases: Release[] = [
     description:
       'The After Hours tee packed in a numbered gift box, alongside the Eye Box Logo tee and the washed eye cap. Made for giving, or keeping.',
     date: '2026-12-23T11:00:00Z',
-    image: '/images/overit-brand/after-hours-tee-gift-box.jpg',
+    image: assetUrl('/images/overit-brand/after-hours-tee-gift-box.jpg'),
     category: 'Apparel',
     method: 'Online Only',
     location: 'overit.com',
@@ -78,8 +79,8 @@ export const releases: Release[] = [
     description:
       'The intarsia eye, knitted in — never printed. A heavy cardigan in black and ecru and the eye intarsia sweater, linked by hand in northern Portugal.',
     date: '2027-01-09T11:00:00Z',
-    image: '/images/overit-brand/eye-knit-cardigan-black.jpg',
-    heroImage: '/images/overit-brand/eye-knit-cardigan-ecru.jpg',
+    image: assetUrl('/images/overit-brand/eye-knit-cardigan-black.jpg'),
+    heroImage: assetUrl('/images/overit-brand/eye-knit-cardigan-ecru.jpg'),
     category: 'Apparel',
     method: 'Online & In-Store',
     location: 'overit.com · Lisbon · Porto',
@@ -94,8 +95,8 @@ export const releases: Release[] = [
     description:
       'Waxed olive canvas and a blue striped oxford — a small capsule for days spent outside the studio.',
     date: '2027-01-23T11:00:00Z',
-    image: '/images/overit-brand/canvas-field-backpack-olive.jpg',
-    heroImage: '/images/overit-brand/striped-oxford-shirt-blue.jpg',
+    image: assetUrl('/images/overit-brand/canvas-field-backpack-olive.jpg'),
+    heroImage: assetUrl('/images/overit-brand/striped-oxford-shirt-blue.jpg'),
     category: 'Accessories',
     method: 'Online & In-Store',
     location: 'overit.com · Lisbon',
@@ -110,7 +111,7 @@ export const releases: Release[] = [
     description:
       'Hand-thrown in Portugal and glazed one at a time. Entry is by online raffle only — winners are notified by email 24 hours after the draw closes.',
     date: '2027-02-06T11:00:00Z',
-    image: '/images/overit-brand/ceramic-eye-table-lamp.jpg',
+    image: assetUrl('/images/overit-brand/ceramic-eye-table-lamp.jpg'),
     category: 'Accessories',
     method: 'Raffle',
     location: 'overit.com/raffle',
@@ -126,8 +127,8 @@ export const releases: Release[] = [
     description:
       'Two cloth-bound monographs from the darkroom of Mendo Dornellas, launched with a small exhibition at the OVER IT Gallery.',
     date: '2027-02-20T11:00:00Z',
-    image: '/images/overit-brand/mundo-book-red-cover.jpg',
-    heroImage: '/images/overit-brand/mundo-darkroom-book-sofa.jpg',
+    image: assetUrl('/images/overit-brand/mundo-book-red-cover.jpg'),
+    heroImage: assetUrl('/images/overit-brand/mundo-darkroom-book-sofa.jpg'),
     category: 'Accessories',
     method: 'In-Store Only',
     location: 'Lisbon · Porto',
@@ -143,7 +144,7 @@ export const releases: Release[] = [
     title: "I'm Over It Hoodie",
     description: "The hand-lettered back print on washed fleece, released in burgundy and ecru.",
     date: '2026-11-21T11:00:00Z',
-    image: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
+    image: assetUrl('/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg'),
     category: 'Apparel',
     method: 'Online & In-Store',
     location: 'overit.com · Lisbon · Porto',
@@ -158,7 +159,7 @@ export const releases: Release[] = [
     title: 'Eye Patch Selvedge Program',
     description: 'Selvedge denim with the embroidered eye patch, released with a wide-leg vintage wash. Cut and sewn in Portugal.',
     date: '2026-10-31T11:00:00Z',
-    image: '/images/overit-brand/denim-jeans-eye-patch-detail.jpg',
+    image: assetUrl('/images/overit-brand/denim-jeans-eye-patch-detail.jpg'),
     category: 'Apparel',
     method: 'Online & In-Store',
     location: 'overit.com · Lisbon · Porto',
@@ -172,7 +173,7 @@ export const releases: Release[] = [
     title: 'OVER IT × Plutónio',
     description: 'A collaboration tee with Plutónio, shot with the crew in the studio.',
     date: '2026-10-10T10:00:00Z',
-    image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+    image: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
     category: 'Apparel',
     method: 'Online Only',
     location: 'overit.com',
@@ -186,7 +187,7 @@ export const releases: Release[] = [
     title: 'Rugby Stripe Polo',
     description: "Chocolate and cream rugby stripes with \"I'm over it.\" stitched at the chest.",
     date: '2026-09-19T10:00:00Z',
-    image: '/images/overit-brand/rugby-stripe-polo-chocolate.jpg',
+    image: assetUrl('/images/overit-brand/rugby-stripe-polo-chocolate.jpg'),
     category: 'Apparel',
     method: 'Online & In-Store',
     location: 'overit.com · Lisbon',
@@ -200,7 +201,7 @@ export const releases: Release[] = [
     title: 'OVER IT Wavy Tee',
     description: 'The wavy OVER IT wordmark on heavyweight jersey, in green and chocolate.',
     date: '2026-06-27T10:00:00Z',
-    image: '/images/overit-brand/over-it-tee-green.jpg',
+    image: assetUrl('/images/overit-brand/over-it-tee-green.jpg'),
     category: 'Apparel',
     method: 'Online & In-Store',
     location: 'overit.com · Lisbon',
@@ -214,7 +215,7 @@ export const releases: Release[] = [
     title: 'Tokyo After Hours',
     description: 'Our first photo book: Tokyo after dark, cloth-bound with a debossed eye.',
     date: '2026-05-16T10:00:00Z',
-    image: '/images/overit-brand/tokyo-night-book.jpg',
+    image: assetUrl('/images/overit-brand/tokyo-night-book.jpg'),
     category: 'Accessories',
     method: 'Online & In-Store',
     location: 'overit.com · Lisbon · Porto',

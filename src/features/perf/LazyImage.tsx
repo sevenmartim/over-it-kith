@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes } from 'react'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface LazyImageProps
   extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt' | 'loading' | 'onLoad' | 'onError'> {
@@ -107,7 +108,7 @@ export default function LazyImage({
       {inView && !failed ? (
         <img
           {...imgProps}
-          src={currentSrc}
+          src={assetUrl(currentSrc)}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}

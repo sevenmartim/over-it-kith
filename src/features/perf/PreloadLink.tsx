@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useRef, type FocusEvent, type MouseEvent, type TouchEvent } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
 import { preloadRoute } from './lazyRoute'
+import { assetUrl } from '../../utils/assetUrl'
 
 export interface PreloadLinkProps extends LinkProps {
   /**
@@ -18,7 +19,7 @@ const warmImages = (urls?: string[]) => {
   urls?.forEach((u) => {
     const img = new Image()
     img.decoding = 'async'
-    img.src = u
+    img.src = assetUrl(u)
   })
 }
 
