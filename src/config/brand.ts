@@ -296,6 +296,8 @@ export const navigation: NavItem[] = [
   },
   // OVER IT Watch editorial video platform (/watch). No columns/promo → no mega-menu panel, plain link on mobile.
   { label: 'Watch', to: '/watch', columns: [] },
+  // Owner request: Investors in the top menu (also kept in the footer). Plain link, no mega-menu.
+  { label: 'Investors', to: '/investors', columns: [] },
 ]
 
 export const footer = {

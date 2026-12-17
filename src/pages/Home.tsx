@@ -10,6 +10,7 @@ import { HomeSeo } from '../features/a11y'
 import ProductRail from '../features/carousel/ProductRail'
 import KithHeroCarousel, { type KithHeroSlide } from '../features/hero/KithHeroCarousel'
 import { useHeroPreload } from '../features/perf'
+import HomeWatchShowcase from '../features/watch/HomeWatchShowcase'
 import { assetUrl } from '../utils/assetUrl'
 
 /*
@@ -92,6 +93,7 @@ const knitHero: KithHeroSlide = {
     { label: 'Shop Now', to: '/collections/over-it-core' },
     { label: 'A Closer Look', to: '/lookbook' },
   ],
+  badge: { label: 'Watch the Film →', to: '/watch/film/define-beauty-the-eye', ariaLabel: 'Watch the film: Define Beauty — The Eye' },
 }
 
 const technicalHero: KithHeroSlide = {
@@ -161,6 +163,8 @@ export default function Home() {
 
       <KithHeroCarousel slides={openingSlides} headingLevel="h1" priority label="Featured campaigns" />
       <ProductRail variant="kith" title="New Arrivals" products={brandApparel.slice(0, 12)} shopAllHref="/collections/new" renderCard={renderCard} />
+
+      <HomeWatchShowcase />
 
       <KithHeroCarousel slides={[homeHero]} />
       <ProductRail variant="kith" title="Home, Objects & Books" products={byNewest(productsIn('home-objects')).slice(0, 12)} shopAllHref="/collections/home-objects" renderCard={renderCard} />

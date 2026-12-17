@@ -16,6 +16,8 @@ export interface KithHeroSlide {
   href?: string
   focalPoint?: string
   mobileFocalPoint?: string
+  /** Optional discreet top-left link (e.g. "Watch the Film →"); internal routes only. */
+  badge?: { label: string; to: string; ariaLabel?: string }
 }
 
 export interface KithHeroCarouselProps {
@@ -123,6 +125,16 @@ export default function KithHeroCarousel({ slides, headingLevel = 'h2', priority
               {/* Kith scrim: 25% black top & bottom, gone by 40% */}
               <div aria-hidden className="hero-scrim pointer-events-none absolute inset-0" />
               {s.href ? <Link to={s.href} tabIndex={-1} aria-hidden className="absolute inset-0 z-[1]" /> : null}
+              {s.badge ? (
+                <Link
+                  to={s.badge.to}
+                  aria-label={s.badge.ariaLabel}
+                  className="absolute left-[18px] top-[18px] z-[2] inline-flex h-[28px] items-center gap-2 rounded-full border border-white/60 bg-black/25 px-[14px] text-[10px] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-[2px] transition-colors duration-200 hover:bg-white hover:text-[#333] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white md:left-6 md:top-6"
+                >
+                  <span aria-hidden className="text-[8px]">▶</span>
+                  {s.badge.label}
+                </Link>
+              ) : null}
 
               <div
                 className={`pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col items-center px-[18px] text-center md:flex-row md:items-end md:justify-between md:gap-10 md:p-6 md:text-left ${
