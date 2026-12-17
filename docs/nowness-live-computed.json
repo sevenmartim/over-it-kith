@@ -1,0 +1,1262 @@
+{
+ "desktop": {
+  "title": "NOWNESS",
+  "bodyStyle": {
+   "tag": "body",
+   "cls": "",
+   "text": "Series Topics Picks SERIES TOPICS NOWNESS PICKS Art & Design Culture & Lifestyle",
+   "rect": [
+    0,
+    0,
+    1440,
+    3593
+   ],
+   "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+   "font-size": "16px",
+   "font-weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "height": "3592.58px",
+   "position": "static"
+  },
+  "url": "https://www.nowness.com/",
+  "header": null,
+  "navLinks": [],
+  "headings": [],
+  "sections": [
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "Nowness Picks: The History of Concrete U.S. filmmaker John Wilson celebrates mun",
+    "rect": [
+     0,
+     104,
+     1440,
+     418
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "418px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "gpt-ad-slot",
+    "text": "",
+    "rect": [
+     0,
+     522,
+     1440,
+     80
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "padding": "40px 0px",
+    "position": "static"
+   },
+   {
+    "tag": "script",
+    "cls": "",
+    "text": "googletag.cmd.push(function () { var mapping = googletag.sizeMapping() .addSize(",
+    "rect": [
+     0,
+     2713,
+     0,
+     0
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "LATEST FILMS ... 1:42 14 December 2026 In Motion: Desk Distractions ... 10:18 11",
+    "rect": [
+     0,
+     602,
+     1440,
+     309
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "309.344px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "THE ART OF DISCOMFORT ... 18:07 Nowness Shorts: Aymeline Experience heartbreak, ",
+    "rect": [
+     0,
+     951,
+     1440,
+     1478
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "1477.92px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "MORE TO LOVE What we love from around the world Nan Goldin: You Never did Anythi",
+    "rect": [
+     0,
+     2479,
+     1440,
+     514
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "514.312px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "gpt-ad-slot",
+    "text": "",
+    "rect": [
+     0,
+     2994,
+     1440,
+     80
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "padding": "40px 0px",
+    "position": "static"
+   },
+   {
+    "tag": "script",
+    "cls": "",
+    "text": "googletag.cmd.push(function () { var mapping = googletag.sizeMapping() .addSize(",
+    "rect": [
+     0,
+     2713,
+     0,
+     0
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "position": "static"
+   },
+   {
+    "tag": "section",
+    "cls": "newsletter",
+    "text": "SUBSCRIBE TO THE NOWNESS NEWSLETTER Be the first to hear about our latest releas",
+    "rect": [
+     55,
+     3074,
+     1330,
+     306
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "306px",
+    "position": "static"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "https://www.nowness.com/media/nekhdhf4/history-of-concrete-still-3.png?width=1400&height=440&v=1dd8c8e23262510",
+    "w": 1330,
+    "h": 418,
+    "y": 104,
+    "alt": "Nowness Picks: The History of Concrete"
+   },
+   {
+    "src": "https://www.nowness.com/media/gsaih3d0/still-2026-12-09-092052_515.jpg?cc=0.0441475033505394,0.11778131634819533,0.04344",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "In Motion: Desk Distractions"
+   },
+   {
+    "src": "https://www.nowness.com/media/j0ujtgyj/atlantic_still_122.jpg?cc=0.1308220429125525,0.08012759292508691,0.13040301698666",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Lovesick: Atlantic"
+   },
+   {
+    "src": "https://www.nowness.com/media/tgglfrqz/opoku-slide-12.png?rxy=0.4742437586498194,0.5603361505647777&width=225&height=144",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Sound & Vision: Opoku"
+   },
+   {
+    "src": "https://www.nowness.com/media/v4gfctdd/ab-koray-duman-still-3.png?rxy=0.5122041087765336,0.4151395568052915&width=225&he",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Inner Worlds: Koray Duman"
+   },
+   {
+    "src": "https://www.nowness.com/media/xerh0sdm/back-room-beatitudes-still-9.png?width=225&height=144&v=1dd827130e4cfc0",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "In Motion: Back Room Beatitudes"
+   },
+   {
+    "src": "https://www.nowness.com/media/ipoegqln/nidal_still_002.png?cc=0,0.1453747913512674,0,0&width=225&v=1dd8194efefdc80",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Raw Materials: Nidal"
+   },
+   {
+    "src": "https://www.nowness.com/media/nhppld3p/kira_3.png?rxy=0.5018512860147024,0.5112556118291767&width=225&height=144&v=1dd7e",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "8 Performance Artists performing 80 Seconds for Marina Abramovic’s 80th Birthday"
+   },
+   {
+    "src": "https://www.nowness.com/media/ot0dy4kn/yoyo-still-4.png?cc=0.13104622766805193,0.08391568444503684,0.13248147037401997,0",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "NOWNESS Shorts: Yo-Yo"
+   },
+   {
+    "src": "https://www.nowness.com/media/qv3jgwqe/top-ten-designers-in-paris-still-2.png?rxy=0.49772494887525565,0.3640081799591002",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Nowness Picks: Top Ten Designers in Paris"
+   },
+   {
+    "src": "https://www.nowness.com/media/0ygfeqfw/aqntpm00001.jpg?rxy=0.154456566673257,0.558291128117461&width=225&height=144&v=1d",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Limber Up: Even If You Don’t Root For Me"
+   },
+   {
+    "src": "https://www.nowness.com/media/kphhxscj/2026_09_17_1x10min_25fps_g4_prores422hq00_00_45_23standbild003.jpg?width=225&heig",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "GHOSTS"
+   },
+   {
+    "src": "https://www.nowness.com/media/bvuh5fa3/a-metta-prayer-still-3.jpg?width=225&height=144&v=1dd7748f35a1260",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Nowness Experiments: Jacolby Satterwhite - A Metta Prayer"
+   },
+   {
+    "src": "https://www.nowness.com/media/muznnehh/arena_still_09.jpg?rxy=0.4761584382575636,0.47631523988532587&width=225&height=14",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "​Limber Up: Arena en el Tiempo"
+   },
+   {
+    "src": "https://www.nowness.com/media/qmenmwmi/frog-still-12.png?rxy=0.03449003067484663,0.6134969325153374&width=225&height=144",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "The Young Ones: Frog"
+   },
+   {
+    "src": "https://www.nowness.com/media/eoojj32v/fishing-lessons-still-2.png?width=225&height=144&v=1dd75f3f89f38f0",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Diaries: Fishing Lessons"
+   },
+   {
+    "src": "https://www.nowness.com/media/xrbfey5w/flamenco-carla-simon-legacy-thumbnail-13067-46315d52b21b.jpg?rxy=0,0.5&width=225&",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "​Flamenco"
+   },
+   {
+    "src": "https://www.nowness.com/media/vwvl1ore/glacier-view-alaska-jamie-shipston-mourn-legacy-thumbnail-13063-8d65e4ec75ce.jpg?",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Portrait of a Place: Glacier View"
+   },
+   {
+    "src": "https://www.nowness.com/media/24hmip3q/der-mann-und-sein-haus-kriti-dale-legacy-thumbnail-13062-5935d9db65a4.jpg?rxy=0,0",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Nowness Shorts: Der Mann und sein Haus"
+   },
+   {
+    "src": "https://www.nowness.com/media/ecgd2gtg/tove-jansson-and-the-hobbit-moomin-legacy-thumbnail-13060-82f93e0f4483.jpg?rxy=0,",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "​Tove Jansson and The Hobbit"
+   },
+   {
+    "src": "https://www.nowness.com/media/potjhwa2/origin-story-marcela-jacobina-valentina-herszage-legacy-thumbnail-13059-b754f5270",
+    "w": 213,
+    "h": 118,
+    "y": 651,
+    "alt": "Nowness Shorts: Origin Story"
+   },
+   {
+    "src": "https://www.nowness.com/media/s2jd0owq/aymeline-legacy-thumbnail-10610-305e742f5f63.jpg?rxy=0,0.5&v=1dd76e9d2c38770",
+    "w": 410,
+    "h": 263,
+    "y": 1000,
+    "alt": "Nowness Shorts: Aymeline"
+   },
+   {
+    "src": "https://www.nowness.com/media/c14dwisk/ghosts-butoh-tokyo-alisa-berger-legacy-thumbnail-12639-f035efc5a5dd.jpg?rxy=0,0.5",
+    "w": 410,
+    "h": 263,
+    "y": 1000,
+    "alt": "Nowness Experiments: GHOSTS"
+   },
+   {
+    "src": "https://www.nowness.com/media/aofb0oas/wetsounds-mary-fix-legacy-thumbnail-12551-0f8ffce27b24.jpg?rxy=0,0.5&v=1dd76947a1",
+    "w": 410,
+    "h": 263,
+    "y": 1000,
+    "alt": "Satisfaction: WETSOUNDS"
+   },
+   {
+    "src": "https://www.nowness.com/media/3n5ngd2t/kere-ayan-legacy-thumbnail-12545-87e33471faf7.jpg?rxy=0,0.5&v=1dd76948296a110",
+    "w": 410,
+    "h": 263,
+    "y": 1464,
+    "alt": "In Motion: Kere Ayan"
+   },
+   {
+    "src": "https://www.nowness.com/media/zksbuoif/contortion-matthew-ball-legacy-thumbnail-11486-c5f59fd91ce0.jpg?rxy=0,0.5&v=1dd76",
+    "w": 410,
+    "h": 263,
+    "y": 1464,
+    "alt": "Portrait of a Dancer: Contortion"
+   },
+   {
+    "src": "https://www.nowness.com/media/m5ldfx0a/pointe-black-marie-astrid-mence-rebecca-murray-legacy-thumbnail-9211-71fe1e7479f9",
+    "w": 410,
+    "h": 263,
+    "y": 1464,
+    "alt": "Pointe Black"
+   },
+   {
+    "src": "https://www.nowness.com/media/gsaih3d0/still-2026-12-09-092052_515.jpg?cc=0.05383098006644518,0.12638427464008858,0.0533",
+    "w": 640,
+    "h": 410,
+    "y": 1927,
+    "alt": "In Motion: Desk Distractions"
+   },
+   {
+    "src": "https://www.nowness.com/media/xerh0sdm/back-room-beatitudes-still-9.png?width=675&height=432&v=1dd827130e4cfc0",
+    "w": 640,
+    "h": 410,
+    "y": 1927,
+    "alt": "In Motion: Back Room Beatitudes"
+   },
+   {
+    "src": "https://www.nowness.com/media/ciin3npx/screenshot-2026-12-01-at-161842.png?rxy=0.6035816008280845,0.665618023137812&widt",
+    "w": 330,
+    "h": 211,
+    "y": 2561,
+    "alt": "Nan Goldin: You Never did Anything Wrong"
+   }
+  ],
+  "footer": {
+   "tag": "footer",
+   "cls": "",
+   "text": "About Us Contact Search RSS Ⓒ 2026 广州现代移动数码传播有限公司版权所有 Ⓒ 2026 Modern Mobile Digit",
+   "rect": [
+    55,
+    3420,
+    1330,
+    173
+   ],
+   "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+   "font-size": "16px",
+   "font-weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "height": "173px",
+   "position": "static"
+  },
+  "footerLinks": [
+   "About Us",
+   "Contact",
+   "Search",
+   "RSS"
+  ],
+  "fonts": [
+   "\"Times New Roman\"",
+   "futura-pt, Helvetica, Arial, sans-serif",
+   "Arial, sans-serif",
+   "Arial"
+  ],
+  "textSample": "Series\nTopics\nPicks\nSERIES\nTOPICS\nNOWNESS PICKS\nArt & Design\nCulture & Lifestyles\nFashion & Beauty\nFood & Travel\nMusic & Dance\nAbout us\nConnect with NOWNESS\nContributors\n\nSITES\n\n.COM\n.ASIA\n.JP\n\nNowness Picks: The History of Concrete\n\nU.S. filmmaker John Wilson celebrates mundanity and the eccentric concrete infrastructure of New York City in an exclusive preview of his Sundance-premiered documentary\n\nWatch\n\nLATEST FILMS\n\n...\n1:42\n\n14 December 2026\n\nIn Motion: Desk Distractions\n\n...\n10:18\n\n11 December 2026\n\nLovesick: Atlantic\n\n...\n6:12\n\n9 December 2026\n\nSound & Vision: Opoku\n\n...\n3:44\n\n7 December 2026\n\nInner Worlds: Koray Duman\n\n...\n9:30\n\n4 December 2026\n\nIn Motion: Back Room Beatitudes\n\n...\n4:08\n\n2 December 2026\n\nRaw Materials: Nidal\n\n...\n11:02\n\n30 November 2026\n\n8 Performance Artists performing 80 Seconds for Marina Abramovic’s 80th Birthday\n\n...\n14:44\n\n27 November 2026\n\nNOWNESS Shorts: Yo-Yo\n\n...\n1:51\n\n25 November 2026\n\nNowness Picks: Top Ten Designers in Paris\n\n...\n4:33\n\n23 November 2026\n\nLimber Up: Even If You Don’t Root For Me\n\n...\n10:00\n\n20 November 2026\n\nGHOSTS\n\n...\n9:27\n\n18 November 2026\n\nNowness Experiments: Jacolby Satterwhite - A Metta Prayer\n\n...\n3:28\n\n16 November 2026\n\n​Limber Up: Arena en el Tiempo\n\n...\n7:25\n\n13 November 2026\n\nThe Young Ones: Frog\n\n...\n7:24\n\n11 November 2026\n\nDiaries: Fishing Lessons\n\n...\n18:36\n\n9 November 2026\n\n​Flamenco\n\n...\n22:34\n\n6 November 2026\n\nPortrait of a Place: Glacier View\n\n...\n8:33\n\n4 November 2026\n\nNowness Shorts: Der Mann und sein Haus\n\n...\n7:52\n\n2 November 2026\n\n​Tove Jansson and The Hobbit\n\n...\n6:53\n\n30 October 2026\n\nNowness Shorts: Origin Story\n\nTHE ART OF DISCOMFORT\n\n...\n18:07\n\nNowness Shorts: Aymeline\n\nExperience heartbreak, horror and mayhem with Aymeline Valade\n...\n5:37\n\nNowness Experiments: GHOSTS\n\nArtists from Tokyo’s Butoh community perform the Japanese dance of darkness on a trance-like passage into transformation\n...\n0:50\n\nSatisfaction: WETSOUNDS\n\nTune into the sonic horror of beauty campaigns through the visceral textures, sounds, and sensations of wetness\n\nBALLET ON FILM\n\n...\n3:15\n\nIn Motion: Kere Ayan\n\nTravel to Yakutsk, the world’s coldest city, where ballet students at the Yakut Ballet School train daily through childhood to become professional dancers\n...\n8:00\n\nPortrait of a Dancer: Contortion\n\nThe Royal Ballet’s Liverpudlian Principal dancer Matthew Ball meditates on his art from the Royal Opera House’s hallowed stage\n...\n5:24\n\nPointe Black\n\nA no-holds-barred portrait of a ballerina finding form in a white-privileged world\n\nFEATURED SERIES: IN MOTION\n\n...\n1:42\n\nIn Motion: Desk Distractions\n\nNostalgic office toys become a catalyst for movement in director Sam Nicklin’s humorous look at procrastination and corporate discomfort\n...\n9:30\n\nIn Motion: Back Room Beatitudes\n\nDirector Jordan Robson collaborates with Haider Ackermann to explore the intimacy of the queer dark room, where desire and tenderness unfold as collective movement\n\nMORE TO LOVE\n\nWhat we love from around the world\n\nNan Goldin: You Never did Anything Wrong\n\nThe Hayward Gallery presents You Never Did Anything Wrong, a major solo exhibition by acclaimed American artist and activist Nan Goldin. The show brings together Goldin’s photographs, archival imagery and four moving-image works spanning five decades of her practice. Featuring the public debut of You Never Did Anything Wrong, Part II (2026), the exhibition examines the connections between personal experience, political activism and the fragility of human, animal and environmental existence. Until 14 March 2027.\n\nFranz West: The Revolution of Sculpture\n\nMarking what would have been Franz West’s 80th birthday, Vienna’s Albertina Modern presents a major retrospective celebrating the boundary-breaking Austrian sculptor. From early works to his infamous Passstücke, or Adaptives - the large-scale, prosthesis-like sculptures designed to be held, worn and physically interacted with - the exhibition explores West’s irreverent approach to sculpture, his playf",
+  "filmLinks": [
+   "https://www.nowness.com/series/",
+   "https://www.nowness.com/topics/",
+   "https://www.nowness.com/picks/"
+  ],
+  "scrollH": 3593
+ },
+ "film": {
+  "title": "Series - Art & Design, Culture, Fashion & Beauty, Music and Food & Travel",
+  "bodyStyle": {
+   "tag": "body",
+   "cls": "",
+   "text": "Series Topics Picks SERIES TOPICS NOWNESS PICKS Art & Design Culture & Lifestyle",
+   "rect": [
+    0,
+    0,
+    1440,
+    4085
+   ],
+   "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+   "font-size": "16px",
+   "font-weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "height": "4084.78px",
+   "position": "static"
+  },
+  "url": "https://www.nowness.com/series/",
+  "header": null,
+  "navLinks": [],
+  "headings": [
+   {
+    "tag": "h1",
+    "cls": "series-hero__title",
+    "text": "Series",
+    "rect": [
+     665,
+     192,
+     111,
+     53
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "43px",
+    "font-weight": "600",
+    "color": "rgb(255, 255, 255)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "53px",
+    "position": "static"
+   }
+  ],
+  "sections": [
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "Series Follow the episodic releases of the ongoing list of addicting series",
+    "rect": [
+     0,
+     104,
+     1440,
+     250
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "250px",
+    "position": "static"
+   },
+   {
+    "tag": "section",
+    "cls": "series-hero series-hero--text-only",
+    "text": "Series Follow the episodic releases of the ongoing list of addicting series",
+    "rect": [
+     55,
+     104,
+     1330,
+     250
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "250px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "LATEST EPISODES ... 1:24 Nowness Picks: STEM Valentina Khodnevich explores a rel",
+    "rect": [
+     0,
+     394,
+     1440,
+     541
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "540.828px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "gpt-ad-slot",
+    "text": "",
+    "rect": [
+     0,
+     975,
+     1440,
+     80
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "padding": "40px 0px",
+    "position": "static"
+   },
+   {
+    "tag": "script",
+    "cls": "",
+    "text": "googletag.cmd.push(function () { var mapping = googletag.sizeMapping() .addSize(",
+    "rect": [
+     0,
+     900,
+     0,
+     0
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "ONGOING SERIES ... 4:25 In Residence Inside the homes of celebrated architects, ",
+    "rect": [
+     0,
+     1055,
+     1440,
+     1123
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "1122.59px",
+    "position": "static"
+   },
+   {
+    "tag": "section",
+    "cls": "featured-series",
+    "text": "Portrait of a Place Zooming in on real life around the globe Watch",
+    "rect": [
+     55,
+     2217,
+     1330,
+     620
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "620.297px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "ALL SERIES ... 1:42 In Motion Stories told through movement and unconventional p",
+    "rect": [
+     0,
+     2878,
+     1440,
+     873
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "873.062px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "gpt-ad-slot",
+    "text": "",
+    "rect": [
+     0,
+     3791,
+     1440,
+     80
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "padding": "40px 0px",
+    "position": "static"
+   },
+   {
+    "tag": "script",
+    "cls": "",
+    "text": "googletag.cmd.push(function () { var mapping = googletag.sizeMapping() .addSize(",
+    "rect": [
+     0,
+     900,
+     0,
+     0
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "position": "static"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "https://www.nowness.com/media/wb3j4fh2/screenshot-2026-08-10-at-133757-1.png?rxy=0.49494088951649606,0.43354475883114185",
+    "w": 640,
+    "h": 410,
+    "y": 443,
+    "alt": "Nowness Picks: STEM"
+   },
+   {
+    "src": "https://www.nowness.com/media/nekhdhf4/history-of-concrete-still-3.png?width=675&height=432&v=1dd8c8e23262510",
+    "w": 640,
+    "h": 410,
+    "y": 443,
+    "alt": "Nowness Picks: The History of Concrete"
+   },
+   {
+    "src": "https://www.nowness.com/media/h1nl15bs/eames-house-los-angeles-legacy-thumbnail-12539-17390f75133b.jpg?rxy=0,0.5&v=1dd76",
+    "w": 410,
+    "h": 263,
+    "y": 1104,
+    "alt": "In Residence: Eames House"
+   },
+   {
+    "src": "https://www.nowness.com/media/uivc4bld/hotel-corazon-mallorca-kate-bellm-edgar-lopez-legacy-thumbnail-12422-0de7a05add8c",
+    "w": 410,
+    "h": 263,
+    "y": 1104,
+    "alt": "Great Gardens: Hotel Corazón, Balearic Islands"
+   },
+   {
+    "src": "https://www.nowness.com/media/ie5llsv5/stefan-bruggemann-in-no-time-legacy-thumbnail-13050-98dd5c6af735.jpg?rxy=0,0.5&v=",
+    "w": 410,
+    "h": 263,
+    "y": 1104,
+    "alt": "Private View: ​Stefan Brüggemann: In No Time"
+   },
+   {
+    "src": "https://www.nowness.com/media/dxgcbkmi/olivia-laing-barbara-anastacio-legacy-thumbnail-8224-5bb0aa696751.jpg?rxy=0,0.5&v",
+    "w": 410,
+    "h": 263,
+    "y": 1478,
+    "alt": "My Place: Olivia Laing"
+   },
+   {
+    "src": "https://www.nowness.com/media/ehudhcg4/never-look-at-the-sun-baloji-legacy-thumbnail-7925-849f344b36de.jpg?rxy=0,0.5&v=1",
+    "w": 410,
+    "h": 263,
+    "y": 1478,
+    "alt": "Define Beauty: Never Look At The Sun"
+   },
+   {
+    "src": "https://www.nowness.com/media/vhaai2mc/christopher-payne-legacy-thumbnail-12716-6bd66364af4f.jpg?rxy=0,0.5&v=1dd76937187",
+    "w": 410,
+    "h": 263,
+    "y": 1478,
+    "alt": "Photographers in Focus: Christopher Payne"
+   },
+   {
+    "src": "https://www.nowness.com/media/pxfd1opg/cayendo-juanda-vasquez-joaquin-ruiz-legacy-thumbnail-12809-a1292ca07b7c.jpg?rxy=0",
+    "w": 410,
+    "h": 263,
+    "y": 1853,
+    "alt": "​Just Dance: Cayendo"
+   },
+   {
+    "src": "https://www.nowness.com/media/vwvl1ore/glacier-view-alaska-jamie-shipston-mourn-legacy-thumbnail-13063-8d65e4ec75ce.jpg?",
+    "w": 410,
+    "h": 263,
+    "y": 1853,
+    "alt": "Portrait of a Place: Glacier View"
+   },
+   {
+    "src": "https://www.nowness.com/media/j0ujtgyj/atlantic_still_122.jpg?cc=0.1308220429125525,0.08012759292508691,0.13040301698666",
+    "w": 410,
+    "h": 263,
+    "y": 1853,
+    "alt": "Lovesick: Atlantic"
+   },
+   {
+    "src": "https://www.nowness.com/media/rlefyxub/glacier-view-alaska-jamie-shipston-mourn.jpg?width=1443&height=673&v=1dd71316b20c",
+    "w": 1330,
+    "h": 620,
+    "y": 2217,
+    "alt": "Portrait of a Place"
+   },
+   {
+    "src": "https://www.nowness.com/media/gsaih3d0/still-2026-12-09-092052_515.jpg?cc=0.0441475033505394,0.11778131634819533,0.04344",
+    "w": 410,
+    "h": 263,
+    "y": 2927,
+    "alt": "In Motion: Desk Distractions"
+   },
+   {
+    "src": "https://www.nowness.com/media/ot0dy4kn/yoyo-still-4.png?cc=0.13104622766805193,0.08391568444503684,0.13248147037401997,0",
+    "w": 410,
+    "h": 263,
+    "y": 2927,
+    "alt": "NOWNESS Shorts: Yo-Yo"
+   },
+   {
+    "src": "https://www.nowness.com/media/ipoegqln/nidal_still_002.png?cc=0,0.1453747913512674,0,0&width=431&height=276&v=1dd8194efe",
+    "w": 410,
+    "h": 263,
+    "y": 2927,
+    "alt": "Raw Materials: Nidal"
+   },
+   {
+    "src": "https://www.nowness.com/media/sidf1sfl/survival-ceremony-thomas-harrington-rawle-bjarki-legacy-thumbnail-12130-e4939215f",
+    "w": 410,
+    "h": 263,
+    "y": 3321,
+    "alt": "Dark Web: Survival Ceremony"
+   },
+   {
+    "src": "https://www.nowness.com/media/4l2oezwh/picture-a-tree-paul-graviano-bonsai-of-brooklyn-legacy-thumbnail-13054-0250638417",
+    "w": 410,
+    "h": 263,
+    "y": 3321,
+    "alt": "Grounded: Picture a Tree"
+   },
+   {
+    "src": "https://www.nowness.com/media/ncrfa34f/the-glamorous-monique-allen-joseph-wilson-legacy-thumbnail-12978-7d6b6b5f3282.jpg",
+    "w": 410,
+    "h": 263,
+    "y": 3321,
+    "alt": "They Call Me… The Glamorous Monique"
+   }
+  ],
+  "footer": {
+   "tag": "footer",
+   "cls": "",
+   "text": "About Us Contact Search RSS Ⓒ 2026 广州现代移动数码传播有限公司版权所有 Ⓒ 2026 Modern Mobile Digit",
+   "rect": [
+    55,
+    3911,
+    1330,
+    174
+   ],
+   "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+   "font-size": "16px",
+   "font-weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "height": "174px",
+   "position": "static"
+  },
+  "footerLinks": [
+   "About Us",
+   "Contact",
+   "Search",
+   "RSS"
+  ],
+  "fonts": [
+   "\"Times New Roman\"",
+   "futura-pt, Helvetica, Arial, sans-serif",
+   "Arial"
+  ],
+  "textSample": "Series\nTopics\nPicks\nSERIES\nTOPICS\nNOWNESS PICKS\nArt & Design\nCulture & Lifestyles\nFashion & Beauty\nFood & Travel\nMusic & Dance\nAbout us\nConnect with NOWNESS\nContributors\n\nSITES\n\n.COM\n.ASIA\n.JP\nSeries\n\nFollow the episodic releases of the ongoing list of addicting series\n\nLATEST EPISODES\n\n...\n1:24\n\nNowness Picks: STEM\n\nValentina Khodnevich explores a relationship built on support in an observation of a flower and its stem\n\n...\n3:07\n\nNowness Picks: The History of Concrete\n\nU.S. filmmaker John Wilson celebrates mundanity and the eccentric concrete infrastructure of New York City in an exclusive preview of his Sundance-premiered documentary\n\nONGOING SERIES\n\n...\n4:25\n\nIn Residence\n\nInside the homes of celebrated architects, designers and artists\n\n...\n7:51\n\nGreat Gardens\n\nSub-tropical landscapes to coastal retreats\n\n...\n4:30\n\nPrivate View\n\nArt and design processes unveiled\n\n...\n3:40\n\nMy Place\n\nA look inside the homes of some of our favorite creatives\n\n...\n5:17\n\nDefine Beauty\n\nUnpicking the politics and prejudices of attraction\n\n...\n12:11\n\nPhotographers in Focus\n\nTurning the camera on shooters in action\n\n...\n2:20\n\nJust Dance\n\nGenre-busting choreography\n\n...\n22:34\n\nPortrait of a Place\n\nZooming in on real life around the globe\n\n...\n10:18\n\nLovesick\n\nAlternative tales of romance\n\nPortrait of a Place\n\nZooming in on real life around the globe\n\nWatch\n\nALL SERIES\n\n...\n1:42\n\nIn Motion\n\nStories told through movement and unconventional performance\n\n...\n14:44\n\nNOWNESS Shorts\n\nOur pick of narrative and documentary film\n\n...\n4:08\n\nRaw Materials\n\nExploring the things that are essential to an artist's practice\n\n...\n8:11\n\nDark Web\n\nCompelling tales of connectivity in the digital age\n\n...\n13:34\n\nGrounded\n\nDialogues rooted in nature and our interactions with the environment\n\n...\n9:27\n\nThey Call Me...\n\nIlluminating profiles from around the world\n\nLoad more\nAbout Us\nContact\nSearch\nRSS\n\nⒸ 2026 广州现代移动数码传播有限公司版权所有\n\nⒸ 2026 Modern Mobile Digital Media Co. Ltd. All Rights Reserved.\n\n粤ICP备10213522号",
+  "filmLinks": [
+   "https://www.nowness.com/series/",
+   "https://www.nowness.com/topics/",
+   "https://www.nowness.com/picks/"
+  ],
+  "scrollH": 4085
+ },
+ "mobile": {
+  "title": "NOWNESS",
+  "bodyStyle": {
+   "tag": "body",
+   "cls": "",
+   "text": "SERIES TOPICS NOWNESS PICKS Art & Design Culture & Lifestyles Fashion & Beauty F",
+   "rect": [
+    0,
+    0,
+    390,
+    6627
+   ],
+   "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+   "font-size": "16px",
+   "font-weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "height": "6626.98px",
+   "position": "static"
+  },
+  "url": "https://www.nowness.com/",
+  "header": null,
+  "navLinks": [],
+  "headings": [],
+  "sections": [
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "Nowness Picks: The History of Concrete U.S. filmmaker John Wilson celebrates mun",
+    "rect": [
+     0,
+     72,
+     390,
+     646
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "646px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "gpt-ad-slot",
+    "text": "",
+    "rect": [
+     0,
+     718,
+     390,
+     80
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "padding": "40px 0px",
+    "position": "static"
+   },
+   {
+    "tag": "script",
+    "cls": "",
+    "text": "googletag.cmd.push(function () { var mapping = googletag.sizeMapping() .addSize(",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "LATEST FILMS ... 1:42 14 December 2026 In Motion: Desk Distractions ... 10:18 11",
+    "rect": [
+     0,
+     798,
+     390,
+     337
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "336.609px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "THE ART OF DISCOMFORT ... 18:07 Nowness Shorts: Aymeline Experience heartbreak, ",
+    "rect": [
+     0,
+     1175,
+     390,
+     2996
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "2996px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "wrapper",
+    "text": "MORE TO LOVE What we love from around the world Nan Goldin: You Never did Anythi",
+    "rect": [
+     0,
+     4221,
+     390,
+     1538
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "1538.38px",
+    "position": "static"
+   },
+   {
+    "tag": "div",
+    "cls": "gpt-ad-slot",
+    "text": "",
+    "rect": [
+     0,
+     5759,
+     390,
+     80
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "padding": "40px 0px",
+    "position": "static"
+   },
+   {
+    "tag": "script",
+    "cls": "",
+    "text": "googletag.cmd.push(function () { var mapping = googletag.sizeMapping() .addSize(",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "position": "static"
+   },
+   {
+    "tag": "section",
+    "cls": "newsletter",
+    "text": "SUBSCRIBE TO THE NOWNESS NEWSLETTER Be the first to hear about our latest releas",
+    "rect": [
+     20,
+     5839,
+     350,
+     335
+    ],
+    "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+    "font-size": "16px",
+    "font-weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "335px",
+    "position": "static"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "https://www.nowness.com/media/nekhdhf4/history-of-concrete-still-3.png?width=768&height=768&v=1dd8c8e23262510",
+    "w": 390,
+    "h": 390,
+    "y": 72,
+    "alt": "Nowness Picks: The History of Concrete"
+   },
+   {
+    "src": "https://www.nowness.com/media/gsaih3d0/still-2026-12-09-092052_515.jpg?cc=0.0441475033505394,0.11778131634819533,0.04344",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "In Motion: Desk Distractions"
+   },
+   {
+    "src": "https://www.nowness.com/media/j0ujtgyj/atlantic_still_122.jpg?cc=0.1308220429125525,0.08012759292508691,0.13040301698666",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Lovesick: Atlantic"
+   },
+   {
+    "src": "https://www.nowness.com/media/tgglfrqz/opoku-slide-12.png?rxy=0.4742437586498194,0.5603361505647777&width=225&height=144",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Sound & Vision: Opoku"
+   },
+   {
+    "src": "https://www.nowness.com/media/v4gfctdd/ab-koray-duman-still-3.png?rxy=0.5122041087765336,0.4151395568052915&width=225&he",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Inner Worlds: Koray Duman"
+   },
+   {
+    "src": "https://www.nowness.com/media/xerh0sdm/back-room-beatitudes-still-9.png?width=225&height=144&v=1dd827130e4cfc0",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "In Motion: Back Room Beatitudes"
+   },
+   {
+    "src": "https://www.nowness.com/media/ipoegqln/nidal_still_002.png?cc=0,0.1453747913512674,0,0&width=225&v=1dd8194efefdc80",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Raw Materials: Nidal"
+   },
+   {
+    "src": "https://www.nowness.com/media/nhppld3p/kira_3.png?rxy=0.5018512860147024,0.5112556118291767&width=225&height=144&v=1dd7e",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "8 Performance Artists performing 80 Seconds for Marina Abramovic’s 80th Birthday"
+   },
+   {
+    "src": "https://www.nowness.com/media/ot0dy4kn/yoyo-still-4.png?cc=0.13104622766805193,0.08391568444503684,0.13248147037401997,0",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "NOWNESS Shorts: Yo-Yo"
+   },
+   {
+    "src": "https://www.nowness.com/media/qv3jgwqe/top-ten-designers-in-paris-still-2.png?rxy=0.49772494887525565,0.3640081799591002",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Nowness Picks: Top Ten Designers in Paris"
+   },
+   {
+    "src": "https://www.nowness.com/media/0ygfeqfw/aqntpm00001.jpg?rxy=0.154456566673257,0.558291128117461&width=225&height=144&v=1d",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Limber Up: Even If You Don’t Root For Me"
+   },
+   {
+    "src": "https://www.nowness.com/media/kphhxscj/2026_09_17_1x10min_25fps_g4_prores422hq00_00_45_23standbild003.jpg?width=225&heig",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "GHOSTS"
+   },
+   {
+    "src": "https://www.nowness.com/media/bvuh5fa3/a-metta-prayer-still-3.jpg?width=225&height=144&v=1dd7748f35a1260",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Nowness Experiments: Jacolby Satterwhite - A Metta Prayer"
+   },
+   {
+    "src": "https://www.nowness.com/media/muznnehh/arena_still_09.jpg?rxy=0.4761584382575636,0.47631523988532587&width=225&height=14",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "​Limber Up: Arena en el Tiempo"
+   },
+   {
+    "src": "https://www.nowness.com/media/qmenmwmi/frog-still-12.png?rxy=0.03449003067484663,0.6134969325153374&width=225&height=144",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "The Young Ones: Frog"
+   },
+   {
+    "src": "https://www.nowness.com/media/eoojj32v/fishing-lessons-still-2.png?width=225&height=144&v=1dd75f3f89f38f0",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Diaries: Fishing Lessons"
+   },
+   {
+    "src": "https://www.nowness.com/media/xrbfey5w/flamenco-carla-simon-legacy-thumbnail-13067-46315d52b21b.jpg?rxy=0,0.5&width=225&",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "​Flamenco"
+   },
+   {
+    "src": "https://www.nowness.com/media/vwvl1ore/glacier-view-alaska-jamie-shipston-mourn-legacy-thumbnail-13063-8d65e4ec75ce.jpg?",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Portrait of a Place: Glacier View"
+   },
+   {
+    "src": "https://www.nowness.com/media/24hmip3q/der-mann-und-sein-haus-kriti-dale-legacy-thumbnail-13062-5935d9db65a4.jpg?rxy=0,0",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Nowness Shorts: Der Mann und sein Haus"
+   },
+   {
+    "src": "https://www.nowness.com/media/ecgd2gtg/tove-jansson-and-the-hobbit-moomin-legacy-thumbnail-13060-82f93e0f4483.jpg?rxy=0,",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "​Tove Jansson and The Hobbit"
+   },
+   {
+    "src": "https://www.nowness.com/media/potjhwa2/origin-story-marcela-jacobina-valentina-herszage-legacy-thumbnail-13059-b754f5270",
+    "w": 296,
+    "h": 165,
+    "y": 847,
+    "alt": "Nowness Shorts: Origin Story"
+   },
+   {
+    "src": "https://www.nowness.com/media/s2jd0owq/aymeline-legacy-thumbnail-10610-305e742f5f63.jpg?rxy=0,0.5&v=1dd76e9d2c38770",
+    "w": 350,
+    "h": 224,
+    "y": 1224,
+    "alt": "Nowness Shorts: Aymeline"
+   },
+   {
+    "src": "https://www.nowness.com/media/c14dwisk/ghosts-butoh-tokyo-alisa-berger-legacy-thumbnail-12639-f035efc5a5dd.jpg?rxy=0,0.5",
+    "w": 350,
+    "h": 224,
+    "y": 1560,
+    "alt": "Nowness Experiments: GHOSTS"
+   },
+   {
+    "src": "https://www.nowness.com/media/aofb0oas/wetsounds-mary-fix-legacy-thumbnail-12551-0f8ffce27b24.jpg?rxy=0,0.5&v=1dd76947a1",
+    "w": 350,
+    "h": 224,
+    "y": 1916,
+    "alt": "Satisfaction: WETSOUNDS"
+   },
+   {
+    "src": "https://www.nowness.com/media/3n5ngd2t/kere-ayan-legacy-thumbnail-12545-87e33471faf7.jpg?rxy=0,0.5&v=1dd76948296a110",
+    "w": 350,
+    "h": 224,
+    "y": 2341,
+    "alt": "In Motion: Kere Ayan"
+   },
+   {
+    "src": "https://www.nowness.com/media/zksbuoif/contortion-matthew-ball-legacy-thumbnail-11486-c5f59fd91ce0.jpg?rxy=0,0.5&v=1dd76",
+    "w": 350,
+    "h": 224,
+    "y": 2697,
+    "alt": "Portrait of a Dancer: Contortion"
+   },
+   {
+    "src": "https://www.nowness.com/media/m5ldfx0a/pointe-black-marie-astrid-mence-rebecca-murray-legacy-thumbnail-9211-71fe1e7479f9",
+    "w": 350,
+    "h": 224,
+    "y": 3053,
+    "alt": "Pointe Black"
+   },
+   {
+    "src": "https://www.nowness.com/media/gsaih3d0/still-2026-12-09-092052_515.jpg?cc=0.11710299954010459,0,0.13289274216900304,0&wi",
+    "w": 350,
+    "h": 224,
+    "y": 3458,
+    "alt": "In Motion: Desk Distractions"
+   },
+   {
+    "src": "https://www.nowness.com/media/xerh0sdm/back-room-beatitudes-still-9.png?width=768&height=768&v=1dd827130e4cfc0",
+    "w": 350,
+    "h": 224,
+    "y": 3814,
+    "alt": "In Motion: Back Room Beatitudes"
+   },
+   {
+    "src": "https://www.nowness.com/media/ciin3npx/screenshot-2026-12-01-at-161842.png?rxy=0.6035816008280845,0.665618023137812&widt",
+    "w": 350,
+    "h": 224,
+    "y": 4303,
+    "alt": "Nan Goldin: You Never did Anything Wrong"
+   }
+  ],
+  "footer": {
+   "tag": "footer",
+   "cls": "",
+   "text": "About Us Contact Search RSS Ⓒ 2026 广州现代移动数码传播有限公司版权所有 Ⓒ 2026 Modern Mobile Digit",
+   "rect": [
+    20,
+    6214,
+    350,
+    413
+   ],
+   "font-family": "futura-pt, Helvetica, Arial, sans-serif",
+   "font-size": "16px",
+   "font-weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "height": "413px",
+   "position": "static"
+  },
+  "footerLinks": [
+   "About Us",
+   "Contact",
+   "Search",
+   "RSS"
+  ],
+  "fonts": [
+   "\"Times New Roman\"",
+   "futura-pt, Helvetica, Arial, sans-serif",
+   "Arial, sans-serif",
+   "Arial"
+  ],
+  "textSample": "SERIES\nTOPICS\nNOWNESS PICKS\nArt & Design\nCulture & Lifestyles\nFashion & Beauty\nFood & Travel\nMusic & Dance\nAbout us\nConnect with NOWNESS\nContributors\n\nSITES\n\n.COM\n.ASIA\n.JP\n\nNowness Picks: The History of Concrete\n\nU.S. filmmaker John Wilson celebrates mundanity and the eccentric concrete infrastructure of New York City in an exclusive preview of his Sundance-premiered documentary\n\nWatch\n\nLATEST FILMS\n\n...\n1:42\n\n14 December 2026\n\nIn Motion: Desk Distractions\n\n...\n10:18\n\n11 December 2026\n\nLovesick: Atlantic\n\n...\n6:12\n\n9 December 2026\n\nSound & Vision: Opoku\n\n...\n3:44\n\n7 December 2026\n\nInner Worlds: Koray Duman\n\n...\n9:30\n\n4 December 2026\n\nIn Motion: Back Room Beatitudes\n\n...\n4:08\n\n2 December 2026\n\nRaw Materials: Nidal\n\n...\n11:02\n\n30 November 2026\n\n8 Performance Artists performing 80 Seconds for Marina Abramovic’s 80th Birthday\n\n...\n14:44\n\n27 November 2026\n\nNOWNESS Shorts: Yo-Yo\n\n...\n1:51\n\n25 November 2026\n\nNowness Picks: Top Ten Designers in Paris\n\n...\n4:33\n\n23 November 2026\n\nLimber Up: Even If You Don’t Root For Me\n\n...\n10:00\n\n20 November 2026\n\nGHOSTS\n\n...\n9:27\n\n18 November 2026\n\nNowness Experiments: Jacolby Satterwhite - A Metta Prayer\n\n...\n3:28\n\n16 November 2026\n\n​Limber Up: Arena en el Tiempo\n\n...\n7:25\n\n13 November 2026\n\nThe Young Ones: Frog\n\n...\n7:24\n\n11 November 2026\n\nDiaries: Fishing Lessons\n\n...\n18:36\n\n9 November 2026\n\n​Flamenco\n\n...\n22:34\n\n6 November 2026\n\nPortrait of a Place: Glacier View\n\n...\n8:33\n\n4 November 2026\n\nNowness Shorts: Der Mann und sein Haus\n\n...\n7:52\n\n2 November 2026\n\n​Tove Jansson and The Hobbit\n\n...\n6:53\n\n30 October 2026\n\nNowness Shorts: Origin Story\n\nTHE ART OF DISCOMFORT\n\n...\n18:07\n\nNowness Shorts: Aymeline\n\nExperience heartbreak, horror and mayhem with Aymeline Valade\n...\n5:37\n\nNowness Experiments: GHOSTS\n\nArtists from Tokyo’s Butoh community perform the Japanese dance of darkness on a trance-like passage into transformation\n...\n0:50\n\nSatisfaction: WETSOUNDS\n\nTune into the sonic horror of beauty campaigns through the visceral textures, sounds, and sensations of wetness\n\nBALLET ON FILM\n\n...\n3:15\n\nIn Motion: Kere Ayan\n\nTravel to Yakutsk, the world’s coldest city, where ballet students at the Yakut Ballet School train daily through childhood to become professional dancers\n...\n8:00\n\nPortrait of a Dancer: Contortion\n\nThe Royal Ballet’s Liverpudlian Principal dancer Matthew Ball meditates on his art from the Royal Opera House’s hallowed stage\n...\n5:24\n\nPointe Black\n\nA no-holds-barred portrait of a ballerina finding form in a white-privileged world\n\nFEATURED SERIES: IN MOTION\n\n...\n1:42\n\nIn Motion: Desk Distractions\n\nNostalgic office toys become a catalyst for movement in director Sam Nicklin’s humorous look at procrastination and corporate discomfort\n...\n9:30\n\nIn Motion: Back Room Beatitudes\n\nDirector Jordan Robson collaborates with Haider Ackermann to explore the intimacy of the queer dark room, where desire and tenderness unfold as collective movement\n\nMORE TO LOVE\n\nWhat we love from around the world\n\nNan Goldin: You Never did Anything Wrong\n\nThe Hayward Gallery presents You Never Did Anything Wrong, a major solo exhibition by acclaimed American artist and activist Nan Goldin. The show brings together Goldin’s photographs, archival imagery and four moving-image works spanning five decades of her practice. Featuring the public debut of You Never Did Anything Wrong, Part II (2026), the exhibition examines the connections between personal experience, political activism and the fragility of human, animal and environmental existence. Until 14 March 2027.\n\nFranz West: The Revolution of Sculpture\n\nMarking what would have been Franz West’s 80th birthday, Vienna’s Albertina Modern presents a major retrospective celebrating the boundary-breaking Austrian sculptor. From early works to his infamous Passstücke, or Adaptives - the large-scale, prosthesis-like sculptures designed to be held, worn and physically interacted with - the exhibition explores West’s irreverent approach to sculpture, his playful subversion of tra",
+  "filmLinks": [
+   "https://www.nowness.com/series/",
+   "https://www.nowness.com/topics/",
+   "https://www.nowness.com/picks/"
+  ],
+  "scrollH": 6627
+ }
+}
