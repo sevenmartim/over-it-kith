@@ -1,5 +1,5 @@
 /**
- * NOWNESS × OVER IT — editorial catalog.
+ * OVER IT Films — editorial catalog.
  *
  * Image fields are paths relative to /public/images (e.g. 'nowness/oi-ceramics-sideboard.jpg') and
  * must be rendered through `img()` from ./assets, with `focusOf()` as the CSS object-position.
@@ -15,7 +15,7 @@ export type SeriesSlug =
   | 'sound-and-vision'
   | 'portrait-of-a-place'
   | 'over-it-shorts'
-  | 'nowness-picks'
+  | 'over-it-picks'
   | 'raw-materials'
   | 'photostream'
   | 'after-hours'
@@ -249,8 +249,8 @@ export const series: Series[] = [
     cover: 'nowness/oi-im-over-it-tee-model.jpg',
   },
   {
-    slug: 'nowness-picks',
-    title: 'Nowness Picks',
+    slug: 'over-it-picks',
+    title: 'OVER IT Picks',
     tagline: 'The best short films from around the world, chosen by our editors',
     description:
       'Our editors’ selection of independent cinema: festival discoveries, documentary excerpts and singular voices that deserve a wider audience.',
@@ -306,7 +306,7 @@ export const contributors: Contributor[] = [
 function crew(director: string, dop: string, editor: string, music: string, extra: Credit[] = []): Credit[] {
   return [
     { role: 'Director', name: director },
-    { role: 'Producer', name: 'NOWNESS × OVER IT Studio' },
+    { role: 'Producer', name: 'OVER IT Studio' },
     { role: 'Director of Photography', name: dop },
     { role: 'Editor', name: editor },
     { role: 'Music', name: music },
@@ -740,9 +740,9 @@ export const films: Film[] = [
     shopImages: { 'washed-straight-jean-light': 'nowness/oi-wide-leg-denim-workshop.jpg' },
   },
   {
-    slug: 'nowness-picks-analogue',
-    title: 'Nowness Picks: Analogue',
-    series: 'nowness-picks',
+    slug: 'over-it-picks-analogue',
+    title: 'OVER IT Picks: Analogue',
+    series: 'over-it-picks',
     topic: 'fashion-and-beauty',
     director: 'Jonah Whitlock',
     duration: '18:36',
@@ -842,9 +842,9 @@ export const films: Film[] = [
     shopProducts: ['heavyweight-pocket-tee-grey', 'essential-crew-tee-white'],
   },
   {
-    slug: 'nowness-picks-the-red-edition',
-    title: 'Nowness Picks: The Red Edition',
-    series: 'nowness-picks',
+    slug: 'over-it-picks-the-red-edition',
+    title: 'OVER IT Picks: The Red Edition',
+    series: 'over-it-picks',
     topic: 'art-and-design',
     director: 'Dev Arora',
     duration: '22:34',
@@ -1023,9 +1023,9 @@ export const films: Film[] = [
     shopProducts: ['tapered-chino-khaki', 'leather-derby-brown'],
   },
   {
-    slug: 'nowness-picks-the-burgundy-circle',
-    title: 'Nowness Picks: The Burgundy Circle',
-    series: 'nowness-picks',
+    slug: 'over-it-picks-the-burgundy-circle',
+    title: 'OVER IT Picks: The Burgundy Circle',
+    series: 'over-it-picks',
     topic: 'art-and-design',
     director: 'Kenji Morooka',
     duration: '3:20',
@@ -1071,9 +1071,9 @@ export const playlists: Playlist[] = [
   {
     slug: 'made-by-hand',
     title: 'Made by Hand',
-    curator: 'NOWNESS Editors',
+    curator: 'OVER IT Editors',
     description: 'Patches, patterns, kilns and print rooms — films about the people who still make things one at a time.',
-    films: ['raw-materials-the-leather-patch', 'raw-materials-wide-leg-denim', 'define-beauty-the-ceramicist', 'raw-materials-built-from-nothing', 'nowness-picks-the-red-edition'],
+    films: ['raw-materials-the-leather-patch', 'raw-materials-wide-leg-denim', 'define-beauty-the-ceramicist', 'raw-materials-built-from-nothing', 'over-it-picks-the-red-edition'],
     cover: 'nowness/oi-denim-patch-closeup.jpg',
   },
   {
@@ -1130,7 +1130,7 @@ export const homeCuration = {
     { title: 'The Living Room Library', films: ['photostream-mendo-dornellas', 'photostream-behind-the-lens', 'photostream-new-york'] },
   ] satisfies TopicRow[],
   featuredSeries: { series: 'in-residence' as SeriesSlug, films: ['in-residence-the-leather-sofa-sessions', 'in-residence-the-gallery-apartment'] },
-  picks: ['nowness-picks-analogue', 'nowness-picks-the-red-edition', 'after-hours-the-box-set', 'portrait-of-a-place-the-loft', 'define-beauty-the-eye', 'nowness-picks-the-burgundy-circle'],
+  picks: ['over-it-picks-analogue', 'over-it-picks-the-red-edition', 'after-hours-the-box-set', 'portrait-of-a-place-the-loft', 'define-beauty-the-eye', 'over-it-picks-the-burgundy-circle'],
 }
 
 export const moreToLove: MoreToLoveItem[] = [
@@ -1139,21 +1139,21 @@ export const moreToLove: MoreToLoveItem[] = [
     title: 'Mendo Dornellas: Three Streets, Forty Years',
     body: 'Following our Photostream film, the OVER IT New York space presents the first exhibition of photographer Mendo Dornellas, whose monograph is the subject of two films this season. Bringing together more than 80 prints — many never shown before — alongside the hand-bound red edition, the show traces a singular practice shaped by three streets across four decades. 12 February – 30 May 2027.',
     image: 'nowness/oi-luxury-editorial-book-table.jpg',
-    to: '/nowness/watch/photostream-mendo-dornellas',
+    to: '/films/watch/photostream-mendo-dornellas',
   },
   {
     kicker: 'Event',
     title: 'After Hours: The Box Set Launch Night',
     body: 'The AFTER HOURS limited-edition box — three hundred numbered sets, each with a folded print tee, burgundy tissue and a signed card — launches with a late-night opening at the OVER IT Lisbon flagship. DJ sets from the Studio Sessions artists, the box-packing film on loop and the studio team on hand to sign. Friday 9 January 2027, 8pm until late.',
     image: 'nowness/oi-limited-edition-box-set.jpg',
-    to: '/nowness/watch/after-hours-the-box-set',
+    to: '/films/watch/after-hours-the-box-set',
   },
   {
     kicker: 'Installation',
     title: 'The Ceramicist: A Room Arranged',
     body: 'The OVER IT Lisbon flagship turns its window into a living room this season, recreating the walnut sideboard from Define Beauty: The Ceramicist with the original stacked vases, the terracotta eye lamp and a reading corner open to visitors. Pieces from the series are available to order in store. Open late every Thursday until 26 February 2027.',
     image: 'nowness/oi-ceramic-lamp-sideboard.jpg',
-    to: '/nowness/watch/define-beauty-the-ceramicist',
+    to: '/films/watch/define-beauty-the-ceramicist',
   },
 ]
 

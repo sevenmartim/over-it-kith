@@ -26,7 +26,7 @@ export default function MenuDrawer({ open }: { open: boolean }) {
             <li><Link to={NW.seriesIndex}>Series</Link></li>
             <li><Link to={NW.topicsIndex}>Topics</Link></li>
             <li><Link to={NW.playlists}>Playlists</Link></li>
-            <li><Link to={NW.picks}>Nowness Picks</Link></li>
+            <li><Link to={NW.picks}>OVER IT Picks</Link></li>
           </ul>
           <ul className="nw-drawer__cats">
             {topics.map((t) => (
@@ -37,14 +37,16 @@ export default function MenuDrawer({ open }: { open: boolean }) {
           </ul>
           <ul className="nw-drawer__about">
             <li><Link to="/pages/about">About us</Link></li>
-            <li><Link to="/pages/contact">Connect with NOWNESS</Link></li>
+            <li><Link to="/pages/contact">Connect with OVER IT</Link></li>
             <li><Link to={`${NW.playlists}#contributors`}>Contributors</Link></li>
           </ul>
           <div className="nw-drawer__sites">
             <span>Sites</span>
-            <Link to={NW.home}>.COM</Link>
-            <Link to={NW.topic('food-and-travel')}>.ASIA</Link>
-            <Link to={NW.series('portrait-of-a-place')}>.JP</Link>
+            <Link to="/stores/lisbon">Lisboa</Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/stores/london">London</Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/stores/tokyo">Tokyo</Link>
           </div>
           <Link to="/" className="nw-drawer__store">
             <IconArrowLeft size={14} />

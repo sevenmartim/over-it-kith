@@ -48,7 +48,7 @@ export default function Home() {
         />
       ) : null}
 
-      <Carousel title="Nowness Picks" films={resolveFilms(homeCuration.picks)} />
+      <Carousel title="OVER IT Picks" films={resolveFilms(homeCuration.picks)} />
 
       <section className="nw-section nw-container" aria-labelledby="nw-mtl">
         <h2 className="nw-title" id="nw-mtl">More to Love</h2>

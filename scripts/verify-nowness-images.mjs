@@ -61,6 +61,6 @@ if (failures) {
   process.exit(1)
 }
 console.log(
-  `✓ ${imagePaths.size} NOWNESS images exist; ${brandUsed}/${brandFiles.length} OVER IT brand images used, all with focal points;` +
+  `✓ ${imagePaths.size} Films images exist; ${brandUsed}/${brandFiles.length} OVER IT brand images used, all with focal points;` +
     ` ${nonBrand.length} non-brand images; ${shopSlugs.size} shop product slugs are real.`,
 )

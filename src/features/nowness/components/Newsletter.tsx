@@ -26,7 +26,7 @@ export default function Newsletter() {
   return (
     <section className="nw-newsletter" aria-labelledby="nw-newsletter-title">
       <h2 className="nw-title nw-title--center" id="nw-newsletter-title">
-        Subscribe to the NOWNESS newsletter
+        Subscribe to the OVER IT newsletter
       </h2>
       <p className="nw-newsletter__sub">Be the first to hear about our latest releases</p>
       {state === 'done' ? (
@@ -50,7 +50,7 @@ export default function Newsletter() {
             aria-describedby={state === 'error' ? 'nw-email-err' : undefined}
           />
           <Toggle checked={news} onChange={setNews}>I would like to receive the newsletter</Toggle>
-          <Toggle checked={partners} onChange={setPartners}>I would like to receive emails from selected NOWNESS × OVER IT partners</Toggle>
+          <Toggle checked={partners} onChange={setPartners}>I would like to receive emails from selected OVER IT partners</Toggle>
           {state === 'error' ? (
             <p className="nw-newsletter__err" id="nw-email-err" role="alert">
               {news ? 'Please enter a valid email address.' : 'Please opt in to the newsletter to subscribe.'}

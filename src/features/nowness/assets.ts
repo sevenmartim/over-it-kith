@@ -1,5 +1,5 @@
 /**
- * Every image in the NOWNESS feature goes through `img()` so it resolves correctly both at `/`
+ * Every image in the Films feature goes through `img()` so it resolves correctly both at `/`
  * and under a GitHub Pages sub-path (e.g. `/over-it-kith/`). `BASE_URL` always ends with `/`.
  *
  *   img('stores/lisbon.jpg')          → `${BASE_URL}images/stores/lisbon.jpg`

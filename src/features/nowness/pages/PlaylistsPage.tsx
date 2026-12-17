@@ -41,8 +41,8 @@ export default function PlaylistsPage() {
         </div>
       </section>
 
-      <section className="nw-section nw-container" id="my-nowness" aria-labelledby="nw-my">
-        <h2 className="nw-title" id="nw-my">My NOWNESS</h2>
+      <section className="nw-section nw-container" id="my-list" aria-labelledby="nw-my">
+        <h2 className="nw-title" id="nw-my">My List</h2>
         {!queueFilms.length && !savedFilms.length ? (
           <p className="nw-muted nw-my-empty">
             Your queue and saved playlist are empty. Use <strong>+ Add to queue</strong> or <strong>Add to playlist</strong> under any film to

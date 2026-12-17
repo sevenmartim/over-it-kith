@@ -7,13 +7,10 @@ import { IconAccount, IconArrowLeft, IconClose, IconMenu, IconPlay, IconSearch }
 
 export function Wordmark() {
   return (
-    <Link to={NW.home} className="nw-wordmark" aria-label="NOWNESS × OVER IT — home">
+    <Link to={NW.home} className="nw-wordmark" aria-label="OVER IT Films — home">
       <EyeMark className="nw-wordmark__eye" />
       <span className="nw-wordmark__text">
-        <span className="nw-wordmark__main">NOWNESS</span>
-        <span className="nw-wordmark__x" aria-hidden="true">
-          × OVER IT
-        </span>
+        <span className="nw-wordmark__main">OVER IT</span>
       </span>
     </Link>
   )
@@ -43,7 +40,7 @@ export default function Masthead({ menuOpen }: { menuOpen: boolean }) {
           <Wordmark />
         </div>
 
-        <nav className="nw-mast__right" aria-label="NOWNESS">
+        <nav className="nw-mast__right" aria-label="OVER IT Films">
           <Link to="/" className="nw-mast__store">
             <IconArrowLeft size={12} />
             <EyeMark className="nw-store-eye" decorative />
@@ -74,7 +71,7 @@ export default function Masthead({ menuOpen }: { menuOpen: boolean }) {
               <IconPlay size={26} />
               {queue.length ? <span className="nw-mast__count">{queue.length}</span> : null}
             </Link>
-            <Link to={`${NW.playlists}#my-nowness`} className="nw-icon-btn" aria-label="My NOWNESS — queue and saved films">
+            <Link to={`${NW.playlists}#my-list`} className="nw-icon-btn" aria-label="My List — queue and saved films">
               <IconAccount size={28} />
             </Link>
             <button

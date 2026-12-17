@@ -72,9 +72,9 @@ export function useRatings() {
   return { ratings, rate }
 }
 
-/** Sets document.title to "NOWNESS × OVER IT — {title}". */
+/** Sets document.title to "OVER IT Films — {title}". */
 export function useDocTitle(title?: string) {
   useEffect(() => {
-    document.title = title ? `NOWNESS × OVER IT — ${title}` : 'NOWNESS × OVER IT — Global Culture Video Channel'
+    document.title = title ? `OVER IT Films — ${title}` : 'OVER IT Films — Film & Culture'
   }, [title])
 }

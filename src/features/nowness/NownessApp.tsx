@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { FONT_HREF } from './assets'
 import Footer from './components/Footer'
 import Masthead from './components/Masthead'
@@ -7,7 +7,7 @@ import MenuDrawer from './components/MenuDrawer'
 import Newsletter from './components/Newsletter'
 import SearchOverlay from './components/SearchOverlay'
 import { NownessContext, NW, type NownessShell } from './context'
-import { filmsByDate } from './data'
+import { filmBySlug, filmsByDate } from './data'
 import FilmPage from './pages/FilmPage'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -97,7 +97,7 @@ export default function NownessApp() {
             <Route index element={<Home />} />
             <Route path="watch" element={<Navigate to={NW.film(filmsByDate[0].slug)} replace />} />
             <Route path="watch/:slug" element={<FilmPage />} />
-            <Route path="films/:slug" element={<FilmRedirect />} />
+            <Route path=":slug" element={<FilmRedirect />} />
             <Route path="series" element={<SeriesIndex />} />
             <Route path="series/:slug" element={<SeriesPage />} />
             <Route path="topics" element={<TopicsIndex />} />
@@ -116,8 +116,8 @@ export default function NownessApp() {
   )
 }
 
-/** nowness.com uses /films/:slug — keep those URLs working. */
+/** Short /films/:slug URLs (nowness.com-style) → /films/watch/:slug; anything else is a 404. */
 function FilmRedirect() {
-  const { pathname } = useLocation()
-  return <Navigate to={NW.film(pathname.split('/').pop() ?? '')} replace />
+  const { slug = '' } = useParams()
+  return filmBySlug(slug) ? <Navigate to={NW.film(slug)} replace /> : <NotFound />
 }

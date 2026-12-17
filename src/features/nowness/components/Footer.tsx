@@ -23,7 +23,7 @@ export default function Footer() {
         <Link to="/">OVER IT Store</Link>
       </nav>
       <div className="nw-footer__legal">
-        <span>© 2026 NOWNESS × OVER IT</span>
+        <span>© 2026 OVER IT</span>
         <span>© 2026 OVER IT Studio, Lda. All Rights Reserved.</span>
         <span>Lisboa · Reg. PT 514 220 819</span>
       </div>

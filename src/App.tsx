@@ -35,7 +35,7 @@ import type { CatalogSectionId } from './features/catalog/catalog'
 // Overlays that are closed on first paint load on demand.
 const LazySearchOverlay = lazyWithPreload(() => import('./features/search/AdvancedSearchOverlay'))
 const LazyCheckoutFlow = lazyWithPreload(() => import('./features/checkout/CheckoutFlow'))
-// NOWNESS × OVER IT video hub — its own chrome (no store header/footer), loaded on demand.
+// OVER IT Films editorial platform — its own chrome (no store header/footer), loaded on demand.
 const LazyNownessApp = lazy(() => import('./features/nowness'))
 
 /** Collection pages whose editorial hero sits flush under the header. */
@@ -170,11 +170,20 @@ function CatalogRoute() {
   )
 }
 
+/** Legacy /nowness and /nowness/* URLs → /films equivalent (subpath, query and hash preserved). */
+function RedirectOldNowness() {
+  const { pathname, search, hash } = useLocation()
+  // Picks films were renamed from nowness-picks* to over-it-picks*; keep old bookmarks working.
+  const rest = pathname.replace(/^\/nowness\/?/, '').replace(/nowness-picks/g, 'over-it-picks')
+  return <Navigate to={`/films${rest ? `/${rest}` : ''}${search}${hash}`} replace />
+}
+
 export default function App() {
   return (
     <Routes>
+      <Route path="nowness/*" element={<RedirectOldNowness />} />
       <Route
-        path="nowness/*"
+        path="films/*"
         element={
           <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff' }} />}>
             <LazyNownessApp />

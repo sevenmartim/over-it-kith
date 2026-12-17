@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 /**
  * GitHub Pages SPA fallback: Pages serves 404.html for unknown paths (e.g. a deep link to
- * /nowness/watch/…) with the original URL intact, so a copy of index.html boots the router there.
+ * /films/watch/…) with the original URL intact, so a copy of index.html boots the router there.
  */
 function spaFallback(): Plugin {
   let outDir = 'dist'

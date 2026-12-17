@@ -1,5 +1,5 @@
 /*
- * NOWNESS × OVER IT — every rule is scoped under .nowness-root (class prefix nw-).
+ * OVER IT Films — every rule is scoped under .nowness-root (class prefix nw-).
  * Measurements follow docs/nowness-live-visual-spec.md (1440px desktop reference).
  */
 
@@ -206,13 +206,6 @@
   letter-spacing: -0.01em;
   line-height: 44px;
   transform: scaleY(0.98);
-}
-.nowness-root .nw-wordmark__x {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: var(--nw-gold);
-  transform: translateY(-4px);
 }
 
 .nowness-root .nw-mast__right {
@@ -1857,10 +1850,6 @@
   .nowness-root .nw-wordmark__main {
     font-size: 31px;
     line-height: 28px;
-  }
-  .nowness-root .nw-wordmark__x {
-    font-size: 9px;
-    transform: none;
   }
   .nowness-root .nw-mast__icons {
     gap: 14px;
