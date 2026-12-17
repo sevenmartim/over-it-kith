@@ -209,8 +209,15 @@ export const baseProducts: Product[] = seeds.map((s, i) => ({
  */
 export const products: Product[] = (() => {
   const seen = new Set(baseProducts.map((p) => p.slug))
-  return [...baseProducts, ...catalog.filter((p) => !seen.has(p.slug))]
+  // Kith-style studio packshots (light-grey seamless, on hanger) lead every card; the original
+  // lifestyle photography becomes the hover / gallery images. Files: public/images/products/studio/<slug>.jpg
+  return [...baseProducts, ...catalog.filter((p) => !seen.has(p.slug))].map((p) => ({
+    ...p,
+    images: [studioImage(p.slug), ...p.images.filter((src) => src !== studioImage(p.slug))],
+  }))
 })()
+
+export const studioImage = (slug: string) => `/images/products/studio/${slug}.jpg`
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug)
 
