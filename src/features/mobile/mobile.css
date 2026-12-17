@@ -1,0 +1,160 @@
+/* ==========================================================================
+   OVER IT — Session 17 · Mobile & tablet polish (390px / 768px)
+   Global fixes are scoped under html.oi-mobile (added by <MobileUX />).
+   Component classes (.oi-buybar, .oi-sheet-panel, .oi-tap, .oi-scroll-x)
+   are self-contained and prefixed to avoid collisions.
+   ========================================================================== */
+
+/* ---- Zero horizontal overflow ------------------------------------------ */
+/* `clip` (unlike `hidden`) does not create a scroll container, so
+   position: sticky keeps working on PDP/collection sidebars. */
+html.oi-mobile,
+html.oi-mobile body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+html.oi-mobile #main,
+html.oi-mobile main,
+html.oi-mobile footer {
+  max-width: 100%;
+  overflow-x: clip;
+}
+html.oi-mobile img,
+html.oi-mobile video,
+html.oi-mobile iframe {
+  max-width: 100%;
+}
+/* Long product names / emails / URLs never push the layout wider */
+html.oi-mobile :is(h1, h2, h3, h4, p, li, dd, td, label, a) {
+  overflow-wrap: break-word;
+}
+/* Grid tracks default to min-width:auto — long words can blow out 1fr columns */
+html.oi-mobile main .grid > :not([class*='min-w-']) {
+  min-width: 0;
+}
+/* Horizontal scrollers stay inside their own box (carousels, PDP gallery) */
+html.oi-mobile .snap-x {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- Touch ergonomics -------------------------------------------------- */
+html.oi-mobile {
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+html.oi-mobile :is(a, button, [role='button'], label, summary, select) {
+  touch-action: manipulation; /* kills double-tap-zoom delay */
+}
+
+@media (pointer: coarse) {
+  /* Header utility icons: 36px → 44px tap targets (WCAG 2.5.5 / Apple HIG) */
+  html.oi-mobile header button[aria-label] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* Small absolutely-positioned controls (e.g. product card quick-add):
+     invisible hit-area expansion, no layout change */
+  html.oi-mobile button.absolute.h-8.w-8::after,
+  html.oi-mobile .oi-tap::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+  html.oi-mobile .oi-tap {
+    position: relative;
+  }
+  /* Size tiles / quick-add chips: minimum 40px tall on touch */
+  html.oi-mobile [role='radiogroup'] > button,
+  html.oi-mobile button[aria-label^='Add size'] {
+    min-height: 44px;
+  }
+  /* Pressed feedback instead of hover */
+  html.oi-mobile :is(.btn-black, .btn-outline):active {
+    opacity: 0.85;
+  }
+}
+
+/* ---- Forms: prevent iOS zoom-on-focus (needs ≥16px) --------------------- */
+@media (max-width: 767px) {
+  html.oi-mobile :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+
+/* ---- Phone layout nits (390px) ----------------------------------------- */
+@media (max-width: 767px) {
+  /* Full-width primary CTAs feel native and are easier to hit */
+  html.oi-mobile main .btn-black,
+  html.oi-mobile main .btn-outline {
+    min-height: 48px;
+  }
+  /* Respect the notch / home indicator on fixed full-screen layers */
+  html.oi-mobile [role='dialog'] .shrink-0.border-t {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ---- Tablet (768–1023px) ----------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* PDP info column: keep the sticky buy column readable next to the gallery */
+  html.oi-mobile main [role='radiogroup'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- Reduced motion ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.oi-mobile *,
+  html.oi-mobile *::before,
+  html.oi-mobile *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Components (unscoped, prefixed)
+   ========================================================================== */
+
+/* Sticky buy bar */
+.oi-buybar {
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s;
+  box-shadow: 0 -8px 24px -16px rgb(0 0 0 / 0.25);
+}
+.oi-buybar.is-visible {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+}
+/* Page gets bottom room so the footer is never hidden behind the bar */
+html.oi-buybar-on body {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+/* Bottom sheet */
+@keyframes oi-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.oi-sheet-panel {
+  animation: oi-sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Tap-target helper usable anywhere */
+.oi-tap {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Wrap wide content (tables, size charts) in this to scroll it inside itself */
+.oi-scroll-x {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
