@@ -132,7 +132,7 @@ function Lookbook() {
               </div>
               <div className={`md:col-span-4 ${flip ? 'md:order-1 md:col-start-1' : 'md:col-start-9'}`}>
                 <p className="micro text-muted">{String(i + 1).padStart(2, '0')} / {String(lookbookLooks.length).padStart(2, '0')}</p>
-                <h2 className="text-[24px] md:text-[32px] font-semibold mt-2">{look.title}</h2>
+                <h2 className="text-[24px] md:text-[32px] font-normal mt-2">{look.title}</h2>
                 <ul className="mt-6 space-y-4">
                   {items.map((p) => (
                     <li key={p.id}>
@@ -213,7 +213,7 @@ export default function CollectionPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10" />
           <div className="absolute bottom-0 inset-x-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-12">
             <p className="micro">Lookbook</p>
-            <h1 className="text-[34px] md:text-[60px] font-semibold leading-none mt-3">{collection.title}</h1>
+            <h1 className="text-[34px] md:text-[60px] font-normal leading-none mt-3">{collection.title}</h1>
             <p className="mt-4 max-w-[560px] text-[14px] text-white/85 leading-relaxed">{collection.description}</p>
           </div>
         </section>
@@ -229,7 +229,7 @@ export default function CollectionPage() {
           <img src={collection.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-black/5" />
           <div className="absolute bottom-0 inset-x-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10">
-            <h1 className="text-[28px] md:text-[44px] font-semibold leading-tight">{collection.title}</h1>
+            <h1 className="text-[28px] md:text-[44px] font-normal leading-tight">{collection.title}</h1>
             {collection.description ? <p className="mt-2 max-w-[560px] text-[13px] md:text-[14px] text-white/85">{collection.description}</p> : null}
           </div>
         </section>
@@ -241,13 +241,13 @@ export default function CollectionPage() {
         </nav>
         {!collection.heroImage ? (
           <div className="pt-6 pb-2">
-            <h1 className="text-[26px] md:text-[34px] font-semibold tracking-[-0.01em]">{collection.title}</h1>
+            <h1 className="text-[26px] md:text-[34px] font-normal">{collection.title}</h1>
             {collection.description ? <p className="mt-2 text-[13px] text-muted max-w-[560px]">{collection.description}</p> : null}
           </div>
         ) : null}
 
         {/* Toolbar */}
-        <div className="sticky top-[88px] md:top-[96px] z-30 bg-white -mx-4 px-4 md:-mx-10 md:px-10 mt-4 border-y border-hair h-12 flex items-center justify-between">
+        <div className="sticky top-16 z-30 bg-white -mx-4 px-4 md:-mx-10 md:px-10 mt-4 border-y border-hair h-12 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button className="lg:hidden micro flex items-center gap-2" onClick={() => setMobileFilters(true)} aria-label="Open filters">
               <FilterIcon /> Filter{activeCount ? ` (${activeCount})` : ''}

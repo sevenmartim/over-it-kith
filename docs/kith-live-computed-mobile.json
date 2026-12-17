@@ -1,0 +1,104 @@
+{
+ "title": {
+  "text": "Kithmas 2026",
+  "rect": [
+   18,
+   454,
+   354,
+   29
+  ],
+  "ff": "Georgia, serif",
+  "fs": "22px",
+  "lh": "29.326px",
+  "ls": "1.1px",
+  "fw": "400",
+  "ta": "center",
+  "pad": "0px",
+  "border": "0px solid rgb(255, 255, 255)"
+ },
+ "sub": {
+  "text": "Introducing holiday-ready apparel, cold-",
+  "rect": [
+   18,
+   489,
+   354,
+   60
+  ],
+  "ff": "proxima-nova, sans-serif",
+  "fs": "12px",
+  "lh": "15px",
+  "ls": "0.6px",
+  "fw": "300",
+  "ta": "center",
+  "pad": "0px",
+  "border": "0px solid rgb(255, 255, 255)"
+ },
+ "cta": {
+  "text": "SHOP NOW",
+  "rect": [
+   47,
+   567,
+   123,
+   41
+  ],
+  "ff": "proxima-nova, sans-serif",
+  "fs": "12px",
+  "lh": "15px",
+  "ls": "1.2px",
+  "fw": "500",
+  "ta": "center",
+  "pad": "12px 24px",
+  "border": "1px solid rgb(255, 255, 255)"
+ },
+ "logo": {
+  "text": "Skip to content\n0\nWelcome to Kith\n\nWe pr",
+  "rect": [
+   0,
+   0,
+   390,
+   7023
+  ],
+  "ff": "proxima-nova, sans-serif",
+  "fs": "12px",
+  "lh": "15px",
+  "ls": "0.6px",
+  "fw": "300",
+  "ta": "start",
+  "pad": "0px",
+  "border": "0px solid rgb(51, 51, 51)"
+ },
+ "heroImg": {
+  "text": "",
+  "rect": [
+   0,
+   0,
+   390,
+   650
+  ],
+  "ff": "proxima-nova, sans-serif",
+  "fs": "12px",
+  "lh": "15px",
+  "ls": "0.6px",
+  "fw": "300",
+  "ta": "start",
+  "pad": "0px",
+  "border": "0px solid rgb(255, 255, 255)"
+ },
+ "price": {
+  "text": "€1.650,00 EUR",
+  "rect": [
+   18,
+   943,
+   73,
+   14
+  ],
+  "ff": "proxima-nova, sans-serif",
+  "fs": "10px",
+  "lh": "15px",
+  "ls": "0.6px",
+  "fw": "300",
+  "ta": "start",
+  "pad": "0px",
+  "border": "0px solid rgb(51, 51, 51)"
+ }
+}

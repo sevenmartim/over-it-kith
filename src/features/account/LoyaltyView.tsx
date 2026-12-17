@@ -62,7 +62,7 @@ export default function LoyaltyView({ customer, orders, onSignIn }: LoyaltyViewP
           </div>
           <div className="p-6 md:p-12 flex flex-col justify-center">
             <p className="micro text-muted">OVER IT Loyalty</p>
-            <h2 className="text-[26px] md:text-[34px] font-semibold leading-tight mt-3">Early Access, earned.</h2>
+            <h2 className="text-[26px] md:text-[34px] font-normal leading-tight mt-3">Early Access, earned.</h2>
             <p className="text-[13px] text-muted mt-3 max-w-[380px]">Every euro spent earns a point. Climb four tiers for early entry to releases, complimentary shipping and invitations you won't find anywhere else.</p>
             {signIn('btn-black mt-8 self-start', 'Sign In or Join')}
           </div>

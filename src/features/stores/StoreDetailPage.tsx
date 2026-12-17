@@ -19,7 +19,7 @@ export default function StoreDetailPage({ slug: slugProp, storesHref = '/stores'
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6 py-20">
         <p className="micro text-muted">Stores</p>
-        <h1 className="text-[28px] md:text-[36px] font-semibold mt-3">Store not found.</h1>
+        <h1 className="text-[28px] md:text-[36px] font-normal mt-3">Store not found.</h1>
         <Link to={storesHref} className="btn-black mt-8">
           View All Stores
         </Link>

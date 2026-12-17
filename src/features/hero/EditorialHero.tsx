@@ -36,10 +36,11 @@ const HEIGHT: Record<HeroHeight, string> = {
 }
 
 const TITLE: Record<HeroTitleSize, string> = {
-  xl: 'text-[38px] leading-[1] md:text-[80px] lg:text-[96px] md:leading-[0.95]',
-  lg: 'text-[32px] leading-[1.04] md:text-[56px] md:leading-[1.02]',
-  md: 'text-[26px] leading-[1.08] md:text-[40px] md:leading-[1.05]',
-  sm: 'text-[22px] leading-[1.1] md:text-[28px]',
+  // Kith campaign titles are Georgia 28px (22px mobile); larger steps kept restrained.
+  xl: 'text-[24px] md:text-[36px]',
+  lg: 'text-[22px] md:text-[32px]',
+  md: 'text-[22px] md:text-[28px]',
+  sm: 'text-[20px] md:text-[24px]',
 }
 
 /**
@@ -111,14 +112,12 @@ export default function EditorialHero({
           <div className={`flex flex-col ${pos.text} ${isCentered ? 'max-w-[760px]' : 'max-w-[680px]'} animate-fade-in`}>
             {eyebrow && <p className="micro !text-[10px] md:!text-[11px] opacity-90">{eyebrow}</p>}
             <Heading
-              className={`${eyebrow ? 'mt-3 md:mt-4' : ''} font-semibold tracking-[-0.015em] ${TITLE[titleSize]} ${
-                uppercaseTitle ? 'uppercase !tracking-[-0.01em]' : ''
-              } text-balance`}
+              className={`${eyebrow ? 'mt-3 md:mt-4' : ''} font-serif font-normal leading-[1.333] tracking-[0.05em] ${TITLE[titleSize]} ${uppercaseTitle ? 'uppercase' : ''} text-balance`}
             >
               {title}
             </Heading>
             {description && (
-              <p className={`mt-4 max-w-[520px] text-[13px] leading-relaxed md:text-[15px] ${sub} text-pretty`}>{description}</p>
+              <p className={`mt-[6px] max-w-[426px] text-[12px] leading-[15px] tracking-[0.05em] ${sub} text-pretty`}>{description}</p>
             )}
             <HeroCtaGroup ctas={ctas} tone={tone} className={`mt-7 md:mt-8 ${pos.ctaRow}`} />
             {children && <div className="mt-6 pointer-events-auto">{children}</div>}

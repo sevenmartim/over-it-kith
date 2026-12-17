@@ -21,7 +21,7 @@ function ArticleCard({ a, basePath }: { a: JournalArticle; basePath: string }) {
           <span aria-hidden>·</span>
           <time dateTime={a.date}>{formatJournalDate(a.date)}</time>
         </div>
-        <h3 className="text-[18px] md:text-[20px] font-semibold leading-snug mt-2 group-hover:underline underline-offset-4 decoration-1">{a.title}</h3>
+        <h3 className="text-[18px] md:text-[20px] font-normal leading-snug mt-2 group-hover:underline underline-offset-4 decoration-1">{a.title}</h3>
         <p className="text-[13px] text-muted leading-relaxed mt-2">{a.dek}</p>
       </Link>
     </article>
@@ -40,7 +40,7 @@ export default function JournalPage({ articles = journalArticles, basePath = '/j
     <div className="bg-white">
       <header className="px-5 md:px-10 pt-10 md:pt-16 pb-8 md:pb-12 text-center">
         <p className="micro text-muted">OVER IT</p>
-        <h1 className="text-[36px] md:text-[64px] font-semibold tracking-tight leading-none mt-3">Journal</h1>
+        <h1 className="text-[36px] md:text-[64px] font-normal leading-none mt-3">Journal</h1>
         <p className="text-[14px] text-muted mt-4 max-w-[520px] mx-auto">Stories from the studio, the stores and the streets — campaigns, process and the people behind OVER IT.</p>
       </header>
 
@@ -53,7 +53,7 @@ export default function JournalPage({ articles = journalArticles, basePath = '/j
             <div className="md:col-span-4 flex items-center bg-tile">
               <div className="px-5 py-8 md:p-12">
                 <p className="micro text-muted">Featured — {featured.category}</p>
-                <h2 className="text-[26px] md:text-[34px] font-semibold tracking-tight leading-[1.1] mt-3">{featured.title}</h2>
+                <h2 className="text-[26px] md:text-[34px] font-normal leading-[1.1] mt-3">{featured.title}</h2>
                 <p className="text-[14px] text-muted leading-relaxed mt-4">{featured.dek}</p>
                 <p className="micro mt-6">
                   <span className="link-underline">Read Story</span>

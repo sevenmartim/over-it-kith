@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import BoxLogo from '../../components/BoxLogo'
-import { BagIcon, MenuIcon, SearchIcon, UserIcon } from '../../components/Icons'
+import { AccountLineIcon, BagLineIcon, HamburgerLineIcon, SearchLineIcon, StorePinIcon } from '../../components/Icons'
 import { brand } from '../../config/brand'
 import { useScrolled } from '../../hooks/useScrolled'
 import { defaultHeaderNav, defaultUtilityLinks } from './headerNav'
@@ -10,8 +10,8 @@ import MobileNavDrawer from './MobileNavDrawer'
 import type { HeaderCurrencyOption, HeaderNavItem, NavLink as NavLinkType } from './types'
 import UtilityBar from './UtilityBar'
 
-/** Total fixed header height (utility bar + nav bar) — use for page top padding. */
-export const KITH_HEADER_HEIGHT = { mobile: 88, desktop: 96 } as const
+/** Fixed header height (single 64px row, Kith) — use for page top padding. */
+export const KITH_HEADER_HEIGHT = { mobile: 64, desktop: 64 } as const
 
 export interface KithHeaderProps {
   /** Top-level nav + mega-menu content. Defaults to brand navigation + editorial tiles. */
@@ -28,7 +28,7 @@ export interface KithHeaderProps {
   transparent?: boolean
   /** Scroll distance (px) after which the header turns solid. */
   scrollThreshold?: number
-  /** Show the black utility bar (announcements, currency, links). */
+  /** Legacy black utility bar (announcements, currency, links). Off by default — Kith has a single row. */
   showUtilityBar?: boolean
   announcements?: string[]
   utilityLinks?: NavLinkType[]
@@ -49,7 +49,7 @@ const OPEN_DELAY = 90
 const CLOSE_DELAY = 160
 
 /**
- * Kith-style fixed storefront header: utility bar, left primary nav with
+ * Kith-style fixed single-row header (64px): left primary nav with
  * desktop mega-menus, centred box logo, search/account/bag on the right,
  * and a slide-out drawer on < lg.
  */
@@ -61,7 +61,7 @@ export default function KithHeader({
   onOpenCart,
   transparent,
   scrollThreshold = 40,
-  showUtilityBar = true,
+  showUtilityBar = false,
   announcements = brand.announcement,
   utilityLinks = defaultUtilityLinks,
   currencies,
@@ -142,27 +142,17 @@ export default function KithHeader({
           setHovered(false)
           scheduleClose()
         }}
-        className={`relative transition-[background-color,color,border-color] duration-300 ${
-          solid ? 'bg-white text-black border-b border-hair' : 'bg-transparent text-white border-b border-transparent'
-        }`}
+        className={`relative transition-[background-color,color] duration-300 ${solid ? 'bg-white text-[#333]' : 'bg-transparent text-white'}`}
       >
-        {/* Legibility gradient over hero imagery */}
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/35 to-transparent -z-10 transition-opacity duration-300 ${solid ? 'opacity-0' : 'opacity-100'}`}
-        />
-
-        <div className="mx-auto max-w-[1440px] h-14 lg:h-16 px-4 lg:px-10 grid grid-cols-[1fr_auto_1fr] items-center">
+        {/* Kith: single 64px row, padding 18px 24px, grid 1fr auto 1fr */}
+        <div className="h-16 px-[18px] lg:px-6 grid grid-cols-[1fr_auto_1fr] items-center">
           {/* Left: hamburger (mobile) / primary nav (desktop) */}
-          <div className="flex items-center min-w-0">
-            <button className="lg:hidden p-2 -ml-2 hover:opacity-60" aria-label="Open menu" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
-              <MenuIcon />
+          <div className="flex items-center min-w-0 h-full">
+            <button className="lg:hidden -ml-1 p-1 flex items-center justify-start hover:opacity-60" aria-label="Open menu" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
+              <HamburgerLineIcon />
             </button>
-            <button className="lg:hidden p-2 hover:opacity-60" aria-label="Search" onClick={onOpenSearch}>
-              <SearchIcon />
-            </button>
-            <nav aria-label="Primary" className="hidden lg:block h-16">
-              <ul className="flex items-center gap-7 h-full">
+            <nav aria-label="Primary" className="hidden lg:block h-full">
+              <ul className="flex items-center gap-[42px] h-full">
                 {items.map((item) => {
                   const isOpen = activeLabel === item.label
                   return (
@@ -174,7 +164,7 @@ export default function KithHeader({
                         aria-expanded={isOpen}
                         aria-controls={menuId}
                         className={({ isActive }) =>
-                          `micro h-full flex items-center border-b-2 pt-0.5 transition-colors ${isOpen || isActive ? 'border-current' : 'border-transparent hover:border-current'}`
+                          `nav-label leading-[15px] h-full flex items-center whitespace-nowrap transition-opacity ${isOpen || isActive ? 'opacity-100' : 'hover:opacity-60'}`
                         }
                       >
                         {item.label}
@@ -186,28 +176,28 @@ export default function KithHeader({
             </nav>
           </div>
 
-          {/* Centre logo */}
-          <Link to="/" aria-label={`${brand.name} home`} className="justify-self-center" onClick={closeMenu} onFocus={closeMenu}>
-            {logo ?? <BoxLogo />}
+          {/* Centre logo — solid box, knocked-out letters */}
+          <Link to="/" aria-label={`${brand.name} home`} className="justify-self-center flex" onClick={closeMenu} onFocus={closeMenu}>
+            {logo ?? <BoxLogo className="text-[13px] lg:text-[12px]" />}
           </Link>
 
-          {/* Right utilities */}
-          <div className="flex items-center justify-end gap-1 lg:gap-3" onFocus={closeMenu}>
-            <button className="hidden lg:block p-2 hover:opacity-60" aria-label="Search" onClick={onOpenSearch}>
-              <SearchIcon />
+          {/* Right utilities — thin line icons, gap 24px */}
+          <div className="flex items-center justify-end gap-1 lg:gap-6" onFocus={closeMenu}>
+            <Link to="/stores" className="hidden lg:flex hover:opacity-60" aria-label="Stores">
+              <StorePinIcon />
+            </Link>
+            <button className="flex items-center justify-center hover:opacity-60" aria-label="Account" onClick={onOpenAccount}>
+              <AccountLineIcon className="h-6 w-6 lg:h-5 lg:w-5" />
             </button>
-            <button className="p-2 hover:opacity-60" aria-label="Account" onClick={onOpenAccount}>
-              <UserIcon />
+            <button className="hidden lg:flex hover:opacity-60" aria-label="Search" onClick={onOpenSearch}>
+              <SearchLineIcon />
             </button>
-            <button className="p-2 -mr-2 relative hover:opacity-60" aria-label={bagLabel} onClick={onOpenCart}>
-              <BagIcon />
-              <span
-                aria-hidden
-                className={`absolute top-0.5 right-0 min-w-[16px] h-4 px-1 text-[9px] leading-4 font-semibold text-center transition-[opacity,background-color,color] duration-300 ${
-                  solid ? 'bg-black text-white' : 'bg-white text-black'
-                } ${cartCount > 0 ? 'opacity-100' : 'opacity-0'}`}
-              >
-                {cartCount}
+            <button className="relative flex items-center justify-center hover:opacity-60" aria-label={bagLabel} onClick={onOpenCart}>
+              <span className="relative flex">
+                <BagLineIcon className="h-6 w-6 lg:h-5 lg:w-5" />
+                <span aria-hidden className="absolute inset-x-0 bottom-[3px] text-center text-[8px] leading-[10px] font-medium tracking-normal">
+                  {cartCount}
+                </span>
               </span>
             </button>
           </div>

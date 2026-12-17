@@ -74,7 +74,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/st
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10 md:pb-14 text-white">
           <p className="micro">Flagship Stores</p>
-          <h1 className="mt-3 text-[34px] md:text-[56px] font-semibold leading-[1.02] tracking-[-0.02em]">Visit OVER IT</h1>
+          <h1 className="mt-3 text-[34px] md:text-[56px] font-normal leading-[1.02]">Visit OVER IT</h1>
           <p className="mt-4 max-w-[520px] text-[14px] md:text-[15px] leading-relaxed text-white/90">
             {stores.length} flagships across {countries} countries — each with its own character, most with a café. Built from old buildings, made for long visits.
           </p>
@@ -198,7 +198,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/st
         {/* All flagships quick-jump */}
         <section className="mt-20 md:mt-28" aria-labelledby="all-flagships">
           <div className="flex items-end justify-between mb-5 md:mb-7">
-            <h2 id="all-flagships" className="text-[20px] md:text-[24px] font-semibold">
+            <h2 id="all-flagships" className="text-[20px] md:text-[24px] font-normal">
               All Flagships
             </h2>
             <p className="micro text-muted hidden md:block">{stores.length} Cities</p>
@@ -231,7 +231,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/st
           </div>
           <div className="flex flex-col justify-center px-6 py-12 md:px-16 lg:px-24">
             <p className="micro text-muted">Hospitality</p>
-            <h2 className="mt-3 text-[28px] md:text-[40px] font-semibold leading-[1.05] tracking-[-0.01em]">Café OVER IT</h2>
+            <h2 className="mt-3 text-[28px] md:text-[40px] font-normal leading-[1.05]">Café OVER IT</h2>
             <p className="mt-4 text-[14px] md:text-[15px] leading-relaxed text-neutral-700 max-w-[440px]">
               Coffee roasted in Porto, pastries baked each morning and soft serve all year. Find us inside {cafes.length} of our flagships.
             </p>

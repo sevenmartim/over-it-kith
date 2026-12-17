@@ -70,7 +70,7 @@ export default function CatalogPage({
         ) : null}
 
         <div className="pt-6 pb-2">
-          <h1 className="text-[26px] md:text-[34px] font-semibold tracking-[-0.01em]">{title}</h1>
+          <h1 className="text-[26px] md:text-[34px] font-normal">{title}</h1>
           {description ? <p className="mt-2 text-[13px] text-muted max-w-[560px]">{description}</p> : null}
         </div>
 
@@ -93,7 +93,7 @@ export default function CatalogPage({
         </div>
 
         {/* Toolbar */}
-        <div className="sticky top-[88px] md:top-[96px] z-30 bg-white -mx-4 px-4 md:-mx-10 md:px-10 border-b border-hair h-12 flex items-center justify-between">
+        <div className="sticky top-16 z-30 bg-white -mx-4 px-4 md:-mx-10 md:px-10 border-b border-hair h-12 flex items-center justify-between">
           <p className="micro text-muted">
             {visible.length} {visible.length === 1 ? 'Product' : 'Products'}
           </p>

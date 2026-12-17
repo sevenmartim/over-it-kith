@@ -88,7 +88,7 @@ export default function ReleasesPage({ releases = defaultReleases, now: fixedNow
         </nav>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
           <div className="max-w-[620px]">
-            <h1 className="text-[28px] md:text-[38px] font-semibold tracking-[-0.01em] leading-tight">Release Calendar</h1>
+            <h1 className="text-[28px] md:text-[38px] font-normal leading-tight">Release Calendar</h1>
             <p className="text-[13px] md:text-[14px] text-muted mt-3 leading-relaxed">
               Limited capsules, collaborations and numbered runs from OVER IT. Every drop releases at 11:00 Lisbon time
               online and in store. Set a reminder and we'll email you before it goes live.
@@ -105,7 +105,7 @@ export default function ReleasesPage({ releases = defaultReleases, now: fixedNow
       {featured ? <FeaturedDrop release={featured} now={now} onComplete={refresh} /> : null}
 
       {/* Tabs + filters */}
-      <div className="sticky top-[88px] md:top-[96px] z-20 bg-white/95 backdrop-blur border-y border-hair mt-12 md:mt-16">
+      <div className="sticky top-16 z-20 bg-white/95 backdrop-blur border-y border-hair mt-12 md:mt-16">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10 flex flex-col md:flex-row md:items-center md:justify-between">
           <div role="tablist" aria-label="Releases" className="flex gap-6 md:gap-8">
             {([
@@ -210,7 +210,7 @@ function FeaturedDrop({ release, now, onComplete }: { release: Release; now: num
 
         <div className="md:sticky md:top-[120px] md:py-4">
           <p className="micro text-muted">{release.eyebrow}</p>
-          <h2 id="featured-drop" className="text-[24px] md:text-[34px] font-semibold tracking-[-0.01em] leading-tight mt-2">
+          <h2 id="featured-drop" className="text-[24px] md:text-[34px] font-normal leading-tight mt-2">
             {release.title}
           </h2>
           <p className="text-[13px] md:text-[14px] text-neutral-700 leading-relaxed mt-4 max-w-[520px]">{release.description}</p>
@@ -299,7 +299,7 @@ function UpcomingRow({ release, now, onComplete }: { release: Release; now: numb
             </div>
             <div className="min-w-0">
               <p className="micro !text-[10px] text-muted">{release.eyebrow}</p>
-              <h3 className="text-[15px] md:text-[20px] font-semibold leading-snug mt-1">{release.title}</h3>
+              <h3 className="text-[15px] md:text-[20px] font-normal leading-snug mt-1">{release.title}</h3>
               <p className="text-[12px] text-muted mt-1">
                 {fmt.time(release.date)} Lisbon · {release.method}
                 {from != null ? <> · From <Price eur={from} /></> : null}
@@ -369,7 +369,7 @@ function ArchiveTile({ release }: { release: Release }) {
           ) : null}
         </div>
         <p className="micro !text-[10px] text-muted mt-3">Released {fmt.full(release.date)}</p>
-        <h3 className="text-[13px] md:text-[14px] font-medium leading-snug mt-1">{release.title}</h3>
+        <h3 className="text-[13px] md:text-[14px] font-normal leading-snug mt-1">{release.title}</h3>
         <p className="text-[11px] md:text-[12px] text-muted mt-0.5">
           {release.pieces} {release.pieces === 1 ? 'style' : 'styles'}
           {release.edition ? ` · ${release.edition} units` : ''} · {release.method}

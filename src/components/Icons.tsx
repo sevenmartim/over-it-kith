@@ -48,3 +48,29 @@ export const FilterIcon = (p: P) => (
 export const CheckIcon = (p: P) => (
   <svg viewBox="0 0 24 24" width="16" height="16" {...base} {...p}><path d="m4 12 5 5L20 6" /></svg>
 )
+
+/* Header line icons — Kith 1.25px stroke, ~19px */
+const thin = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.25, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
+export const StorePinIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...thin} {...p}><path d="M12 22s-7-6.6-7-12.2A7 7 0 0 1 19 9.8C19 15.4 12 22 12 22z" /><circle cx="12" cy="9.8" r="2.6" /></svg>
+)
+export const AccountLineIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...thin} {...p}><circle cx="12" cy="7.5" r="4.5" /><path d="M3.5 22c.6-5 4-8 8.5-8s7.9 3 8.5 8" /></svg>
+)
+export const SearchLineIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...thin} {...p}><circle cx="10.5" cy="10.5" r="7.25" /><path d="M15.8 15.8 21.5 21.5" /></svg>
+)
+/** Bag outline with room for the item count inside (render the count as a sibling, centred). */
+export const BagLineIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...thin} {...p}><path d="M3 7.5h18V21H3z" /><path d="M8.5 7.5V5.5a3.5 3.5 0 0 1 7 0v2" /></svg>
+)
+export const HamburgerLineIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" width="24" height="24" {...thin} {...p}><path d="M2.5 5h19M2.5 12h19M2.5 19h19" /></svg>
+)
+/** Tiny hero chevrons (Kith 11×18). */
+export const HeroChevronLeft = (p: P) => (
+  <svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden {...p}><path d="M10 1 2 9l8 8" /></svg>
+)
+export const HeroChevronRight = (p: P) => (
+  <svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden {...p}><path d="m1 1 8 8-8 8" /></svg>
+)

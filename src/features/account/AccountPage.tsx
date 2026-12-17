@@ -57,7 +57,7 @@ function PageTitle({ eyebrow, title, aside }: { eyebrow: string; title: ReactNod
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 md:pb-10 border-b border-hair">
       <div>
         <p className="micro text-muted">{eyebrow}</p>
-        <h1 className="text-[28px] md:text-[40px] font-semibold leading-[1.05] tracking-tight mt-2">{title}</h1>
+        <h1 className="text-[28px] md:text-[40px] font-normal leading-[1.05] mt-2">{title}</h1>
       </div>
       {aside}
     </div>
@@ -364,7 +364,7 @@ export default function AccountPage({ defaultView = 'overview', syncWithUrl = tr
           onSignOut={signOut}
         />
         <div className="min-w-0 pt-4 lg:pt-0">
-          <h2 className="text-[20px] md:text-[24px] font-semibold mb-6 md:mb-8">{current.label}</h2>
+          <h2 className="text-[20px] md:text-[24px] font-normal mb-6 md:mb-8">{current.label}</h2>
           {view === 'overview' ? <Overview account={account} go={go} /> : null}
           {view === 'orders' ? <OrdersView orders={account.orders} /> : null}
           {view === 'wishlist' ? <WishlistView /> : null}

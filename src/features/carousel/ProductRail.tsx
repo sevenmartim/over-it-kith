@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { Product, ProductColor } from '../../data/products'
-import { ChevronLeft, ChevronRight } from '../../components/Icons'
+import { ChevronLeft, ChevronRight, HeroChevronLeft, HeroChevronRight } from '../../components/Icons'
 import EnhancedProductCard from './EnhancedProductCard'
 import type { AddToCartHandler } from './types'
 
@@ -27,6 +27,13 @@ export interface ProductRailProps {
   renderCard?: (product: Product, index: number) => ReactNode
   /** Wrap in the standard 1440 container with padding. Default true. */
   contained?: boolean
+  /**
+   * `kith` = homepage editorial rail: no heading / view-all chrome, 5-up at ≥1024 with 18px gaps,
+   * 66px side padding holding thin grey chevrons, and a centred SHOP ALL button underneath.
+   */
+  variant?: 'default' | 'kith'
+  /** SHOP ALL target for the `kith` variant. */
+  shopAllHref?: string
   className?: string
 }
 
@@ -55,6 +62,8 @@ export default function ProductRail({
   showProgress = true,
   renderCard,
   contained = true,
+  variant = 'default',
+  shopAllHref,
   className = '',
 }: ProductRailProps) {
   const track = useRef<HTMLDivElement>(null)
@@ -107,6 +116,55 @@ export default function ProductRail({
   }
 
   if (products.length === 0) return null
+
+  if (variant === 'kith') {
+    const kithArrow =
+      'hidden lg:flex absolute z-10 top-[calc((100vw-132px-72px)/10)] -translate-y-1/2 h-10 w-10 items-center justify-center text-[#999] hover:text-[#333] disabled:opacity-0 transition-[color,opacity]'
+    return (
+      <section className={`pt-[30px] pb-[30px] ${className}`} aria-roledescription="carousel" aria-label={title}>
+        <div className="relative">
+          <button type="button" onClick={() => page(-1)} disabled={!canPrev} aria-label={`Previous ${title}`} className={`${kithArrow} left-[14px]`}>
+            <HeroChevronLeft />
+          </button>
+          <button type="button" onClick={() => page(1)} disabled={!canNext} aria-label={`Next ${title}`} className={`${kithArrow} right-[14px]`}>
+            <HeroChevronRight />
+          </button>
+          <div
+            ref={track}
+            onScroll={update}
+            onKeyDown={onKeyDown}
+            tabIndex={0}
+            role="region"
+            aria-label={`${title} products`}
+            className="no-scrollbar flex gap-[18px] overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-[18px] scroll-px-[18px] lg:mx-[66px] lg:px-0 lg:scroll-px-0 focus-visible:outline-offset-4"
+          >
+            {products.map((p, i) => (
+              <div
+                key={p.id}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${products.length}`}
+                className="snap-start shrink-0 w-[76%] sm:w-[40%] md:w-[calc((100%-2*18px)/3)] lg:w-[calc((100%-4*18px)/5)]"
+              >
+                {renderCard ? (
+                  renderCard(p, i)
+                ) : (
+                  <EnhancedProductCard product={p} priority={i < priorityCount} onAddToCart={onAddToCart} onAdded={onAdded} onColorChange={onColorChange} />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        {shopAllHref ? (
+          <div className="mt-[30px] lg:mt-[47px] flex justify-center">
+            <Link to={shopAllHref} aria-label={`Shop all — ${title}`} className="btn-kith h-[41px] bg-white text-[#333] border-[#333] hover:bg-[#333] hover:text-white">
+              Shop All
+            </Link>
+          </div>
+        ) : null}
+      </section>
+    )
+  }
 
   const arrowCls =
     'h-9 w-9 border border-hair bg-white flex items-center justify-center transition-colors hover:border-black disabled:opacity-30 disabled:hover:border-hair'

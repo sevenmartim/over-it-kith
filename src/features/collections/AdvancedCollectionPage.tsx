@@ -164,7 +164,7 @@ export default function AdvancedCollectionPage({
         ) : null}
 
         {/* Toolbar */}
-        <div className="sticky top-[88px] md:top-[96px] z-30 bg-white -mx-4 px-4 md:-mx-10 md:px-10 mt-4 border-y border-hair h-12 flex items-center justify-between gap-4">
+        <div className="sticky top-16 z-30 bg-white -mx-4 px-4 md:-mx-10 md:px-10 mt-4 border-y border-hair h-12 flex items-center justify-between gap-4">
           <div className="flex items-center gap-5">
             <button type="button" className="lg:hidden micro flex items-center gap-2" onClick={() => setDrawer(true)} aria-label="Open filters" aria-expanded={drawer}>
               <FilterIcon /> Filter{active ? ` (${active})` : ''}

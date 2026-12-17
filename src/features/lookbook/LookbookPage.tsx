@@ -83,7 +83,7 @@ function SplitSpread({ look, flip, onShop, eager }: { look: Look; flip: boolean;
       <div className={`flex items-center bg-white ${flip ? 'md:order-1' : ''}`}>
         <div className="w-full max-w-[440px] mx-auto px-5 py-10 md:px-10 md:py-16">
           <p className="micro text-muted">Look {pad(look.number)}</p>
-          <h2 className="text-[26px] md:text-[36px] font-semibold leading-[1.1] mt-3 tracking-tight">{look.title}</h2>
+          <h2 className="text-[26px] md:text-[36px] font-normal leading-[1.1] mt-3">{look.title}</h2>
           <p className="text-[14px] text-muted leading-relaxed mt-4">{look.caption}</p>
           <PieceList look={look} />
           <div className="mt-8">
@@ -123,7 +123,7 @@ function Interlude({ image, eyebrow, title }: { image: string; eyebrow: string; 
       <div className="absolute inset-0 bg-black/25" />
       <div className="relative h-full flex flex-col items-center justify-center text-center text-white px-6">
         <p className="micro">{eyebrow}</p>
-        <h2 className="text-[30px] md:text-[56px] font-semibold tracking-tight leading-none mt-4">{title}</h2>
+        <h2 className="text-[30px] md:text-[56px] font-normal leading-none mt-4">{title}</h2>
       </div>
     </section>
   )
@@ -147,7 +147,7 @@ export default function LookbookPage({ chapter = defaultChapter, journalPath = '
   return (
     <div className="bg-white">
       {/* Hero */}
-      <section className="relative h-[calc(100svh-88px)] min-h-[520px] md:h-[calc(100vh-96px)] max-h-[960px] bg-tile overflow-hidden">
+      <section className="relative h-[calc(100svh-64px)] min-h-[520px] md:h-[calc(100vh-64px)] max-h-[960px] bg-tile overflow-hidden">
         <picture>
           <source media="(max-width: 767px)" srcSet={chapter.heroMobile} />
           <img src={chapter.hero} alt={`${chapter.title} — ${chapter.season}`} className="absolute inset-0 h-full w-full object-cover" />
@@ -156,7 +156,7 @@ export default function LookbookPage({ chapter = defaultChapter, journalPath = '
         <div className="absolute inset-x-0 bottom-0 px-5 md:px-10 pb-10 md:pb-16 text-white">
           <div className="max-w-[1440px] mx-auto">
             <p className="micro">Lookbook — {chapter.season}</p>
-            <h1 className="text-[44px] md:text-[96px] font-semibold tracking-tight leading-[0.95] mt-3">{chapter.title}</h1>
+            <h1 className="text-[28px] md:text-[44px] font-normal leading-[1.2] mt-3">{chapter.title}</h1>
             <div className="mt-6 md:mt-8 flex flex-wrap gap-3">
               <a href={`#${chapter.looks[0]?.id ?? ''}`} className="btn-white">View the Looks</a>
               <Link to={`/collections/${chapter.slug}`} className="btn-ghost-white">Shop the Collection</Link>
@@ -170,7 +170,7 @@ export default function LookbookPage({ chapter = defaultChapter, journalPath = '
         <p className="micro text-muted">{chapter.looks.length} Looks</p>
         <p className="mt-5 mx-auto max-w-[680px] text-[16px] md:text-[20px] leading-relaxed">{chapter.intro}</p>
       </section>
-      <nav aria-label="Looks" className="sticky top-[88px] md:top-[96px] z-20 bg-white/95 backdrop-blur border-y border-hair">
+      <nav aria-label="Looks" className="sticky top-16 z-20 bg-white/95 backdrop-blur border-y border-hair">
         <ul className="flex md:justify-center overflow-x-auto no-scrollbar px-3 md:px-10">
           {chapter.looks.map((l) => (
             <li key={l.id}>
@@ -205,7 +205,7 @@ export default function LookbookPage({ chapter = defaultChapter, journalPath = '
       {/* Outro */}
       <section className="px-5 md:px-10 py-20 md:py-28 text-center border-t border-hair">
         <p className="micro text-muted">{chapter.season}</p>
-        <h2 className="text-[28px] md:text-[40px] font-semibold tracking-tight mt-3">Every piece, ready to wear.</h2>
+        <h2 className="text-[28px] md:text-[40px] font-normal mt-3">Every piece, ready to wear.</h2>
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <Link to={`/collections/${chapter.slug}`} className="btn-black">Shop the Collection</Link>
           <Link to={journalPath} className="btn-outline">Read the Journal</Link>

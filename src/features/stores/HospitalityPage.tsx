@@ -27,7 +27,7 @@ export default function HospitalityPage({ cafes = allCafes, heroImage = '/images
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10 md:pb-16 text-white">
           <p className="micro">OVER IT Hospitality</p>
-          <h1 className="mt-3 text-[40px] md:text-[72px] font-semibold leading-[0.98] tracking-[-0.025em]">Café OVER IT</h1>
+          <h1 className="mt-3 text-[40px] md:text-[72px] font-normal leading-[0.98]">Café OVER IT</h1>
           <p className="mt-4 max-w-[480px] text-[14px] md:text-[15px] leading-relaxed text-white/90">
             Coffee, pastries and soft serve inside our flagships in {cafes.map((c) => c.city).slice(0, -1).join(', ')} and {cafes[cafes.length - 1]?.city}.
           </p>
@@ -49,7 +49,7 @@ export default function HospitalityPage({ cafes = allCafes, heroImage = '/images
       {/* Locations */}
       <section id="cafes" className="scroll-mt-[104px] mx-auto max-w-[1440px] px-4 md:px-10" aria-labelledby="cafes-title">
         <div className="flex items-end justify-between border-b border-hair pb-4 mb-6 md:mb-8">
-          <h2 id="cafes-title" className="text-[20px] md:text-[24px] font-semibold">Locations</h2>
+          <h2 id="cafes-title" className="text-[20px] md:text-[24px] font-normal">Locations</h2>
           <Link to={storesHref} className="micro link-underline">All Stores</Link>
         </div>
         <ul className="grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -64,7 +64,7 @@ export default function HospitalityPage({ cafes = allCafes, heroImage = '/images
                 <div className="mt-4 flex items-start justify-between gap-4">
                   <div>
                     <p className="micro text-muted text-[10px]">{store ? `${store.neighborhood} · ${c.seats} Seats` : `${c.seats} Seats`}</p>
-                    <h3 className="mt-1 text-[18px] font-semibold">{c.city}</h3>
+                    <h3 className="mt-1 text-[18px] font-normal">{c.city}</h3>
                   </div>
                   <OpenBadge hours={c.hours} timezone={tz} className="text-[10px] mt-1 text-right" />
                 </div>
@@ -84,7 +84,7 @@ export default function HospitalityPage({ cafes = allCafes, heroImage = '/images
         <div className="mx-auto max-w-[1440px] px-4 md:px-10 py-14 md:py-20 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="micro text-muted">All Locations</p>
-            <h2 id="menu-title" className="mt-3 text-[28px] md:text-[40px] font-semibold leading-[1.05] tracking-[-0.01em]">The Menu</h2>
+            <h2 id="menu-title" className="mt-3 text-[28px] md:text-[40px] font-normal leading-[1.05]">The Menu</h2>
             <p className="mt-4 text-[14px] text-neutral-700 leading-relaxed max-w-[360px]">
               A short menu, done properly. Oat, soy and whole milk at no extra charge. Prices may vary slightly by city.
             </p>
@@ -127,7 +127,7 @@ export default function HospitalityPage({ cafes = allCafes, heroImage = '/images
 
       {/* Signatures */}
       <section className="mx-auto max-w-[1440px] px-4 md:px-10 py-16 md:py-24" aria-labelledby="sig-title">
-        <h2 id="sig-title" className="text-[20px] md:text-[24px] font-semibold">Only Here</h2>
+        <h2 id="sig-title" className="text-[20px] md:text-[24px] font-normal">Only Here</h2>
         <p className="mt-2 text-[13px] text-muted">One signature item at each café, available nowhere else.</p>
         <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-hair">
           {cafes.map((c) => (
@@ -150,7 +150,7 @@ export default function HospitalityPage({ cafes = allCafes, heroImage = '/images
             </div>
             <div className="md:px-8 lg:px-16">
               <p className="micro text-muted">{f.eyebrow}</p>
-              <h3 className="mt-3 text-[24px] md:text-[34px] font-semibold leading-[1.1] tracking-[-0.01em]">{f.title}</h3>
+              <h3 className="mt-3 text-[24px] md:text-[34px] font-normal leading-[1.1]">{f.title}</h3>
               <p className="mt-4 text-[14px] md:text-[15px] text-neutral-700 leading-relaxed max-w-[460px]">{f.body}</p>
               {f.cta ? (
                 <Link to={f.cta.to} className="btn-outline mt-8">
@@ -165,7 +165,7 @@ export default function HospitalityPage({ cafes = allCafes, heroImage = '/images
       {/* Gallery */}
       <section className="mx-auto max-w-[1440px] px-4 md:px-10 py-16 md:py-24" aria-labelledby="gallery-title">
         <div className="flex items-end justify-between mb-6">
-          <h2 id="gallery-title" className="text-[20px] md:text-[24px] font-semibold">@overit.cafe</h2>
+          <h2 id="gallery-title" className="text-[20px] md:text-[24px] font-normal">@overit.cafe</h2>
           <p className="micro text-muted">Tag Us</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3">
@@ -182,7 +182,7 @@ export default function HospitalityPage({ cafes = allCafes, heroImage = '/images
         <img src="/images/stores/bar.jpg" alt="Café OVER IT bar in the evening" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-55" />
         <div className="relative mx-auto max-w-[1440px] px-5 md:px-10 py-20 md:py-32 text-center">
           <p className="micro">Thursday – Saturday</p>
-          <h2 className="mt-4 text-[30px] md:text-[52px] font-semibold leading-[1.02] tracking-[-0.02em]">Open Late in Lisbon &amp; Paris</h2>
+          <h2 className="mt-4 text-[30px] md:text-[52px] font-normal leading-[1.02]">Open Late in Lisbon &amp; Paris</h2>
           <p className="mt-4 mx-auto max-w-[460px] text-[14px] text-white/90">Natural wine, vermouth and small plates in the courtyard — until 21:00 in Lisbon, 22:00 in Paris.</p>
           <Link to={`${storesHref}?store=lisbon`} className="btn-ghost-white mt-8">
             Plan a Visit

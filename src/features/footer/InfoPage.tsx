@@ -145,7 +145,7 @@ export default function InfoPage({ slug: slugProp, currency: currencyProp, pages
 
           <div className="max-w-[760px] min-w-0">
             <p className="micro text-muted mb-3">{page.eyebrow}</p>
-            <h1 className="text-[28px] md:text-[40px] font-semibold tracking-[-0.01em] leading-[1.1]">{page.title}</h1>
+            <h1 className="text-[28px] md:text-[40px] font-normal leading-[1.1]">{page.title}</h1>
             {page.intro ? <p className="text-[15px] leading-relaxed text-neutral-700 mt-5">{page.intro}</p> : null}
             {page.updated ? <p className="micro text-muted mt-4">Last updated {page.updated}</p> : null}
 

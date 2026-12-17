@@ -83,7 +83,7 @@ function Block({ b, onShop, lookbookPath }: { b: ArticleBlock; onShop: (l: Look)
     case 'p':
       return <p className="text-[16px] md:text-[17px] leading-[1.75] my-6">{b.text}</p>
     case 'h2':
-      return <h2 className="text-[22px] md:text-[26px] font-semibold tracking-tight mt-12 mb-2">{b.text}</h2>
+      return <h2 className="text-[22px] md:text-[26px] font-normal mt-12 mb-2">{b.text}</h2>
     case 'quote':
       return (
         <blockquote className="my-12 md:my-16 border-l-2 border-black pl-5 md:pl-8">
@@ -135,7 +135,7 @@ export default function JournalArticlePage({ slug: slugProp, basePath = '/journa
     return (
       <div className="px-5 py-24 md:py-32 text-center">
         <p className="micro text-muted">Journal</p>
-        <h1 className="text-[28px] md:text-[40px] font-semibold tracking-tight mt-3">Story not found</h1>
+        <h1 className="text-[28px] md:text-[40px] font-normal mt-3">Story not found</h1>
         <p className="text-[14px] text-muted mt-3">The story you are looking for has moved or no longer exists.</p>
         <Link to={basePath} className="btn-black mt-8">Back to Journal</Link>
       </div>
@@ -155,7 +155,7 @@ export default function JournalArticlePage({ slug: slugProp, basePath = '/journa
           <span className="mx-2">/</span>
           <span>{article.category}</span>
         </nav>
-        <h1 className="text-[32px] md:text-[56px] font-semibold tracking-tight leading-[1.05] mt-5 max-w-[960px] mx-auto">{article.title}</h1>
+        <h1 className="text-[32px] md:text-[56px] font-normal leading-[1.05] mt-5 max-w-[960px] mx-auto">{article.title}</h1>
         <p className="text-[15px] md:text-[18px] text-muted leading-relaxed mt-5 max-w-[640px] mx-auto">{article.dek}</p>
         <p className="micro text-muted mt-6">
           {article.author} · <time dateTime={article.date}>{formatJournalDate(article.date)}</time> · {article.readMinutes} min read

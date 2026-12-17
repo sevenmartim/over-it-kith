@@ -106,7 +106,7 @@ function Layout() {
       <MobileUX />
       <SkipLink />
       <ConnectedKithHeader />
-      <Main className={isHome ? '' : fullBleed ? 'pt-[88px] md:pt-[96px]' : 'pt-[88px] md:pt-[96px] min-h-[60vh]'}>
+      <Main className={isHome ? '' : fullBleed ? 'pt-16' : 'pt-16 min-h-[60vh]'}>
         <PageTransition variant="fade" transitionKey={pageKey}>
           <Suspense fallback={<RouteFallback variant={fallback} />}>
             <Outlet />

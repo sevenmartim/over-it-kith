@@ -103,7 +103,7 @@ export default function ShopTheLookDrawer({ open, onClose, look }: ShopTheLookDr
             </div>
             <div className="min-w-0">
               <p className="micro text-muted">{label}</p>
-              <h2 className="text-[18px] font-semibold mt-1 leading-tight">{look.title}</h2>
+              <h2 className="text-[18px] font-normal mt-1 leading-tight">{look.title}</h2>
               {look.caption ? <p className="text-[13px] text-muted mt-2 leading-relaxed">{look.caption}</p> : null}
               <p className="micro text-muted mt-3">{items.length} {items.length === 1 ? 'Piece' : 'Pieces'}</p>
             </div>

@@ -584,7 +584,7 @@ export default function CheckoutFlow({ open, variant = 'overlay', onClose, onCom
               <div>
                 <div className="h-12 w-12 border border-black flex items-center justify-center mb-6"><CheckIcon width={22} height={22} /></div>
                 <p className="micro text-muted">Order {placed.orderNumber}</p>
-                <h1 className="text-[26px] md:text-[30px] font-semibold mt-2 leading-tight">Thank you, {placed.address.firstName}.</h1>
+                <h1 className="text-[26px] md:text-[30px] font-normal mt-2 leading-tight">Thank you, {placed.address.firstName}.</h1>
                 <p className="text-[14px] text-muted mt-3 max-w-[480px] leading-relaxed">
                   Your order is confirmed. A confirmation has been sent to <span className="text-black">{placed.address.email}</span>. We will notify you when it {placed.shipping.pickup ? 'is ready for pickup' : 'ships'}.
                 </p>

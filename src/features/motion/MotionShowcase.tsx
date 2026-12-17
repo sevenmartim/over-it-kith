@@ -21,7 +21,7 @@ export default function MotionShowcase() {
     <div className="px-4 md:px-10 py-10 md:py-16 max-w-[1440px] mx-auto">
       <Reveal>
         <p className="micro text-muted">OVER IT — Interface</p>
-        <h1 className="text-[22px] md:text-[32px] font-medium tracking-tight mt-2">Motion &amp; Feedback</h1>
+        <h1 className="text-[22px] md:text-[32px] font-normal mt-2">Motion &amp; Feedback</h1>
         <p className="text-[13px] text-muted mt-2 max-w-xl">Scroll reveals, page transitions, loading skeletons and discreet notifications. All motion is disabled when the system requests reduced motion.</p>
       </Reveal>
 

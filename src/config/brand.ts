@@ -268,6 +268,28 @@ export const navigation: NavItem[] = [
       to: '/lookbook',
     },
   },
+  {
+    label: 'Discover',
+    to: '/journal',
+    columns: [
+      {
+        title: 'Discover',
+        links: [
+          { label: 'Journal', to: '/journal' },
+          { label: 'Release Calendar', to: '/releases' },
+          { label: 'Stores', to: '/stores' },
+          { label: 'Café OVER IT', to: '/hospitality' },
+          { label: 'About OVER IT', to: '/pages/about' },
+        ],
+      },
+    ],
+    promo: {
+      image: '/images/lookbook/journal-01.jpg',
+      title: 'The Journal',
+      cta: 'Read',
+      to: '/journal',
+    },
+  },
 ]
 
 export const footer = {
