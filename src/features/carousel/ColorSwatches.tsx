@@ -23,24 +23,27 @@ const isLight = (hex: string) => {
   return 0.299 * r + 0.587 * g + 0.114 * b > 225
 }
 
-/** Small square Kith-style color chips. Gradients (multi/floral) are supported. */
+/** Small round Kith-style colour swatches (18px mobile / 22px desktop, 1px ring). Gradients (multi/floral) are supported. */
 export default function ColorSwatches({ colors, active, onSelect, max = 5, selectable = () => true, productTitle = '', className = '' }: ColorSwatchesProps) {
   if (colors.length < 2) return null
   const shown = colors.slice(0, max)
   const extra = colors.length - shown.length
   return (
-    <div role="group" aria-label={`${productTitle} colors`} className={`flex items-center gap-1.5 ${className}`}>
+    <div role="group" aria-label={`${productTitle} colors`} className={`flex items-center gap-2 ${className}`}>
       {shown.map((c) => {
         const selected = c.name === active
         const chip = (
           <span
-            className={`absolute inset-0 ${isLight(c.hex) ? 'border border-hair' : ''}`}
+            className={`absolute inset-[3px] rounded-full ${isLight(c.hex) ? 'border border-[#D9D9D9]' : ''}`}
             style={{ background: c.hex }}
           />
         )
+        const ring = `relative h-[18px] w-[18px] md:h-[22px] md:w-[22px] rounded-full border p-0 transition-colors ${
+          selected ? 'border-[#333]' : 'border-[#D9D9D9]'
+        }`
         if (!onSelect || !selectable(c))
           return (
-            <span key={c.name} title={c.name} aria-label={c.name} role="img" className={`relative h-[14px] w-[14px] ${selected ? 'shadow-[0_0_0_1px_#fff,0_0_0_2px_#000]' : ''}`}>
+            <span key={c.name} title={c.name} aria-label={c.name} role="img" className={ring}>
               {chip}
             </span>
           )
@@ -56,15 +59,13 @@ export default function ColorSwatches({ colors, active, onSelect, max = 5, selec
               e.stopPropagation()
               onSelect?.(c)
             }}
-            className={`relative h-[14px] w-[14px] p-0 transition-shadow ${
-              selected ? 'shadow-[0_0_0_1px_#fff,0_0_0_2px_#000]' : 'hover:shadow-[0_0_0_1px_#fff,0_0_0_2px_#666]'
-            }`}
+            className={`${ring} ${selected ? '' : 'hover:border-[#333]'}`}
           >
             {chip}
           </button>
         )
       })}
-      {extra > 0 ? <span className="text-[11px] text-muted ml-0.5">+{extra}</span> : null}
+      {extra > 0 ? <span className="text-[10px] md:text-[12px] font-light text-[#333] ml-0.5">+{extra}</span> : null}
     </div>
   )
 }

@@ -176,9 +176,9 @@ export default function KithHeader({
             </nav>
           </div>
 
-          {/* Centre logo — solid box, knocked-out letters */}
+          {/* Centre logo — solid box with crisp solid letters (white box / dark letters over the hero, #333 box / white letters when solid) */}
           <Link to="/" aria-label={`${brand.name} home`} className="justify-self-center flex" onClick={closeMenu} onFocus={closeMenu}>
-            {logo ?? <BoxLogo className="text-[13px] lg:text-[12px]" />}
+            {logo ?? <BoxLogo ink={solid ? '#fff' : '#1c1c1c'} className="text-[13px] lg:text-[12px]" />}
           </Link>
 
           {/* Right utilities — thin line icons, gap 24px */}

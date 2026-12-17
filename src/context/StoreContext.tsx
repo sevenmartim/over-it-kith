@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { brand, type Currency } from '../config/brand'
 import { products, type Product } from '../data/products'
 import { useWishlist, wishlistStore } from '../features/account/wishlist'
-import { FOOTER_CURRENCY_KEY, isFooterCurrency } from '../features/footer/currency'
+import { FOOTER_CURRENCY_KEY, formatKithMoney, isFooterCurrency } from '../features/footer/currency'
 
 export interface CartLine {
   key: string
@@ -123,15 +123,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [overlay])
 
   const formatPrice = useCallback(
-    (eur: number) => {
-      const value = eur * brand.currency.rates[currency]
-      return new Intl.NumberFormat(brand.currency.locales[currency], {
-        style: 'currency',
-        currency,
-        minimumFractionDigits: value % 1 === 0 ? 0 : 2,
-        maximumFractionDigits: 2,
-      }).format(value)
-    },
+    (eur: number) => formatKithMoney(eur, currency),
     [currency],
   )
 

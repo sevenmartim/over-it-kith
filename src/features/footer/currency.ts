@@ -31,6 +31,20 @@ export function formatMoney(eur: number, currency: FooterCurrency, opts: { decim
   }).format(value)
 }
 
+/**
+ * Kith price format: symbol + amount (always 2 decimals) + ISO code.
+ * EUR uses continental separators ("€1.650,00 EUR"); USD/GBP use "$70.00 USD" / "£55.00 GBP".
+ */
+export function formatKithMoney(eur: number, currency: FooterCurrency): string {
+  const cfg = currencyConfig[currency]
+  const value = eur * cfg.rate
+  const num = new Intl.NumberFormat(currency === 'EUR' ? 'de-DE' : 'en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value)
+  return `${cfg.symbol}${num} ${currency}`
+}
+
 function readStored(fallback: FooterCurrency): FooterCurrency {
   if (typeof window === 'undefined') return fallback
   try {

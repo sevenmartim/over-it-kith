@@ -38,8 +38,11 @@ export interface AdvancedCollectionPageProps {
 const GRID: Record<GridColumns, string> = {
   2: 'grid-cols-2',
   3: 'grid-cols-2 md:grid-cols-3',
-  4: 'grid-cols-2 md:grid-cols-3 xl:grid-cols-4',
+  4: 'grid-cols-2 md:grid-cols-3 widescreen:grid-cols-4',
 }
+
+/** Kith toolbar / label type: 11px uppercase 500, tracking .1em, #333. */
+const LABEL = 'text-[11px] leading-[15px] font-medium uppercase tracking-[0.1em] text-[#333]'
 
 const mobileHero = (src: string) => (src.startsWith('/images/hero/') && src.endsWith('.jpg') ? src.replace(/\.jpg$/, '-mobile.jpg') : undefined)
 
@@ -113,12 +116,11 @@ export default function AdvancedCollectionPage({
 
   const sortSelect = (
     <label className="relative flex items-center">
-      <span className="micro text-muted mr-2 hidden sm:inline">Sort By</span>
+      <span className={`${LABEL} mr-2 hidden sm:inline`}>Sort</span>
       <select
         value={sort}
         onChange={(e) => setSort(e.target.value as SortId)}
-        className="appearance-none micro bg-transparent pr-5 outline-none cursor-pointer text-right"
-        style={{ textAlignLast: 'right' }}
+        className={`appearance-none ${LABEL} !font-light bg-transparent pr-5 outline-none cursor-pointer`}
         aria-label="Sort products"
       >
         {SORT_OPTIONS.map((s) => (
@@ -127,7 +129,7 @@ export default function AdvancedCollectionPage({
           </option>
         ))}
       </select>
-      <ChevronDown className="absolute right-0 pointer-events-none" width={14} height={14} />
+      <ChevronDown className="absolute right-0 pointer-events-none" width={12} height={12} />
     </label>
   )
 
@@ -147,81 +149,84 @@ export default function AdvancedCollectionPage({
         />
       ) : null}
 
-      <div className="mx-auto max-w-[1440px] px-4 md:px-10">
-        <nav aria-label="Breadcrumb" className="pt-6 text-[11px] text-muted">
-          <Link to="/" className="hover:text-black">Home</Link>
+      <div className="px-[18px] md:px-6 text-[#333]">
+        <nav aria-label="Breadcrumb" className="pt-6 text-[10px] leading-[15px] uppercase tracking-[0.1em] text-[#757575]">
+          <Link to="/" className="hover:text-[#333]">Home</Link>
           <span className="mx-1.5">/</span>
-          <Link to="/collections/all" className="hover:text-black">Shop</Link>
+          <Link to="/collections/all" className="hover:text-[#333]">Shop</Link>
           <span className="mx-1.5">/</span>
-          <span className="text-black">{heading}</span>
+          <span className="text-[#333]">{heading}</span>
         </nav>
 
         {!hero ? (
-          <header className="pt-6 pb-2 text-center md:text-left">
-            <h1 className="h1-kith">{heading}</h1>
-            {blurb ? <p className="mt-2 text-[13px] text-muted max-w-[560px] mx-auto md:mx-0">{blurb}</p> : null}
+          <header className="pt-5 pb-1">
+            <h1 className="font-serif font-normal text-[24px] md:text-[28px] leading-[1.333] tracking-[0.05em]">{heading}</h1>
+            {blurb ? <p className="mt-2 text-[12px] leading-[15px] font-light tracking-[0.05em] max-w-[560px]">{blurb}</p> : null}
           </header>
         ) : null}
 
-        {/* Toolbar */}
-        <div className="sticky top-16 z-30 bg-white -mx-4 px-4 md:-mx-10 md:px-10 mt-4 border-y border-hair h-12 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-5">
-            <button type="button" className="lg:hidden micro flex items-center gap-2" onClick={() => setDrawer(true)} aria-label="Open filters" aria-expanded={drawer}>
-              <FilterIcon /> Filter{active ? ` (${active})` : ''}
+        {/* Toolbar — slim, 1px hairlines, uppercase 11px labels */}
+        <div className="sticky top-16 z-30 bg-white -mx-[18px] px-[18px] md:-mx-6 md:px-6 mt-5 border-y border-hair h-[44px] flex items-center justify-between gap-4">
+          <div className="flex items-center gap-6">
+            <button type="button" className={`lg:hidden ${LABEL} flex items-center gap-2`} onClick={() => setDrawer(true)} aria-label="Open filters" aria-expanded={drawer}>
+              <FilterIcon width={14} height={14} /> Filter{active ? ` (${active})` : ''}
             </button>
-            <button type="button" className="hidden lg:flex micro items-center gap-2 hover:text-muted" onClick={() => setSidebar((s) => !s)} aria-expanded={sidebar} aria-controls="collection-filters">
-              <FilterIcon /> {sidebar ? 'Hide Filters' : `Show Filters${active ? ` (${active})` : ''}`}
+            <button type="button" className={`hidden lg:flex ${LABEL} items-center gap-2 hover:opacity-60`} onClick={() => setSidebar((s) => !s)} aria-expanded={sidebar} aria-controls="collection-filters">
+              <FilterIcon width={14} height={14} /> {sidebar ? 'Hide Filter' : `Filter${active ? ` (${active})` : ''}`}
             </button>
-            <p className="micro text-muted hidden md:block" aria-live="polite">
+            <p className={`${LABEL} !font-light text-[#757575] hidden md:block`} aria-live="polite">
               {results.length} {results.length === 1 ? 'Product' : 'Products'}
             </p>
           </div>
-          <div className="flex items-center gap-4">
-            {sortSelect}
+          <div className="flex items-center gap-5">
+            <div className="hidden md:block">{sortSelect}</div>
+            <button type="button" className={`md:hidden ${LABEL}`} onClick={() => setDrawer(true)} aria-label="Sort products">
+              Sort
+            </button>
             <GridToggle value={cols} onChange={setCols} className="hidden md:flex border-l border-hair pl-4" />
           </div>
         </div>
 
-        <div className="flex gap-10 pt-6 pb-20">
+        <div className="flex gap-6 pt-6 pb-20">
           {sidebar ? (
-            <aside id="collection-filters" className="hidden lg:block w-[230px] shrink-0" aria-label="Filters">
-              <div className="sticky top-[160px] max-h-[calc(100vh-180px)] overflow-y-auto no-scrollbar pr-1">
+            <aside id="collection-filters" className="hidden lg:block w-[220px] shrink-0" aria-label="Filters">
+              <div className="sticky top-[132px] max-h-[calc(100vh-150px)] overflow-y-auto no-scrollbar pr-1">
                 <FilterPanel facets={facets} filters={filters} onToggle={toggle} />
               </div>
             </aside>
           ) : null}
 
           <div className="flex-1 min-w-0">
-            <p className="micro text-muted md:hidden mb-4">{results.length} {results.length === 1 ? 'Product' : 'Products'}</p>
-            <ActiveFilterChips filters={filters} facets={facets} onRemove={toggle} onClearAll={clear} className="mb-6" />
+            <p className={`${LABEL} !font-light text-[#757575] md:hidden mb-4`}>{results.length} {results.length === 1 ? 'Product' : 'Products'}</p>
+            <ActiveFilterChips filters={filters} facets={facets} onRemove={toggle} onClearAll={clear} className="mb-5" />
 
             {results.length ? (
               <>
-                <div className={`grid gap-x-3 md:gap-x-5 gap-y-8 md:gap-y-10 ${GRID[cols]}`}>
+                <div className={`grid gap-x-3 md:gap-x-[18px] gap-y-8 md:gap-y-10 ${GRID[cols]}`}>
                   {visible.map((p, i) => (
                     <ProductCard key={p.id} product={p} priority={i < 4} />
                   ))}
                 </div>
 
                 <div className="mt-14 md:mt-16 flex flex-col items-center">
-                  <p className="micro text-muted">
+                  <p className={`${LABEL} !font-light text-[#757575]`}>
                     Showing {visible.length} of {results.length}
                   </p>
                   <div className="mt-3 h-px w-[200px] bg-hair" aria-hidden="true">
-                    <div className="h-px bg-black transition-[width] duration-500" style={{ width: `${(visible.length / results.length) * 100}%` }} />
+                    <div className="h-px bg-[#333] transition-[width] duration-500" style={{ width: `${(visible.length / results.length) * 100}%` }} />
                   </div>
                   {remaining > 0 ? (
-                    <button type="button" className="btn-outline mt-6 min-w-[200px]" onClick={() => setShown((n) => n + pageSize)}>
+                    <button type="button" className="btn-kith h-[41px] mt-6 bg-white text-[#333] border-[#333] hover:bg-[#333] hover:text-white" onClick={() => setShown((n) => n + pageSize)}>
                       Load More
                     </button>
                   ) : null}
                 </div>
               </>
             ) : (
-              <div className="py-24 text-center border border-hair bg-tile">
-                <p className="micro">No products match these filters</p>
-                <p className="text-[13px] text-muted mt-2">Try removing a filter or browse the full collection.</p>
-                <button type="button" onClick={clear} className="btn-black mt-6">
+              <div className="py-24 text-center">
+                <p className={LABEL}>No products match these filters</p>
+                <p className="text-[12px] font-light tracking-[0.05em] text-[#757575] mt-2">Try removing a filter or browse the full collection.</p>
+                <button type="button" onClick={clear} className="btn-kith h-[41px] mt-6 bg-white text-[#333] border-[#333] hover:bg-[#333] hover:text-white">
                   Clear Filters
                 </button>
               </div>
@@ -251,7 +256,7 @@ export default function AdvancedCollectionPage({
       >
         <div className="px-5">
           <div className="py-4 border-b border-hair md:hidden">
-            <p className="micro mb-3">Sort By</p>
+            <p className={`${LABEL} mb-3`}>Sort</p>
             <div className="grid grid-cols-2 gap-1.5">
               {SORT_OPTIONS.map((s) => (
                 <button
@@ -259,7 +264,7 @@ export default function AdvancedCollectionPage({
                   key={s.id}
                   aria-pressed={sort === s.id}
                   onClick={() => setSort(s.id)}
-                  className={`h-9 micro !text-[10px] border ${sort === s.id ? 'bg-black text-white border-black' : 'border-hair hover:border-black'}`}
+                  className={`h-9 text-[11px] uppercase tracking-[0.06em] border ${sort === s.id ? 'border-[#333] font-medium' : 'border-hair font-light hover:border-[#333]'}`}
                 >
                   {s.label}
                 </button>

@@ -10,7 +10,7 @@ export interface PdpGalleryProps {
    * to the first frame and cross-fades in the new colorway's imagery.
    */
   variantKey: string
-  /** Optional badge rendered over the first image (e.g. "New") */
+  /** @deprecated Kith shows no badge over PDP imagery; accepted for API compatibility and ignored. */
   badge?: string
 }
 
@@ -20,7 +20,7 @@ export interface PdpGalleryProps {
  * - <768px: horizontal snap carousel with progress hairline and counter.
  * Any frame opens the high-res ZoomLightbox.
  */
-export default function PdpGallery({ images, title, variantKey, badge }: PdpGalleryProps) {
+export default function PdpGallery({ images, title, variantKey }: PdpGalleryProps) {
   const [active, setActive] = useState(0)
   const [lightbox, setLightbox] = useState<number | null>(null)
   const [fadeKey, setFadeKey] = useState(variantKey)
@@ -75,18 +75,18 @@ export default function PdpGallery({ images, title, variantKey, badge }: PdpGall
 
   return (
     <div ref={root} className="relative">
-      {/* ——— Desktop / tablet: thumbnail rail + vertical stack ——— */}
-      <div className="hidden md:grid grid-cols-[64px_1fr] lg:grid-cols-[72px_1fr] gap-4">
+      {/* ——— Desktop / tablet: slim thumbnail rail + big square frames on #F2F2F2 ——— */}
+      <div className="hidden md:grid grid-cols-[48px_1fr] gap-[18px]">
         <div className="relative">
-          <ul className="sticky top-[120px] flex flex-col gap-2" aria-label="Product images">
+          <ul className="sticky top-[88px] flex flex-col gap-[6px]" aria-label="Product images">
             {images.map((img, i) => (
               <li key={img.src + i}>
                 <button
                   onClick={() => scrollToFrame(i)}
                   aria-label={`Scroll to image ${i + 1}`}
                   aria-current={i === active}
-                  className={`block w-full aspect-[4/5] bg-tile border transition-colors ${
-                    i === active ? 'border-black' : 'border-transparent hover:border-neutral-400'
+                  className={`block w-full aspect-square bg-tile border transition-colors ${
+                    i === active ? 'border-[#333]' : 'border-transparent hover:border-[#D9D9D9]'
                   }`}
                 >
                   <img src={img.src} alt="" className="h-full w-full object-cover" loading="lazy" />
@@ -96,7 +96,7 @@ export default function PdpGallery({ images, title, variantKey, badge }: PdpGall
           </ul>
         </div>
 
-        <div key={fadeKey} className="flex flex-col gap-2 animate-fade-in">
+        <div key={fadeKey} className="flex flex-col gap-[6px] animate-fade-in">
           {images.map((img, i) => (
             <button
               key={img.src + i}
@@ -105,23 +105,14 @@ export default function PdpGallery({ images, title, variantKey, badge }: PdpGall
               }}
               onClick={() => setLightbox(i)}
               aria-label={`Open zoom view of image ${i + 1}`}
-              className="group relative block w-full aspect-[4/5] bg-tile overflow-hidden cursor-zoom-in"
+              className="group relative block w-full aspect-square bg-tile overflow-hidden cursor-zoom-in"
             >
               <img
                 src={img.src}
                 alt={img.alt}
                 loading={i < 2 ? 'eager' : 'lazy'}
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                className="h-full w-full object-cover"
               />
-              {i === 0 && badge ? (
-                <span className="absolute top-4 left-4 micro !text-[10px] bg-white px-2 py-1">{badge}</span>
-              ) : null}
-              {img.kind === 'editorial' ? (
-                <span className="absolute bottom-4 left-4 micro !text-[9px] text-white/90 drop-shadow">Editorial</span>
-              ) : null}
-              <span className="absolute bottom-4 right-4 micro !text-[9px] bg-white/90 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                Zoom
-              </span>
             </button>
           ))}
         </div>
@@ -140,19 +131,18 @@ export default function PdpGallery({ images, title, variantKey, badge }: PdpGall
               key={img.src + i}
               onClick={() => setLightbox(i)}
               aria-label={`Open zoom view of image ${i + 1}`}
-              className="snap-center shrink-0 w-full aspect-[4/5] bg-tile"
+              className="snap-center shrink-0 w-full aspect-square bg-tile"
             >
               <img src={img.src} alt={img.alt} className="h-full w-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
             </button>
           ))}
         </div>
-        {badge ? <span className="absolute top-3 left-3 micro !text-[9px] bg-white px-2 py-1 pointer-events-none">{badge}</span> : null}
-        <span className="absolute top-3 right-3 micro !text-[9px] bg-white/90 px-2 py-1 pointer-events-none">
+        <span className="absolute bottom-3 right-3 text-[10px] font-light tracking-[0.06em] text-[#333] pointer-events-none">
           {active + 1} / {images.length}
         </span>
-        <div className="absolute bottom-0 inset-x-0 h-[2px] bg-black/10" aria-hidden="true">
+        <div className="absolute bottom-0 inset-x-0 h-px bg-black/10" aria-hidden="true">
           <div
-            className="h-full bg-black transition-[width,margin] duration-300"
+            className="h-full bg-[#333] transition-[width,margin] duration-300"
             style={{ width: `${100 / images.length}%`, marginLeft: `${(100 / images.length) * active}%` }}
           />
         </div>

@@ -1,14 +1,14 @@
-import { useState, type ReactNode } from 'react'
+import { useId, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { brand, footer as brandFooter } from '../../config/brand'
-import BoxLogo from '../../components/BoxLogo'
-import CurrencySwitcher from './CurrencySwitcher'
 import Newsletter from './Newsletter'
-import type { FooterCurrency } from './currency'
+import { CURRENCIES, currencyConfig, useCurrency, type FooterCurrency } from './currency'
 
 export interface FooterLink {
   label: string
+  /** Internal route, or an absolute URL when `external` is set. */
   to: string
+  external?: boolean
 }
 export interface FooterColumn {
   title: string
@@ -16,7 +16,7 @@ export interface FooterColumn {
 }
 
 export interface KithFooterProps {
-  /** Override link columns (defaults to OVER IT / Help / Shop / Legal). */
+  /** Override link columns (defaults to LEARN / OVER IT / POLICIES / FOLLOW US). */
   columns?: FooterColumn[]
   /** Controlled currency. Omit to use the built-in localStorage-backed useCurrency(). */
   currency?: FooterCurrency
@@ -30,92 +30,62 @@ export interface KithFooterProps {
 export function defaultFooterColumns(pagesBase = '/pages'): FooterColumn[] {
   return [
     {
-      title: brand.name,
+      title: 'Learn',
       links: [
         { label: 'About', to: `${pagesBase}/about` },
-        { label: 'Stores', to: '/stores' },
-        { label: 'Café OVER IT', to: '/hospitality' },
-        { label: 'Journal', to: '/journal' },
-        { label: 'Careers', to: `${pagesBase}/careers` },
-        { label: 'Contact', to: `${pagesBase}/contact` },
+        { label: 'FAQs', to: `${pagesBase}/faq` },
+        { label: `The ${brand.name} Loyalty Program`, to: '/account' },
       ],
     },
     {
-      title: 'Help',
+      title: brand.name,
       links: [
-        { label: 'FAQ', to: `${pagesBase}/faq` },
-        { label: 'Shipping & Returns', to: `${pagesBase}/shipping-returns` },
-        { label: 'Size Guide', to: `${pagesBase}/size-guide` },
-        { label: 'My Account', to: '/account' },
-        { label: 'Accessibility', to: `${pagesBase}/accessibility` },
-      ],
-    },
-    {
-      title: 'Shop',
-      links: [
-        { label: 'New Arrivals', to: '/collections/new' },
-        { label: 'Mens', to: '/collections/mens' },
-        { label: 'Womens', to: '/collections/womens' },
-        { label: 'The Catalog', to: '/catalog' },
-        { label: 'Release Calendar', to: '/releases' },
+        { label: 'Discover', to: '/journal' },
+        { label: 'Locations', to: '/stores' },
+        { label: 'Contact Us', to: `${pagesBase}/contact` },
+        { label: 'Releases', to: '/releases' },
         { label: 'Lookbook', to: '/lookbook' },
+        { label: 'Careers', to: `${pagesBase}/careers` },
       ],
     },
     {
-      title: 'Legal',
+      title: 'Policies',
       links: [
-        { label: 'Privacy Policy', to: `${pagesBase}/privacy` },
-        { label: 'Terms of Service', to: `${pagesBase}/terms` },
+        { label: 'Shipping & Returns', to: `${pagesBase}/shipping-returns` },
+        { label: 'Privacy Statement', to: `${pagesBase}/privacy` },
+        { label: 'Terms & Conditions', to: `${pagesBase}/terms` },
+        { label: 'Accessibility Statement', to: `${pagesBase}/accessibility` },
+        { label: 'Size Guide', to: `${pagesBase}/size-guide` },
       ],
+    },
+    {
+      title: 'Follow Us',
+      links: brandFooter.social.map((s) => ({ label: s.label === 'X' ? 'Twitter / X' : s.label, to: s.href, external: true })),
     },
   ]
 }
 
-const socialIcons: Record<string, ReactNode> = {
-  Instagram: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
-    </svg>
-  ),
-  TikTok: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-      <path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8M14 3.5c.4 2.6 2.2 4.3 5 4.5" />
-    </svg>
-  ),
-  YouTube: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-      <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" /><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor" />
-    </svg>
-  ),
-  X: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-      <path d="M4 4l16 16M20 4 4 20" />
-    </svg>
-  ),
-}
+/* Kith footer type: headings 10/700 .05em, links 10/500 .06em, all uppercase #333. */
+const HEADING = 'font-sans text-[10px] leading-[15px] font-bold uppercase tracking-[0.05em] text-[#333]'
+const LINK = 'text-[10px] leading-[15px] font-medium uppercase tracking-[0.06em] text-[#333] hover:underline underline-offset-2'
+const META = 'text-[10px] leading-[15px] font-medium uppercase tracking-[2px] text-[#333]'
 
 function LinkColumn({ col }: { col: FooterColumn }) {
-  const [open, setOpen] = useState(false)
-  const id = `kith-footer-col-${col.title.toLowerCase().replace(/\W+/g, '-')}`
   return (
-    <div className="border-b border-hair md:border-0">
-      {/* Mobile: accordion header */}
-      <button
-        type="button"
-        className="md:hidden w-full flex items-center justify-between py-4 micro font-semibold"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((o) => !o)}
-      >
-        {col.title}
-        <span aria-hidden className="text-[16px] leading-none font-light">{open ? '−' : '+'}</span>
-      </button>
-      {/* Desktop: static header */}
-      <h2 className="hidden md:block micro font-semibold mb-4">{col.title}</h2>
-      <ul id={id} className={`${open ? 'block' : 'hidden'} md:block space-y-2.5 pb-5 md:pb-0`}>
+    <div>
+      <h2 className={HEADING}>{col.title}</h2>
+      <ul className="mt-[18px] flex flex-col gap-[19px]">
         {col.links.map((l) => (
           <li key={l.label}>
-            <Link to={l.to} className="text-[13px] text-muted hover:text-black transition-colors">{l.label}</Link>
+            {l.external ? (
+              <a href={l.to} target="_blank" rel="noreferrer noopener" className={LINK}>
+                {l.label}
+              </a>
+            ) : (
+              <Link to={l.to} className={LINK}>
+                {l.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
@@ -123,7 +93,18 @@ function LinkColumn({ col }: { col: FooterColumn }) {
   )
 }
 
-/** Kith-style multi-column footer: newsletter, link columns, social, stores and currency switcher. */
+const Chevron = () => (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
+    <path d="m3 6 5 5 5-5" />
+  </svg>
+)
+
+const CURRENCY_LABEL: Record<FooterCurrency, string> = { EUR: 'PT / €', USD: 'US / $', GBP: 'UK / £' }
+
+const SELECT =
+  'appearance-none h-10 bg-transparent border border-[#333] pl-3 pr-9 text-[10px] font-medium uppercase tracking-[2px] text-[#333] rounded-none cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#333]'
+
+/** Kith footer: #F2F2F2, 5 equal columns, hairline, then © · site/currency selects · privacy choices. */
 export default function KithFooter({
   columns,
   currency,
@@ -133,51 +114,64 @@ export default function KithFooter({
   className = '',
 }: KithFooterProps) {
   const cols = columns ?? defaultFooterColumns(pagesBase)
+  const internal = useCurrency()
+  const current = currency ?? internal.currency
+  const siteId = useId()
+  const curId = useId()
+
+  const changeCurrency = (e: ChangeEvent<HTMLSelectElement>) => {
+    const next = e.target.value as FooterCurrency
+    if (currency === undefined) internal.setCurrency(next)
+    onCurrencyChange?.(next)
+  }
+
   return (
-    <footer className={`bg-white border-t border-hair ${className}`}>
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10 pt-12 md:pt-20 pb-8">
-        <div className="grid gap-10 lg:gap-8 lg:grid-cols-[1.5fr_repeat(4,minmax(0,1fr))]">
-          <Newsletter
-            title={brandFooter.newsletter.title}
-            copy={brandFooter.newsletter.copy}
-            onSubscribe={onSubscribe}
-            className="lg:pr-10"
-          />
-          <div className="md:grid md:grid-cols-4 md:gap-8 lg:contents border-t border-hair md:border-0">
-            {cols.map((col) => <LinkColumn key={col.title} col={col} />)}
-          </div>
+    <footer className={`bg-[#F2F2F2] text-[#333] ${className}`}>
+      <div className="px-[18px] md:px-6 py-[30px] lg:min-h-[447px] flex flex-col">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-5 lg:gap-y-0 pt-1.5">
+          <Newsletter onSubscribe={onSubscribe} privacyHref={`${pagesBase}/privacy`} termsHref={`${pagesBase}/terms`} textHref={`${pagesBase}/contact`} className="col-span-2 lg:col-span-1" />
+          {cols.map((col) => (
+            <LinkColumn key={col.title} col={col} />
+          ))}
         </div>
 
-        <div className="mt-12 md:mt-16 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-          <div className="flex flex-wrap gap-x-12 gap-y-6">
-            {brandFooter.stores.map((s) => (
-              <div key={s.city} className="text-[12px] leading-relaxed">
-                <Link to={`/stores/${s.city.toLowerCase()}`} className="micro font-semibold mb-1.5 block hover:text-muted transition-colors">{brand.name} {s.city}</Link>
-                <p className="text-muted">{s.address}</p>
-                <p className="text-muted">{s.hours}</p>
-              </div>
-            ))}
-          </div>
-          <ul className="flex items-center gap-5" aria-label="Social media">
-            {brandFooter.social.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noreferrer noopener" aria-label={s.label} className="text-black hover:text-muted transition-colors flex items-center justify-center w-6 h-6">
-                  {socialIcons[s.label] ?? <span className="micro">{s.label}</span>}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <div className="mt-10 lg:mt-auto pt-[18px] border-t border-[#333] flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <p className={META}>
+            © {brand.year} {brand.name} Lisboa
+          </p>
 
-        <div className="mt-10 pt-6 border-t border-hair flex flex-col-reverse md:flex-row md:items-center justify-between gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-            <Link to="/" aria-label={`${brand.name} home`} className="self-start"><BoxLogo className="!text-[12px]" /></Link>
-            <p className="text-[11px] text-muted">© {brand.year} {brand.legalName} All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-[18px] gap-y-4">
+            <div className="flex items-center gap-2">
+              <label htmlFor={siteId} className="text-[10px] leading-[15px] font-normal uppercase tracking-[0.06em] text-[#333]">
+                Select Site
+              </label>
+              <span className="relative inline-flex">
+                <select id={siteId} defaultValue="com" className={`${SELECT} w-[180px]`}>
+                  <option value="com">overit.com</option>
+                </select>
+                <Chevron />
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <label htmlFor={curId} className="text-[10px] leading-[15px] font-normal uppercase tracking-[0.06em] text-[#333]">
+                Select Currency
+              </label>
+              <span className="relative inline-flex">
+                <select id={curId} value={current} onChange={changeCurrency} className={`${SELECT} w-[100px]`}>
+                  {CURRENCIES.map((c) => (
+                    <option key={c} value={c} title={currencyConfig[c].region}>
+                      {CURRENCY_LABEL[c]}
+                    </option>
+                  ))}
+                </select>
+                <Chevron />
+              </span>
+            </div>
           </div>
-          <div className="flex items-center justify-between md:justify-end gap-4">
-            <span className="micro text-muted">Region / Currency</span>
-            <CurrencySwitcher value={currency} onChange={onCurrencyChange} direction="up" />
-          </div>
+
+          <Link to={`${pagesBase}/privacy`} className={`${META} font-normal text-[#666] hover:text-[#333]`}>
+            Your Privacy Choices
+          </Link>
         </div>
       </div>
     </footer>

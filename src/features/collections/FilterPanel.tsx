@@ -14,21 +14,26 @@ function Group({ title, count, defaultOpen, children }: { title: string; count: 
   const [open, setOpen] = useState(defaultOpen)
   return (
     <div className="border-b border-hair">
-      <button type="button" className="w-full flex items-center justify-between py-4 micro" onClick={() => setOpen(!open)} aria-expanded={open}>
+      <button
+        type="button"
+        className="w-full flex items-center justify-between py-[14px] text-[10px] leading-[15px] font-bold uppercase tracking-[0.1em] text-[#333]"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+      >
         <span>
           {title}
-          {count ? <span className="ml-1.5 text-muted">({count})</span> : null}
+          {count ? <span className="ml-1.5 font-light">({count})</span> : null}
         </span>
-        <ChevronDown className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown width={12} height={12} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open ? <div className="pb-5">{children}</div> : null}
+      {open ? <div className="pb-4">{children}</div> : null}
     </div>
   )
 }
 
 function CheckList({ options, selected, onToggle }: { options: FacetOption[]; selected: string[]; onToggle: (v: string) => void }) {
   return (
-    <ul className="space-y-2.5">
+    <ul className="space-y-2">
       {options.map((o) => {
         const on = selected.includes(o.value)
         const disabled = !on && o.count === 0
@@ -39,13 +44,13 @@ function CheckList({ options, selected, onToggle }: { options: FacetOption[]; se
               disabled={disabled}
               aria-pressed={on}
               onClick={() => onToggle(o.value)}
-              className={`flex w-full items-center gap-3 text-[13px] text-left ${disabled ? 'text-neutral-300' : 'hover:opacity-70'}`}
+              className={`flex w-full items-center gap-2.5 text-[12px] leading-[15px] font-light tracking-[0.05em] text-left ${disabled ? 'text-[#C4C4C4]' : 'text-[#333] hover:opacity-70'}`}
             >
-              <span className={`h-4 w-4 shrink-0 border flex items-center justify-center ${on ? 'bg-black border-black text-white' : disabled ? 'border-neutral-200' : 'border-neutral-400'}`}>
-                {on ? <CheckIcon width={11} height={11} strokeWidth={2.5} /> : null}
+              <span className={`h-3 w-3 shrink-0 border flex items-center justify-center ${on ? 'bg-[#333] border-[#333] text-white' : disabled ? 'border-[#E5E5E5]' : 'border-[#D9D9D9]'}`}>
+                {on ? <CheckIcon width={9} height={9} strokeWidth={2.5} /> : null}
               </span>
-              <span className="flex-1">{o.label}</span>
-              <span className={`text-[11px] ${disabled ? '' : 'text-muted'}`}>{o.count}</span>
+              <span className={`flex-1 ${on ? 'font-medium' : ''}`}>{o.label}</span>
+              <span className="text-[10px] text-[#9B9B9B]">{o.count}</span>
             </button>
           </li>
         )
@@ -68,7 +73,7 @@ export default function FilterPanel({ facets, filters, onToggle, openGroups = 99
       ) : null}
 
       <Group title="Size" count={filters.sizes.length} defaultOpen={open()}>
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="grid grid-cols-4 gap-1">
           {facets.sizes.map((s) => {
             const on = filters.sizes.includes(s.value)
             const disabled = !on && s.count === 0
@@ -80,8 +85,12 @@ export default function FilterPanel({ facets, filters, onToggle, openGroups = 99
                 aria-pressed={on}
                 aria-label={`Size ${s.label}`}
                 onClick={() => onToggle('sizes', s.value)}
-                className={`h-9 micro !text-[10px] border transition-colors ${
-                  on ? 'bg-black text-white border-black' : disabled ? 'border-hair text-neutral-300 line-through' : 'border-hair hover:border-black'
+                className={`h-8 text-[11px] uppercase tracking-[0.05em] border transition-colors ${
+                  on
+                    ? 'border-[#333] text-[#333] font-medium'
+                    : disabled
+                      ? 'border-[#EDEDED] text-[#C4C4C4] line-through font-light'
+                      : 'border-[#D9D9D9] text-[#333] font-light hover:border-[#333]'
                 }`}
               >
                 {s.label}
@@ -92,7 +101,7 @@ export default function FilterPanel({ facets, filters, onToggle, openGroups = 99
       </Group>
 
       <Group title="Color" count={filters.colors.length} defaultOpen={open()}>
-        <div className="grid grid-cols-2 gap-y-3 gap-x-2">
+        <div className="grid grid-cols-2 gap-y-2.5 gap-x-2">
           {facets.colors.map((c) => {
             const on = filters.colors.includes(c.value)
             const disabled = !on && c.count === 0
@@ -103,10 +112,10 @@ export default function FilterPanel({ facets, filters, onToggle, openGroups = 99
                 disabled={disabled}
                 aria-pressed={on}
                 onClick={() => onToggle('colors', c.value)}
-                className={`flex items-center gap-2.5 text-[12px] text-left ${disabled ? 'opacity-30' : 'hover:opacity-70'}`}
+                className={`flex items-center gap-2 text-[12px] leading-[15px] font-light tracking-[0.05em] text-[#333] text-left ${disabled ? 'opacity-30' : 'hover:opacity-70'}`}
               >
                 <span
-                  className={`h-4 w-4 shrink-0 border ${on ? 'ring-1 ring-black ring-offset-2 border-black' : 'border-neutral-300'}`}
+                  className={`h-3.5 w-3.5 shrink-0 rounded-full border ${on ? 'ring-1 ring-[#333] ring-offset-2 border-[#333]' : 'border-[#D9D9D9]'}`}
                   style={{ background: c.swatch }}
                 />
                 <span className="truncate">{c.label}</span>

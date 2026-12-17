@@ -4,7 +4,7 @@ import type { Product, ProductColor } from '../../data/products'
 import { resolveColorProduct } from './resolveColor'
 import { useStore } from '../../context/StoreContext'
 import Price from '../../components/Price'
-import { CheckIcon, CloseIcon, PlusIcon } from '../../components/Icons'
+import { CheckIcon } from '../../components/Icons'
 import ColorSwatches from './ColorSwatches'
 import QuickAddBar from './QuickAddBar'
 import { useQuickAdd } from './useQuickAdd'
@@ -39,9 +39,9 @@ export interface EnhancedProductCardProps {
 }
 
 /**
- * Kith-style product tile: #F5F5F5 4:5 image, hover swap to secondary image,
- * color swatches that swap to sibling products, and a Quick-Add size bar
- * (XS–XXL / footwear / OS) with sold-out states and instant "Added" feedback.
+ * Kith product tile: square #F2F2F2 packshot with zero chrome at rest, hover crossfade to the
+ * lifestyle image, optional outlined tag above a Georgia title, "€65,00 EUR" price, round colour
+ * swatches below the price, and a desktop-only hover Quick-Add size strip.
  */
 export default function EnhancedProductCard({
   product,
@@ -60,7 +60,6 @@ export default function EnhancedProductCard({
   const { addToCart } = useStore()
   const [current, setCurrent] = useState<Product>(product)
   const [previewColor, setPreviewColor] = useState<string>(product.color.name)
-  const [sheetOpen, setSheetOpen] = useState(false)
 
   // Reset when the parent swaps the product
   const [seed, setSeed] = useState(product)
@@ -110,17 +109,12 @@ export default function EnhancedProductCard({
     void add(current, size)
   }
 
-  const badge = allSoldOut
-    ? { text: 'Sold Out', cls: 'text-muted' }
-    : current.tags.includes('new')
-      ? { text: 'New', cls: '' }
-      : current.compareAt
-        ? { text: 'Sale', cls: 'text-[#B3261E]' }
-        : null
+  const tag = allSoldOut ? 'Sold Out' : current.tags.includes('new') ? 'New' : current.compareAt ? 'Sale' : null
 
   return (
     <article className={`group/card relative ${className}`} aria-label={current.title}>
-      <div className="relative aspect-[4/5] bg-tile overflow-hidden">
+      {/* Kith: square #F2F2F2 tile, no border/badge at rest; hover crossfades to the 2nd image */}
+      <div className="relative aspect-square bg-tile overflow-hidden">
         <Link to={href} aria-label={`${current.title} — ${current.color.name}`} className="block h-full w-full" draggable={false}>
           <img
             key={primary}
@@ -145,73 +139,54 @@ export default function EnhancedProductCard({
           ) : null}
         </Link>
 
-        {badge && status !== 'added' ? (
-          <span className={`absolute top-3 left-3 micro !text-[9px] bg-white px-2 py-1 pointer-events-none ${badge.cls}`}>{badge.text}</span>
-        ) : null}
-
         {imageOverlay}
 
-        {/* Instant feedback chip (visible on all breakpoints) */}
+        {/* Instant feedback chip after a quick add */}
         {status === 'added' ? (
-          <span className="absolute top-3 left-3 micro !text-[9px] bg-black text-white px-2 py-1 inline-flex items-center gap-1 pointer-events-none animate-fade-in">
+          <span className="absolute top-3 left-3 text-[10px] font-medium uppercase tracking-[0.06em] bg-white text-[#333] px-2 py-0.5 inline-flex items-center gap-1 pointer-events-none animate-fade-in">
             <CheckIcon width={10} height={10} /> Added
           </span>
         ) : null}
 
         {showQuickAdd && !allSoldOut ? (
-          <>
-            {/* Desktop: slide-up quick add on hover / focus */}
-            <div
-              className={`hidden md:block absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-sm border-t border-hair transition-transform duration-300 ease-out ${
-                status === 'idle' ? 'translate-y-full group-hover/card:translate-y-0 group-focus-within/card:translate-y-0' : 'translate-y-0'
-              }`}
-            >
-              <QuickAddBar
-                sizes={current.sizes}
-                soldOut={soldOut}
-                onSelect={choose}
-                status={status}
-                activeSize={activeSize}
-                productTitle={current.title}
-              />
-            </div>
-
-            {/* Touch: + toggles a size sheet */}
-            {sheetOpen ? (
-              <div className="md:hidden absolute inset-x-0 bottom-0 z-10 bg-white animate-fade-in border-t border-hair">
-                <QuickAddBar
-                  variant="sheet"
-                  sizes={current.sizes}
-                  soldOut={soldOut}
-                  onSelect={choose}
-                  status={status}
-                  activeSize={activeSize}
-                  productTitle={current.title}
-                  headerAction={
-                    <button type="button" onClick={() => setSheetOpen(false)} aria-label="Close sizes" className="h-7 w-7 flex items-center justify-center">
-                      <CloseIcon width={12} height={12} />
-                    </button>
-                  }
-                />
-              </div>
-            ) : (
-              <button
-                type="button"
-                className="md:hidden absolute bottom-2 right-2 z-10 h-8 w-8 bg-white flex items-center justify-center"
-                aria-label={`Quick add ${current.title}`}
-                aria-expanded={false}
-                onClick={() => setSheetOpen(true)}
-              >
-                <PlusIcon />
-              </button>
-            )}
-          </>
+          /* Desktop only: clean white size strip slides up on hover / focus */
+          <div
+            className={`hidden md:block absolute inset-x-0 bottom-0 bg-white transition-transform duration-300 ease-out ${
+              status === 'idle' ? 'translate-y-full group-hover/card:translate-y-0 group-focus-within/card:translate-y-0' : 'translate-y-0'
+            }`}
+          >
+            <QuickAddBar
+              sizes={current.sizes}
+              soldOut={soldOut}
+              onSelect={choose}
+              status={status}
+              activeSize={activeSize}
+              productTitle={current.title}
+            />
+          </div>
         ) : null}
       </div>
 
-      <div className="pt-3 pb-1">
-        {showSwatches ? (
-          <div className="mb-2.5 h-[14px]">
+      <div className="pt-3 text-[#333]">
+        {tag ? (
+          <span
+            className={`inline-block mb-[6px] border border-[#333] px-2 py-[2px] text-[10px] leading-[12px] font-medium uppercase tracking-[0.05em] ${
+              tag === 'Sale' ? 'text-[#B3261E] border-[#B3261E]' : ''
+            }`}
+          >
+            {tag}
+          </span>
+        ) : null}
+        <Link to={href} className="block hover:underline underline-offset-2 decoration-[#333]/40">
+          <h3 className="font-serif font-normal text-[12px] widescreen:text-[14px] leading-[15px] tracking-[0.05em] line-clamp-2">{current.title}</h3>
+        </Link>
+        <Price
+          eur={current.price}
+          compareAt={current.compareAt}
+          className="block mt-[6px] text-[10px] md:text-[12px] font-light leading-[15px] tracking-[0.05em]"
+        />
+        {showSwatches && product.colors.length > 1 ? (
+          <div className="mt-[10px]">
             <ColorSwatches
               colors={product.colors}
               selectable={(c) => colorMap.has(c.name)}
@@ -221,11 +196,6 @@ export default function EnhancedProductCard({
             />
           </div>
         ) : null}
-        <Link to={href} className="block">
-          <h3 className="font-serif text-[13px] widescreen:text-[14px] leading-snug tracking-[0.02em]">{current.title}</h3>
-          <p className="text-[11px] md:text-[12px] text-muted mt-0.5">{previewColor}</p>
-          <Price eur={current.price} compareAt={current.compareAt} className="block text-[12px] md:text-[13px] mt-1" />
-        </Link>
       </div>
     </article>
   )

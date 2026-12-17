@@ -7,15 +7,18 @@ import { useStore } from '../../context/StoreContext'
 import { categoryLabels, type Product } from '../../data/products'
 import type { Variant } from './pdpData'
 
+/** Kith label type: 12px uppercase 500, tracking .1em, #333. */
+const LABEL = 'text-[12px] leading-[15px] font-medium uppercase tracking-[0.1em] text-[#333]'
+
 export function PdpAccordion({ title, children, defaultOpen = false }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
     <div className="border-b border-hair">
-      <button onClick={() => setOpen(!open)} aria-expanded={open} className="w-full h-14 flex items-center justify-between micro">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className={`w-full h-12 flex items-center justify-between ${LABEL}`}>
         {title}
-        {open ? <MinusIcon /> : <PlusIcon />}
+        {open ? <MinusIcon width={14} height={14} /> : <PlusIcon width={14} height={14} />}
       </button>
-      {open ? <div className="pb-6 text-[13px] leading-relaxed text-neutral-700 animate-fade-in">{children}</div> : null}
+      {open ? <div className="pb-5 text-[12px] leading-[18px] font-light tracking-[0.03em] text-[#333] animate-fade-in">{children}</div> : null}
     </div>
   )
 }
@@ -54,40 +57,37 @@ const BuyBox = forwardRef<HTMLButtonElement, BuyBoxProps>(function BuyBox(
   const lowStock = product.soldOut?.length && available.length ? 'Low stock — some sizes have sold out' : null
 
   return (
-    <div className="md:sticky md:top-[120px] pt-6 md:pt-2 pb-10">
-      <nav aria-label="Breadcrumb" className="text-[11px] text-muted">
-        <Link to="/" className="hover:text-black">Home</Link>
+    <div className="md:sticky md:top-[88px] pt-6 md:pt-0 pb-10 text-[#333]">
+      <nav aria-label="Breadcrumb" className="text-[10px] leading-[15px] uppercase tracking-[0.1em] text-[#757575]">
+        <Link to="/" className="hover:text-[#333]">Home</Link>
         <span className="mx-1.5">/</span>
-        <Link to={`/collections/${collectionSlug}`} className="hover:text-black capitalize">{collectionSlug}</Link>
+        <Link to={`/collections/${collectionSlug}`} className="hover:text-[#333]">{collectionSlug}</Link>
         <span className="mx-1.5">/</span>
-        <Link to={`/collections/${product.category}`} className="hover:text-black">{categoryLabels[product.category]}</Link>
+        <Link to={`/collections/${product.category}`} className="hover:text-[#333]">{categoryLabels[product.category]}</Link>
       </nav>
 
       <div className="flex items-start justify-between gap-4 mt-4">
-        <div className="min-w-0">
-          <p className="micro !text-[10px] text-muted mb-1.5">{brand.name}</p>
-          <h1 className="h1-kith">{product.title}</h1>
-        </div>
+        <h1 className="min-w-0 font-serif font-normal text-[22px] md:text-[24px] leading-[1.333] tracking-[0.05em]">{product.title}</h1>
         <button
           onClick={() => toggleWishlist(product.id)}
           aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
           aria-pressed={saved}
-          className="p-1 -mr-1 mt-5 hover:opacity-60"
+          className="p-1 -mr-1 mt-1 hover:opacity-60"
         >
-          <HeartIcon filled={saved} />
+          <HeartIcon filled={saved} width={16} height={16} />
         </button>
       </div>
-      <Price eur={product.price} compareAt={product.compareAt} className="block text-[15px] mt-2" />
+      <Price eur={product.price} compareAt={product.compareAt} className="block text-[12px] md:text-[14px] font-light tracking-[0.05em] mt-2" />
       {product.compareAt ? (
-        <p className="micro !text-[10px] text-[#B3261E] mt-1">
+        <p className="text-[10px] uppercase tracking-[0.06em] font-medium text-[#B3261E] mt-1">
           Save {Math.round((1 - product.price / product.compareAt) * 100)}%
         </p>
       ) : null}
 
       {/* Color */}
       <div className="mt-7">
-        <p className="micro mb-3">
-          Color: <span className="text-muted">{hoverColor ?? product.color.name}</span>
+        <p className={`${LABEL} mb-3`}>
+          Color: <span className="font-light">{hoverColor ?? product.color.name}</span>
         </p>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
           {variants.map((v) => {
@@ -110,11 +110,11 @@ const BuyBox = forwardRef<HTMLButtonElement, BuyBoxProps>(function BuyBox(
                   onVariantPreview?.(null)
                 }}
                 onClick={() => target && !current && onVariantChange(target)}
-                className={`relative h-10 w-10 p-[3px] border transition-colors ${
-                  current ? 'border-black' : 'border-transparent hover:border-neutral-400'
-                } disabled:opacity-40 disabled:hover:border-transparent`}
+                className={`relative h-8 w-8 p-[3px] rounded-full border transition-colors ${
+                  current ? 'border-[#333]' : 'border-[#D9D9D9] hover:border-[#333]'
+                } disabled:opacity-40 disabled:hover:border-[#D9D9D9]`}
               >
-                <span className="block h-full w-full border border-black/10" style={{ background: v.color.hex }} />
+                <span className="block h-full w-full rounded-full border border-black/10" style={{ background: v.color.hex }} />
                 {!target ? (
                   <span aria-hidden="true" className="absolute inset-0 m-auto h-px w-[130%] -left-[15%] bg-neutral-500 rotate-45" />
                 ) : null}
@@ -127,19 +127,19 @@ const BuyBox = forwardRef<HTMLButtonElement, BuyBoxProps>(function BuyBox(
       {/* Size */}
       <div className="mt-7">
         <div className="flex items-center justify-between mb-3">
-          <p className="micro">
-            Size{size ? <span className="text-muted">: {size}</span> : null}
+          <p className={LABEL}>
+            Size{size ? <span className="font-light">: {size}</span> : null}
           </p>
           {onOpenSizeGuide ? (
-            <button onClick={onOpenSizeGuide} className="micro !text-[10px] text-muted underline underline-offset-4 hover:text-black">
+            <button onClick={onOpenSizeGuide} className="text-[10px] uppercase tracking-[0.1em] font-medium text-[#333] underline underline-offset-4 hover:opacity-60">
               Size Guide
             </button>
           ) : null}
         </div>
         {oneSize ? (
-          <p className="h-11 flex items-center px-4 border border-black micro !text-[11px] w-max">One Size</p>
+          <p className="h-11 flex items-center px-4 border border-[#333] text-[12px] uppercase tracking-[0.06em] w-max">One Size</p>
         ) : (
-          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-4 lg:grid-cols-6 gap-1.5" role="radiogroup" aria-label="Size">
+          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-4 lg:grid-cols-6 gap-[6px]" role="radiogroup" aria-label="Size">
             {product.sizes.map((s) => {
               const out = product.soldOut?.includes(s)
               return (
@@ -150,9 +150,9 @@ const BuyBox = forwardRef<HTMLButtonElement, BuyBoxProps>(function BuyBox(
                   aria-label={out ? `${s} — sold out` : s}
                   disabled={out}
                   onClick={() => onSizeChange(s)}
-                  className={`h-11 micro !text-[11px] border transition-colors ${
-                    size === s ? 'bg-black text-white border-black' : 'border-hair hover:border-black'
-                  } ${out ? 'text-neutral-300 line-through hover:border-hair' : ''}`}
+                  className={`h-11 text-[12px] uppercase tracking-[0.06em] border transition-colors ${
+                    size === s ? 'border-[#333] font-medium' : 'border-[#D9D9D9] font-light hover:border-[#333]'
+                  } ${out ? 'text-[#C4C4C4] line-through hover:!border-[#D9D9D9]' : ''}`}
                 >
                   {s}
                 </button>
@@ -162,26 +162,32 @@ const BuyBox = forwardRef<HTMLButtonElement, BuyBoxProps>(function BuyBox(
         )}
         {fitNote || lowStock ? (
           <div className="mt-3 space-y-1">
-            {fitNote ? <p className="text-[12px] text-muted">{fitNote}</p> : null}
+            {fitNote ? <p className="text-[12px] font-light tracking-[0.03em] text-[#757575]">{fitNote}</p> : null}
             {lowStock ? <p className="text-[12px] text-[#B3261E]">{lowStock}</p> : null}
           </div>
         ) : null}
       </div>
 
-      <button ref={addRef} data-pdp-atc onClick={onAddToCart} disabled={!size} className="btn-black w-full mt-6 !h-14 gap-2">
+      <button
+        ref={addRef}
+        data-pdp-atc
+        onClick={onAddToCart}
+        disabled={!size}
+        className="w-full mt-6 h-12 inline-flex items-center justify-center gap-2 bg-[#333] text-white text-[12px] font-medium uppercase tracking-[0.1em] transition-colors hover:bg-black disabled:bg-[#E5E5E5] disabled:text-[#9B9B9B] disabled:cursor-not-allowed"
+      >
         {added ? <CheckIcon width={16} height={16} /> : null}
         {!size ? 'Select a Size' : added ? 'Added — Add Another' : 'Add to Cart'}
       </button>
 
-      <ul className="mt-4 grid grid-cols-3 border-y border-hair divide-x divide-hair text-center">
+      <ul className="mt-4 grid grid-cols-3 border-y border-hair divide-x divide-hair text-center text-[#757575]">
         {['Free shipping over ' + brand.currency.symbols.EUR + brand.freeShippingThreshold, '30-day returns', 'Authentic OVER IT'].map((t) => (
-          <li key={t} className="micro !text-[9px] text-muted py-3 px-1 leading-snug">
+          <li key={t} className="text-[9px] uppercase tracking-[0.08em] font-medium py-3 px-1 leading-snug">
             {t}
           </li>
         ))}
       </ul>
 
-      <p className="text-[13px] leading-relaxed text-neutral-700 mt-8">{product.description}</p>
+      <p className="text-[12px] leading-[18px] font-light tracking-[0.03em] mt-7">{product.description}</p>
 
       <div className="mt-6 border-t border-hair">
         <PdpAccordion title="Details & Fit" defaultOpen>

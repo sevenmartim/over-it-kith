@@ -131,15 +131,13 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
     setAdded(false)
   }
 
-  const badge = product.compareAt ? 'Sale' : product.tags.includes('new') ? 'New' : undefined
-
   return (
     <div>
       <ProductSeo product={product} currency={currency} price={Math.round(product.price * brand.currency.rates[currency] * 100) / 100} />
-      <div className="md:grid md:grid-cols-[minmax(0,1fr)_400px] lg:grid-cols-[minmax(0,1fr)_460px] md:gap-8 lg:gap-14 mx-auto max-w-[1440px] md:px-10 md:pt-6">
-        <PdpGallery images={gallery} title={product.title} variantKey={product.slug} badge={badge} />
+      <div className="md:grid md:grid-cols-[minmax(0,1fr)_360px] lg:grid-cols-[minmax(0,1fr)_420px] md:gap-8 lg:gap-12 md:px-6 md:pt-6 text-[#333]">
+        <PdpGallery images={gallery} title={product.title} variantKey={product.slug} />
 
-        <div ref={buyBoxRef} className="px-4 md:px-0 scroll-mt-[80px]">
+        <div ref={buyBoxRef} className="px-[18px] md:px-0 scroll-mt-[80px]">
           <BuyBox
             ref={addRef}
             product={product}
@@ -164,9 +162,9 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
       </div>
 
       {!hideRelated && related.length ? (
-        <section className="mx-auto max-w-[1440px] px-4 md:px-10 py-14 md:py-20 border-t border-hair" aria-label="You may also like">
-          <h2 className="micro !text-[13px] font-semibold mb-7">You May Also Like</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-8">
+        <section className="px-[18px] md:px-6 py-12 md:py-16 border-t border-hair text-[#333]" aria-label="You may also like">
+          <h2 className="font-serif font-normal text-[18px] md:text-[22px] leading-[1.333] tracking-[0.05em] mb-6">You May Also Like</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 md:gap-x-[18px] gap-y-8">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

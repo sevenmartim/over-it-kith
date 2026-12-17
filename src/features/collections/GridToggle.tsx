@@ -5,7 +5,7 @@ const Bars = ({ n, ...p }: { n: GridColumns } & SVGProps<SVGSVGElement>) => {
   const gap = 1.5
   const w = (19 - gap * (n - 1)) / n
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={1.4} {...p}>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1} {...p}>
       {Array.from({ length: n }, (_, i) => (
         <rect key={i} x={2.5 + i * (w + gap)} y={3.5} width={w} height={17} />
       ))}
@@ -31,7 +31,7 @@ export default function GridToggle({ value, onChange, options = [2, 3, 4], class
           onClick={() => onChange(n)}
           aria-label={`${n} column grid`}
           aria-pressed={value === n}
-          className={`p-1 transition-opacity ${value === n ? '' : 'opacity-30 hover:opacity-70'}`}
+          className={`p-1 transition-opacity ${value === n ? 'text-[#333]' : 'text-[#333] opacity-30 hover:opacity-70'}`}
         >
           <Bars n={n} />
         </button>

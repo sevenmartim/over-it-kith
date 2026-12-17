@@ -144,7 +144,7 @@ export default function ProductRail({
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${products.length}`}
-                className="snap-start shrink-0 w-[76%] sm:w-[40%] md:w-[calc((100%-2*18px)/3)] lg:w-[calc((100%-4*18px)/5)]"
+                className="snap-start shrink-0 w-[75vw] sm:w-[40%] md:w-[calc((100%-2*18px)/3)] lg:w-[calc((100%-4*18px)/5)]"
               >
                 {renderCard ? (
                   renderCard(p, i)

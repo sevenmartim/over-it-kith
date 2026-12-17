@@ -14,7 +14,8 @@ interface Props {
 
 /**
  * Storefront product tile (Session 20): the Session 05 EnhancedProductCard (hover image swap,
- * colour swatches, quick add with sold-out states) plus the Session 12 wishlist heart.
+ * colour swatches, quick add with sold-out states) plus the Session 12 wishlist heart
+ * (hover-only, top-right, no box — the tile is chrome-free at rest).
  * Quick add opens the bag drawer, Kith-style. Every grid that renders <ProductCard> picks this up.
  */
 export default function ProductCard({ product, priority, className }: Props) {
@@ -33,7 +34,7 @@ export default function ProductCard({ product, priority, className }: Props) {
       priority={priority}
       onAdded={onAdded}
       className={className}
-      imageOverlay={<WishlistButton productId={product.id} variant="overlay" className="absolute top-2 right-2 z-10" />}
+      imageOverlay={<WishlistButton productId={product.id} variant="overlay" className="absolute top-2 right-2 z-10 opacity-0 md:group-hover/card:opacity-100 focus-visible:opacity-100" />}
     />
   )
 }

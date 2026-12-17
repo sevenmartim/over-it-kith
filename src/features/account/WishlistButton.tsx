@@ -7,7 +7,7 @@ export interface WishlistButtonProps {
   productId: string
   /**
    * - `icon`    bare heart (product page title row)
-   * - `overlay` 32px white square for the corner of a product tile
+   * - `overlay` bare 32px hit-area heart for the corner of a product tile (no box)
    * - `full`    full-width outline button with label (PDP under Add to Bag)
    */
   variant?: 'icon' | 'overlay' | 'full'
@@ -45,7 +45,7 @@ export default function WishlistButton({ productId, variant = 'icon', className 
         onClick={onClick}
         aria-pressed={saved}
         aria-label={label}
-        className={`h-8 w-8 bg-white flex items-center justify-center hover:opacity-70 transition-opacity ${className}`}
+        className={`h-8 w-8 flex items-center justify-center text-[#333] hover:opacity-70 transition-opacity ${className}`}
       >
         <HeartIcon filled={saved} width={16} height={16} />
       </button>

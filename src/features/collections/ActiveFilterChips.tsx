@@ -29,14 +29,14 @@ export default function ActiveFilterChips({ filters, facets, onRemove, onClearAl
           key={`${c.k}-${c.v}`}
           onClick={() => onRemove(c.k, c.v)}
           aria-label={`Remove filter ${c.label}`}
-          className="micro !text-[10px] flex items-center gap-2 border border-hair bg-white px-3 h-8 hover:border-black transition-colors"
+          className="text-[10px] font-medium uppercase tracking-[0.06em] text-[#333] flex items-center gap-2 border border-hair bg-white px-2.5 h-7 hover:border-[#333] transition-colors"
         >
-          {c.swatch ? <span className="h-2.5 w-2.5 border border-neutral-300" style={{ background: c.swatch }} /> : null}
+          {c.swatch ? <span className="h-2.5 w-2.5 rounded-full border border-hair" style={{ background: c.swatch }} /> : null}
           {c.label}
           <CloseIcon width={10} height={10} />
         </button>
       ))}
-      <button type="button" onClick={onClearAll} className="micro !text-[10px] underline underline-offset-4 px-2 h-8 hover:text-muted">
+      <button type="button" onClick={onClearAll} className="text-[10px] font-medium uppercase tracking-[0.06em] text-[#333] underline underline-offset-4 px-2 h-7 hover:opacity-60">
         Clear All
       </button>
     </div>
