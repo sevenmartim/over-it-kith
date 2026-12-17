@@ -5,9 +5,10 @@
  * retired: the catalog is now exactly the real OVER IT brand line from src/data/products.ts,
  * photographed in-house (/public/images/overit-brand).
  */
-import { products, type Category, type Product } from '../../data/products'
+import { isListingPrimary, productBySlug, products, type Category, type Product } from '../../data/products'
 
-export const catalog: Product[] = products
+/** Listing catalog: one entry per piece (grouped pilot colourways collapsed to the original). */
+export const catalog: Product[] = products.filter(isListingPrimary)
 
 // ——— Sections / helpers ——————————————————————————————————————————
 export type CatalogSectionId = 'outerwear' | 'knitwear' | 'shirting' | 'hoodies' | 'pants' | 'footwear' | 'accessories'
@@ -28,7 +29,7 @@ export const CATALOG_SECTIONS: CatalogSection[] = [
   { id: 'accessories', label: 'Accessories', category: 'accessories' },
 ]
 
-export const catalogBySlug = (slug: string): Product | undefined => catalog.find((p) => p.slug === slug)
+export const catalogBySlug = (slug: string): Product | undefined => productBySlug(slug)
 
 export const catalogByCategory = (category: Category): Product[] => catalog.filter((p) => p.category === category)
 
@@ -38,7 +39,7 @@ export const catalogBySection = (id: CatalogSectionId): Product[] => {
 }
 
 /** Every image path referenced by the catalog (deduped). */
-export const catalogImages: string[] = Array.from(new Set(catalog.flatMap((p) => p.images)))
+export const catalogImages: string[] = Array.from(new Set(products.flatMap((p) => p.images)))
 
 export { products as allProducts, productBySlug as findAnyProductBySlug } from '../../data/products'
 

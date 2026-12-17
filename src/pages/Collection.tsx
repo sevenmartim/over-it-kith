@@ -5,7 +5,7 @@ import Drawer from '../components/Drawer'
 import { ChevronDown, CloseIcon, FilterIcon, GridFourIcon, GridTwoIcon } from '../components/Icons'
 import { useStore } from '../context/StoreContext'
 import { collectionBySlug, lookbookLooks } from '../data/collections'
-import { categoryLabels, productBySlug, products, type Category, type Product } from '../data/products'
+import { categoryLabels, isListingPrimary, productBySlug, products, type Category, type Product } from '../data/products'
 import NotFound from './NotFound'
 import { assetUrl } from '../utils/assetUrl'
 
@@ -186,7 +186,7 @@ export default function CollectionPage() {
     }
   }, [mobileFilters])
 
-  const base = useMemo(() => (collection ? products.filter(collection.filter) : []), [collection])
+  const base = useMemo(() => (collection ? products.filter((p) => collection.filter(p) && isListingPrimary(p)) : []), [collection])
 
   const visible = useMemo(() => {
     let list = base.filter((p) => {

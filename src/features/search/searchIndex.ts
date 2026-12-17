@@ -3,7 +3,7 @@ import { stores } from '../stores/data'
 import { campaigns } from '../../config/brand'
 import { collections, lookbookLooks, productsIn } from '../../data/collections'
 import { infoPages } from '../../data/pages'
-import { categoryLabels, products, type Product } from '../../data/products'
+import { categoryLabels, isListingPrimary, products, type Product } from '../../data/products'
 import { assetUrl } from '../../utils/assetUrl'
 
 /* ------------------------------------------------------------------ */
@@ -85,7 +85,7 @@ function scoreDoc(doc: Doc, terms: string[]): number {
 /* Indexes (built once at module load)                                */
 /* ------------------------------------------------------------------ */
 
-const productDocs = products.map((p) => ({
+const productDocs = products.filter(isListingPrimary).map((p) => ({
   item: p,
   doc: {
     title: `${p.title} ${p.color.name}`,
@@ -231,7 +231,7 @@ export function search(query: string, limits: SearchLimits = {}): SearchResults 
 /** Autocomplete-style term suggestions drawn from product titles / categories. */
 const suggestionVocabulary = Array.from(
   new Set([
-    ...products.map((p) => p.title),
+    ...products.filter(isListingPrimary).map((p) => p.title),
     ...Object.values(categoryLabels),
     ...collections.filter((c) => !c.editorial).map((c) => c.title),
   ]),

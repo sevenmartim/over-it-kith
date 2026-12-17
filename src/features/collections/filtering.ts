@@ -1,4 +1,4 @@
-import { categoryLabels, type Category, type Product, type ProductColor } from '../../data/products'
+import { categoryLabels, collapseGroups, type Category, type Product, type ProductColor } from '../../data/products'
 
 /* ------------------------------------------------------------------ */
 /* Types & constants                                                   */
@@ -69,8 +69,9 @@ function matches(p: Product, f: CollectionFilters, skip?: FacetKey): boolean {
   return true
 }
 
+/** Filter, then collapse grouped colourways to one card per piece (see data/products#collapseGroups). */
 export function applyFilters(list: Product[], f: CollectionFilters): Product[] {
-  return list.filter((p) => matches(p, f))
+  return collapseGroups(list.filter((p) => matches(p, f)))
 }
 
 export function sortProducts(list: Product[], sort: SortId): Product[] {
@@ -126,13 +127,13 @@ export function computeFacets(base: Product[], f: CollectionFilters, formatPrice
   const categories = Array.from(new Set(base.map((p) => p.category))).map((c) => ({
     value: c,
     label: categoryLabels[c],
-    count: catPool.filter((p) => p.category === c).length,
+    count: collapseGroups(catPool.filter((p) => p.category === c)).length,
   }))
 
   const sizePool = pool('sizes')
   const sizes = Array.from(new Set(base.flatMap((p) => p.sizes)))
     .sort(compareSizes)
-    .map((s) => ({ value: s, label: s, count: sizePool.filter((p) => p.sizes.includes(s)).length }))
+    .map((s) => ({ value: s, label: s, count: collapseGroups(sizePool.filter((p) => p.sizes.includes(s))).length }))
 
   const colorPool = pool('colors')
   const colorMap = new Map<string, ProductColor>()
@@ -141,7 +142,7 @@ export function computeFacets(base: Product[], f: CollectionFilters, formatPrice
     value: c.name,
     label: c.name,
     swatch: c.hex,
-    count: colorPool.filter((p) => p.color.name === c.name).length,
+    count: collapseGroups(colorPool.filter((p) => p.color.name === c.name)).length,
   }))
 
   const pricePool = pool('prices')
@@ -149,14 +150,14 @@ export function computeFacets(base: Product[], f: CollectionFilters, formatPrice
   const prices = PRICE_BANDS.filter((b) => base.some(inBand(b))).map((b) => ({
     value: b.id,
     label: priceBandLabel(b, formatPrice),
-    count: pricePool.filter(inBand(b)).length,
+    count: collapseGroups(pricePool.filter(inBand(b))).length,
   }))
 
   const availPool = pool('availability')
   const availability = AVAILABILITY_OPTIONS.map((a) => ({
     value: a.id,
     label: a.label,
-    count: availPool.filter((p) => (isInStock(p) ? 'in-stock' : 'sold-out') === a.id).length,
+    count: collapseGroups(availPool.filter((p) => (isInStock(p) ? 'in-stock' : 'sold-out') === a.id)).length,
   }))
 
   return { categories, sizes, colors, prices, availability }

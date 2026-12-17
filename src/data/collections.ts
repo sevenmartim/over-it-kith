@@ -1,4 +1,4 @@
-import { products, type Product } from './products'
+import { isListingPrimary, products, type Product } from './products'
 import { assetUrl } from '../utils/assetUrl'
 
 export interface Collection {
@@ -84,9 +84,10 @@ export const collections: Collection[] = [
 
 export const collectionBySlug = (slug: string) => collections.find((c) => c.slug === slug)
 
+/** Listing view of a collection: one entry per piece (grouped pilot colourways collapsed to the original). */
 export const productsIn = (slug: string): Product[] => {
   const c = collectionBySlug(slug)
-  return c ? products.filter(c.filter) : []
+  return c ? products.filter((p) => c.filter(p) && isListingPrimary(p)) : []
 }
 
 export const lookbookLooks = [

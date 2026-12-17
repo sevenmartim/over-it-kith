@@ -10,6 +10,7 @@ import QuickAddBar from './QuickAddBar'
 import { useQuickAdd } from './useQuickAdd'
 import type { AddToCartHandler } from './types'
 import { assetUrl } from '../../utils/assetUrl'
+import { productImageFit } from '../../utils/productImage'
 
 export interface EnhancedProductCardProps {
   product: Product
@@ -123,7 +124,7 @@ export default function EnhancedProductCard({
             alt={`${current.title} — ${current.color.name}`}
             loading={priority ? 'eager' : 'lazy'}
             draggable={false}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out animate-fade-in ${
+            className={`absolute inset-0 h-full w-full ${productImageFit(primary)} transition-opacity duration-500 ease-out animate-fade-in ${
               secondary ? 'md:group-hover/card:opacity-0' : ''
             } ${allSoldOut ? 'opacity-60' : ''}`}
           />

@@ -1,6 +1,6 @@
 // Session 08 — Luxury PDP data helpers. Read-only consumers of src/data/*.
 import { lookbookLooks } from '../../data/collections'
-import { isArchive, productBySlug, products, siblingForColor, type Category, type Product, type ProductColor } from '../../data/products'
+import { isArchive, isListingPrimary, productBySlug, products, siblingForColor, type Category, type Product, type ProductColor } from '../../data/products'
 import { assetUrl } from '../../utils/assetUrl'
 
 /* ───────────────────────── Gallery ───────────────────────── */
@@ -47,6 +47,8 @@ export function galleryFor(product: Product): GalleryImage[] {
     alt: `${product.title} in ${product.color.name} — view ${i + 1}`,
     kind: src.includes('/editorial/') ? 'editorial' : 'product',
   }))
+  // Pilot pieces carry their own packshot + model shots; no unrelated campaign frames.
+  if (product.group) return shots
   const look = lookFor(product)
   const isDupe = (src: string) => product.images.includes(src)
   const candidates: string[] = []
@@ -272,13 +274,13 @@ export function completeTheLook(product: Product, count = 3): { image: string; t
   const h = hash(product.slug)
   for (const cat of COMPLEMENTS[product.category]) {
     if (picked.length >= count) break
-    const pool = products.filter((p) => p.category === cat && sameShelf(p) && genderOk(p) && p.id !== product.id && !picked.includes(p))
+    const pool = products.filter((p) => isListingPrimary(p) && p.category === cat && sameShelf(p) && genderOk(p) && p.id !== product.id && !picked.includes(p))
     if (pool.length) take(pool[h % pool.length])
   }
   // Top-up if a gender filter left gaps
   for (const p of products) {
     if (picked.length >= count) break
-    if (p.category !== product.category && sameShelf(p) && genderOk(p)) take(p)
+    if (isListingPrimary(p) && p.category !== product.category && sameShelf(p) && genderOk(p)) take(p)
   }
   const pool = editorialPoolFor(product)
   const image = look?.image ?? pool[(h >>> 2) % pool.length]
@@ -289,6 +291,8 @@ export function relatedFor(product: Product, count = 4): Product[] {
   // Current products never recommend archive pieces (no prominence); archive PDPs may.
   const pool = isArchive(product) ? products : products.filter((p) => !isArchive(p))
   return pool
+    // One card per piece, and never the current piece's own colourways (those live in the swatches).
+    .filter((p) => isListingPrimary(p) && !(product.group && p.group === product.group))
     .filter((p) => p.id !== product.id && (p.category === product.category || p.tags.some((t) => product.tags.includes(t))))
     .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
     .slice(0, count)

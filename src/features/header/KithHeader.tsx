@@ -49,9 +49,10 @@ const OPEN_DELAY = 90
 const CLOSE_DELAY = 160
 
 /**
- * Kith-style fixed single-row header (64px): left primary nav with
- * desktop mega-menus, centred box logo, search/account/bag on the right,
- * and a slide-out drawer on < lg.
+ * Kith-style fixed single-row header (64px), grid 1fr auto 1fr so the eye logo stays truly
+ * centred. Desktop: the primary nav is split symmetrically — first half in the left column,
+ * second half in the right column followed by the store/account/search/bag icons. Every item
+ * (either side) drives the same full-width mega-menu. Below lg: hamburger + slide-out drawer.
  */
 export default function KithHeader({
   items = defaultHeaderNav,
@@ -130,6 +131,39 @@ export default function KithHeader({
   const bagLabel = `Bag, ${cartCount} item${cartCount === 1 ? '' : 's'}`
   const menuId = 'kith-header-megamenu'
 
+  // Desktop: split the primary nav symmetrically around the centred logo (7 items → 4 left, 3 right).
+  const splitAt = Math.ceil(items.length / 2)
+  const leftItems = items.slice(0, splitAt)
+  const rightItems = items.slice(splitAt)
+
+  const renderNavList = (list: HeaderNavItem[]) => (
+    <ul className="flex items-center gap-[14px] xl:gap-[26px] min-[1440px]:gap-[32px] min-[1600px]:gap-[42px] h-full">
+      {list.map((item) => {
+        const isOpen = activeLabel === item.label
+        return (
+          <li key={item.label} className="h-full flex items-center" onMouseEnter={() => openMenu(item.label)}>
+            <NavLink
+              to={item.to}
+              onClick={closeMenu}
+              onFocus={() => openMenu(item.label, true)}
+              aria-expanded={isOpen}
+              aria-controls={menuId}
+              className={({ isActive }) =>
+                `group/nav nav-label max-xl:text-[11px] max-xl:tracking-[0.06em] xl:max-[1439px]:tracking-[0.14em] min-[1440px]:max-[1599px]:tracking-[0.18em] leading-[15px] h-full flex items-center whitespace-nowrap transition-opacity ${isOpen || isActive ? 'opacity-100' : 'hover:opacity-60'}`
+              }
+            >
+              {({ isActive }) => (
+                <span className={`relative after:absolute after:left-0 after:right-0 after:-bottom-[5px] after:h-px after:bg-current after:transition-opacity ${isActive ? 'after:opacity-100' : 'after:opacity-0'}`}>
+                  {item.label}
+                </span>
+              )}
+            </NavLink>
+          </li>
+        )
+      })}
+    </ul>
+  )
+
   return (
     <header className={`fixed top-0 inset-x-0 z-50 ${className}`}>
       {showUtilityBar ? (
@@ -152,27 +186,7 @@ export default function KithHeader({
               <HamburgerLineIcon />
             </button>
             <nav aria-label="Primary" className="hidden lg:block h-full min-w-0 whitespace-nowrap">
-              <ul className="flex items-center gap-[42px] max-xl:gap-[10px] xl:max-[1439px]:gap-[20px] min-[1440px]:max-[1599px]:gap-[24px] h-full">
-                {items.map((item) => {
-                  const isOpen = activeLabel === item.label
-                  return (
-                    <li key={item.label} className="h-full flex items-center" onMouseEnter={() => openMenu(item.label)}>
-                      <NavLink
-                        to={item.to}
-                        onClick={closeMenu}
-                        onFocus={() => openMenu(item.label, true)}
-                        aria-expanded={isOpen}
-                        aria-controls={menuId}
-                        className={({ isActive }) =>
-                          `nav-label max-xl:text-[11px] max-xl:tracking-[0.04em] xl:max-[1439px]:tracking-[0.12em] min-[1440px]:max-[1599px]:tracking-[0.15em] leading-[15px] h-full flex items-center whitespace-nowrap transition-opacity ${isOpen || isActive ? 'opacity-100' : 'hover:opacity-60'}`
-                        }
-                      >
-                        {item.label}
-                      </NavLink>
-                    </li>
-                  )
-                })}
-              </ul>
+              {renderNavList(leftItems)}
             </nav>
           </div>
 
@@ -181,25 +195,32 @@ export default function KithHeader({
             {logo ?? <BoxLogo tone={solid ? 'dark' : 'light'} height={30} />}
           </Link>
 
-          {/* Right utilities — thin line icons, gap 24px */}
-          <div className="flex items-center justify-end gap-1 lg:gap-6" onFocus={closeMenu}>
-            <Link to="/stores" className="hidden lg:flex hover:opacity-60" aria-label="Stores">
-              <StorePinIcon />
-            </Link>
-            <button className="flex items-center justify-center hover:opacity-60" aria-label="Account" onClick={onOpenAccount}>
-              <AccountLineIcon className="h-6 w-6 lg:h-5 lg:w-5" />
-            </button>
-            <button className="hidden lg:flex hover:opacity-60" aria-label="Search" onClick={onOpenSearch}>
-              <SearchLineIcon />
-            </button>
-            <button className="relative flex items-center justify-center hover:opacity-60" aria-label={bagLabel} onClick={onOpenCart}>
-              <span className="relative flex">
-                <BagLineIcon className="h-6 w-6 lg:h-5 lg:w-5" />
-                <span aria-hidden className="absolute inset-x-0 bottom-[3px] text-center text-[8px] leading-[10px] font-medium tracking-normal">
-                  {cartCount}
+          {/* Right: secondary nav (desktop) mirroring the left column, then the utility icons (gap 24px) */}
+          <div className="flex items-center justify-end min-w-0 h-full">
+            {rightItems.length ? (
+              <nav aria-label="Secondary" className="hidden lg:block h-full min-w-0 whitespace-nowrap mr-8 xl:mr-12 min-[1440px]:mr-14">
+                {renderNavList(rightItems)}
+              </nav>
+            ) : null}
+            <div className="flex items-center justify-end gap-1 lg:gap-6" onFocus={closeMenu}>
+              <Link to="/stores" className="hidden lg:flex hover:opacity-60" aria-label="Stores">
+                <StorePinIcon />
+              </Link>
+              <button className="flex items-center justify-center hover:opacity-60" aria-label="Account" onClick={onOpenAccount}>
+                <AccountLineIcon className="h-6 w-6 lg:h-5 lg:w-5" />
+              </button>
+              <button className="hidden lg:flex hover:opacity-60" aria-label="Search" onClick={onOpenSearch}>
+                <SearchLineIcon />
+              </button>
+              <button className="relative flex items-center justify-center hover:opacity-60" aria-label={bagLabel} onClick={onOpenCart}>
+                <span className="relative flex">
+                  <BagLineIcon className="h-6 w-6 lg:h-5 lg:w-5" />
+                  <span aria-hidden className="absolute inset-x-0 bottom-[3px] text-center text-[8px] leading-[10px] font-medium tracking-normal">
+                    {cartCount}
+                  </span>
                 </span>
-              </span>
-            </button>
+              </button>
+            </div>
           </div>
         </div>
 

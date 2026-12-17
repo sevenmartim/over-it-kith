@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { GalleryImage } from './pdpData'
 import ZoomLightbox from './ZoomLightbox'
 import { assetUrl } from '../../utils/assetUrl'
+import { productImageFit } from '../../utils/productImage'
 
 export interface PdpGalleryProps {
   images: GalleryImage[]
@@ -90,7 +91,7 @@ export default function PdpGallery({ images, title, variantKey }: PdpGalleryProp
                     i === active ? 'border-[#333]' : 'border-transparent hover:border-[#D9D9D9]'
                   }`}
                 >
-                  <img src={assetUrl(img.src)} alt="" className="h-full w-full object-cover" loading="lazy" />
+                  <img src={assetUrl(img.src)} alt="" className={`h-full w-full ${productImageFit(img.src)}`} loading="lazy" />
                 </button>
               </li>
             ))}
@@ -112,7 +113,7 @@ export default function PdpGallery({ images, title, variantKey }: PdpGalleryProp
                 src={assetUrl(img.src)}
                 alt={img.alt}
                 loading={i < 2 ? 'eager' : 'lazy'}
-                className="h-full w-full object-cover"
+                className={`h-full w-full ${productImageFit(img.src)}`}
               />
             </button>
           ))}
@@ -134,7 +135,7 @@ export default function PdpGallery({ images, title, variantKey }: PdpGalleryProp
               aria-label={`Open zoom view of image ${i + 1}`}
               className="snap-center shrink-0 w-full aspect-square bg-white"
             >
-              <img src={assetUrl(img.src)} alt={img.alt} className="h-full w-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
+              <img src={assetUrl(img.src)} alt={img.alt} className={`h-full w-full ${productImageFit(img.src)}`} loading={i === 0 ? 'eager' : 'lazy'} />
             </button>
           ))}
         </div>
