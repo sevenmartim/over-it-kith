@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { brand, type Currency } from '../config/brand'
 import { products, type Product } from '../data/products'
+import { useWishlist, wishlistStore } from '../features/account/wishlist'
+import { FOOTER_CURRENCY_KEY, isFooterCurrency } from '../features/footer/currency'
 
 export interface CartLine {
   key: string
@@ -37,7 +39,8 @@ const StoreContext = createContext<StoreState | null>(null)
 
 const CART_KEY = 'overit.cart.v1'
 const CURRENCY_KEY = 'overit.currency.v1'
-const WISHLIST_KEY = 'overit.wishlist.v1'
+/** Same custom event the footer module's useCurrency() listens to. */
+const CURRENCY_EVENT = 'overit:currency-change'
 
 function readJSON<T>(key: string, fallback: T): T {
   try {
@@ -51,17 +54,54 @@ function readJSON<T>(key: string, fallback: T): T {
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrencyState] = useState<Currency>(() => {
     const c = readJSON<string>(CURRENCY_KEY, brand.currency.default)
-    return c === 'USD' || c === 'EUR' ? c : brand.currency.default
+    return isFooterCurrency(c) ? c : brand.currency.default
   })
   const [cart, setCart] = useState<CartLine[]>(() =>
     readJSON<CartLine[]>(CART_KEY, []).filter((l) => products.some((p) => p.id === l.productId)),
   )
-  const [wishlist, setWishlist] = useState<string[]>(() => readJSON<string[]>(WISHLIST_KEY, []))
+  // Wishlist: delegated to the account module's shared external store (same localStorage key).
+  const { ids: wishlist } = useWishlist()
   const [overlay, setOverlay] = useState<Overlay>(null)
 
   useEffect(() => localStorage.setItem(CART_KEY, JSON.stringify(cart)), [cart])
-  useEffect(() => localStorage.setItem(CURRENCY_KEY, JSON.stringify(currency)), [currency])
-  useEffect(() => localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist)), [wishlist])
+  // Currency: StoreContext is the single source of truth. It is mirrored to the footer
+  // module's key/event so any uncontrolled useCurrency() consumer stays in sync, and it
+  // follows changes made in other tabs.
+  useEffect(() => {
+    try {
+      localStorage.setItem(CURRENCY_KEY, JSON.stringify(currency))
+      localStorage.setItem(FOOTER_CURRENCY_KEY, JSON.stringify(currency))
+    } catch {
+      /* storage unavailable */
+    }
+    window.dispatchEvent(new CustomEvent(CURRENCY_EVENT, { detail: currency }))
+  }, [currency])
+  useEffect(() => {
+    const onLocal = (e: Event) => {
+      const next = (e as CustomEvent<unknown>).detail
+      if (isFooterCurrency(next)) setCurrencyState(next)
+    }
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === CURRENCY_KEY || e.key === FOOTER_CURRENCY_KEY) {
+        const next = readJSON<string>(e.key, '')
+        if (isFooterCurrency(next)) setCurrencyState(next)
+      }
+    }
+    window.addEventListener(CURRENCY_EVENT, onLocal)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      window.removeEventListener(CURRENCY_EVENT, onLocal)
+      window.removeEventListener('storage', onStorage)
+    }
+  }, [])
+  // Cart persistence also follows other tabs
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === CART_KEY) setCart(readJSON<CartLine[]>(CART_KEY, []).filter((l) => products.some((p) => p.id === l.productId)))
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
 
   // Body scroll lock + Escape for any open overlay
   useEffect(() => {
@@ -133,7 +173,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     openOverlay: setOverlay,
     closeOverlay: () => setOverlay(null),
     wishlist,
-    toggleWishlist: (id) => setWishlist((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])),
+    toggleWishlist: (id) => wishlistStore.toggle(id),
   }
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

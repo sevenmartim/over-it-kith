@@ -1,6 +1,6 @@
 // Central brand configuration — edit this file to re-skin the storefront.
 
-export type Currency = 'EUR' | 'USD'
+export type Currency = 'EUR' | 'USD' | 'GBP'
 
 export interface NavLink {
   label: string
@@ -45,10 +45,10 @@ export const brand = {
 
   currency: {
     default: 'EUR' as Currency,
-    // USD = EUR * rate
-    rates: { EUR: 1, USD: 1.08 } as Record<Currency, number>,
-    symbols: { EUR: '€', USD: '$' } as Record<Currency, string>,
-    locales: { EUR: 'en-IE', USD: 'en-US' } as Record<Currency, string>,
+    // <currency> = EUR * rate (kept in sync with src/features/footer/currency.ts)
+    rates: { EUR: 1, USD: 1.08, GBP: 0.85 } as Record<Currency, number>,
+    symbols: { EUR: '€', USD: '$', GBP: '£' } as Record<Currency, string>,
+    locales: { EUR: 'en-IE', USD: 'en-US', GBP: 'en-GB' } as Record<Currency, string>,
   },
 
   freeShippingThreshold: 150, // in EUR base
@@ -73,7 +73,7 @@ export const campaigns: Campaign[] = [
     mobileImage: '/images/hero/winter-2026-mobile.jpg',
     ctas: [
       { label: 'Shop Now', to: '/collections/winter-2026' },
-      { label: 'Explore Lookbook', to: '/collections/lookbook' },
+      { label: 'Explore Lookbook', to: '/lookbook' },
     ],
   },
   {
@@ -123,6 +123,7 @@ export const navigation: NavItem[] = [
           { label: 'Winter 2026', to: '/collections/winter-2026' },
           { label: 'Atelier Essentials', to: '/collections/atelier-essentials' },
           { label: 'Technical Outerwear', to: '/collections/technical-outerwear' },
+          { label: 'Release Calendar', to: '/releases' },
         ],
       },
       {
@@ -130,7 +131,9 @@ export const navigation: NavItem[] = [
         links: [
           { label: 'Best Sellers', to: '/collections/best-sellers' },
           { label: 'Womens Winter 2026', to: '/collections/womens-winter-2026' },
-          { label: 'Lookbook', to: '/collections/lookbook' },
+          { label: 'Lookbook', to: '/lookbook' },
+          { label: 'The Catalog', to: '/catalog' },
+          { label: 'Sale', to: '/collections/sale' },
           { label: 'Shop All', to: '/collections/all' },
         ],
       },
@@ -238,14 +241,23 @@ export const navigation: NavItem[] = [
   },
   {
     label: 'Lookbook',
-    to: '/collections/lookbook',
+    to: '/lookbook',
     columns: [
       {
         title: 'Editorial',
         links: [
-          { label: 'Winter 2026 Lookbook', to: '/collections/lookbook' },
+          { label: 'Winter 2026 Lookbook', to: '/lookbook' },
+          { label: 'Journal', to: '/journal' },
+          { label: 'Release Calendar', to: '/releases' },
           { label: 'Womens Winter 2026', to: '/collections/womens-winter-2026' },
-          { label: 'Atelier Essentials', to: '/collections/atelier-essentials' },
+        ],
+      },
+      {
+        title: 'Visit',
+        links: [
+          { label: 'Stores', to: '/stores' },
+          { label: 'Café OVER IT', to: '/hospitality' },
+          { label: 'About OVER IT', to: '/pages/about' },
         ],
       },
     ],
@@ -253,7 +265,7 @@ export const navigation: NavItem[] = [
       image: '/images/editorial/ed-01.jpg',
       title: 'The Lookbook',
       cta: 'View',
-      to: '/collections/lookbook',
+      to: '/lookbook',
     },
   },
 ]
@@ -270,7 +282,9 @@ export const footer = {
       links: [
         { label: 'Shop All', to: '/collections/all' },
         { label: 'New Arrivals', to: '/collections/new' },
-        { label: 'Lookbook', to: '/collections/lookbook' },
+        { label: 'Lookbook', to: '/lookbook' },
+        { label: 'Journal', to: '/journal' },
+        { label: 'Stores', to: '/stores' },
         { label: 'About', to: '/pages/about' },
         { label: 'Careers', to: '/pages/careers' },
         { label: 'Contact', to: '/pages/contact' },
@@ -279,8 +293,7 @@ export const footer = {
     {
       title: 'Policies',
       links: [
-        { label: 'Shipping', to: '/pages/shipping' },
-        { label: 'Returns & Exchanges', to: '/pages/returns' },
+        { label: 'Shipping & Returns', to: '/pages/shipping-returns' },
         { label: 'FAQ', to: '/pages/faq' },
         { label: 'Privacy Policy', to: '/pages/privacy' },
         { label: 'Terms of Service', to: '/pages/terms' },

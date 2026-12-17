@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ProductCard from '../../components/ProductCard'
 import Drawer from '../../components/Drawer'
@@ -8,6 +8,8 @@ import { collectionBySlug } from '../../data/collections'
 import { products as allProducts, type Product } from '../../data/products'
 import LegacyCollectionPage from '../../pages/Collection'
 import NotFound from '../../pages/NotFound'
+import { CollectionSeo, Seo, useAnnounce } from '../a11y'
+import EditorialHero from '../hero/EditorialHero'
 import ActiveFilterChips from './ActiveFilterChips'
 import FilterPanel from './FilterPanel'
 import GridToggle from './GridToggle'
@@ -90,6 +92,14 @@ export default function AdvancedCollectionPage({
   const resultKey = `${slug}|${JSON.stringify(filters)}|${sort}`
   useEffect(() => setShown(pageSize), [resultKey, pageSize])
 
+  // Announce the result count after filtering / sorting (not on first render).
+  const announce = useAnnounce()
+  const firstKey = useRef(resultKey)
+  useEffect(() => {
+    if (firstKey.current === resultKey) return
+    announce(`${results.length} ${results.length === 1 ? 'product' : 'products'}`)
+  }, [resultKey, results.length, announce])
+
   if (!collection && !productsProp) return <NotFound />
   if (collection?.editorial && delegateEditorial && !productsProp) return <LegacyCollectionPage />
 
@@ -123,18 +133,18 @@ export default function AdvancedCollectionPage({
 
   return (
     <div>
+      {collection && !productsProp ? <CollectionSeo collection={collection} products={results} /> : <Seo title={heading} description={blurb} />}
       {hero ? (
-        <section className="relative h-[42vh] min-h-[300px] bg-neutral-900 text-white overflow-hidden">
-          <picture>
-            {heroMobile ? <source media="(max-width: 767px)" srcSet={heroMobile} /> : null}
-            <img src={hero} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-black/5" />
-          <div className="absolute bottom-0 inset-x-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10">
-            <h1 className="text-[28px] md:text-[44px] font-semibold leading-tight">{heading}</h1>
-            {blurb ? <p className="mt-2 max-w-[560px] text-[13px] md:text-[14px] text-white/85">{blurb}</p> : null}
-          </div>
-        </section>
+        <EditorialHero
+          image={hero}
+          mobileImage={heroMobile}
+          title={heading}
+          description={blurb}
+          height="short"
+          headingLevel="h1"
+          titleSize="md"
+          priority
+        />
       ) : null}
 
       <div className="mx-auto max-w-[1440px] px-4 md:px-10">
@@ -148,7 +158,7 @@ export default function AdvancedCollectionPage({
 
         {!hero ? (
           <header className="pt-6 pb-2 text-center md:text-left">
-            <h1 className="text-[26px] md:text-[34px] font-semibold tracking-[-0.01em]">{heading}</h1>
+            <h1 className="h1-kith">{heading}</h1>
             {blurb ? <p className="mt-2 text-[13px] text-muted max-w-[560px] mx-auto md:mx-0">{blurb}</p> : null}
           </header>
         ) : null}

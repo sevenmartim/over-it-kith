@@ -291,7 +291,7 @@ export function completeTheLook(product: Product, count = 3): { image: string; t
     if (p.category !== product.category && genderOk(p)) take(p)
   }
   const pool = editorialPoolFor(product)
-  const image = look?.image ?? pool[(h >> 2) % pool.length]
+  const image = look?.image ?? pool[(h >>> 2) % pool.length]
   return { image, title: look?.title ?? 'The Look', items: picked.slice(0, count) }
 }
 

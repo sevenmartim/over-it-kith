@@ -66,7 +66,7 @@ const BuyBox = forwardRef<HTMLButtonElement, BuyBoxProps>(function BuyBox(
       <div className="flex items-start justify-between gap-4 mt-4">
         <div className="min-w-0">
           <p className="micro !text-[10px] text-muted mb-1.5">{brand.name}</p>
-          <h1 className="text-[20px] md:text-[24px] font-semibold leading-tight tracking-[-0.01em]">{product.title}</h1>
+          <h1 className="h1-kith">{product.title}</h1>
         </div>
         <button
           onClick={() => toggleWishlist(product.id)}
@@ -168,7 +168,7 @@ const BuyBox = forwardRef<HTMLButtonElement, BuyBoxProps>(function BuyBox(
         ) : null}
       </div>
 
-      <button ref={addRef} onClick={onAddToCart} disabled={!size} className="btn-black w-full mt-6 !h-14 gap-2">
+      <button ref={addRef} data-pdp-atc onClick={onAddToCart} disabled={!size} className="btn-black w-full mt-6 !h-14 gap-2">
         {added ? <CheckIcon width={16} height={16} /> : null}
         {!size ? 'Select a Size' : added ? 'Added — Add Another' : 'Add to Cart'}
       </button>

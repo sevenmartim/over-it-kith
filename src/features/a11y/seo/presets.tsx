@@ -12,7 +12,7 @@ export function HomeSeo() {
 }
 
 /** Product page: Product + BreadcrumbList JSON-LD, og:type=product, product image as og:image. */
-export function ProductSeo({ product, currency = 'EUR', price }: { product: Product; currency?: 'EUR' | 'USD'; price?: number }) {
+export function ProductSeo({ product, currency = 'EUR', price }: { product: Product; currency?: 'EUR' | 'USD' | 'GBP'; price?: number }) {
   const amount = price ?? product.price
   return (
     <Seo

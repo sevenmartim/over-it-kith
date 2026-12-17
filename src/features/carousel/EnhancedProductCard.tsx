@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { Product, ProductColor } from '../../data/products'
 import { resolveColorProduct } from './resolveColor'
@@ -33,6 +33,8 @@ export interface EnhancedProductCardProps {
   showQuickAdd?: boolean
   /** Duration of the "Added" feedback state in ms. Default 1800. */
   feedbackMs?: number
+  /** Extra controls rendered over the image (e.g. a wishlist heart, top-right). */
+  imageOverlay?: ReactNode
   className?: string
 }
 
@@ -52,6 +54,7 @@ export default function EnhancedProductCard({
   showSwatches = true,
   showQuickAdd = true,
   feedbackMs = 1800,
+  imageOverlay,
   className = '',
 }: EnhancedProductCardProps) {
   const { addToCart } = useStore()
@@ -142,13 +145,15 @@ export default function EnhancedProductCard({
           ) : null}
         </Link>
 
-        {badge ? (
+        {badge && status !== 'added' ? (
           <span className={`absolute top-3 left-3 micro !text-[9px] bg-white px-2 py-1 pointer-events-none ${badge.cls}`}>{badge.text}</span>
         ) : null}
 
+        {imageOverlay}
+
         {/* Instant feedback chip (visible on all breakpoints) */}
         {status === 'added' ? (
-          <span className="absolute top-3 right-3 micro !text-[9px] bg-black text-white px-2 py-1 inline-flex items-center gap-1 pointer-events-none animate-fade-in">
+          <span className="absolute top-3 left-3 micro !text-[9px] bg-black text-white px-2 py-1 inline-flex items-center gap-1 pointer-events-none animate-fade-in">
             <CheckIcon width={10} height={10} /> Added
           </span>
         ) : null}
@@ -217,7 +222,7 @@ export default function EnhancedProductCard({
           </div>
         ) : null}
         <Link to={href} className="block">
-          <h3 className="text-[12px] md:text-[13px] leading-snug font-medium">{current.title}</h3>
+          <h3 className="font-serif text-[13px] widescreen:text-[14px] leading-snug tracking-[0.02em]">{current.title}</h3>
           <p className="text-[11px] md:text-[12px] text-muted mt-0.5">{previewColor}</p>
           <Price eur={current.price} compareAt={current.compareAt} className="block text-[12px] md:text-[13px] mt-1" />
         </Link>

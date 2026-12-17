@@ -69,14 +69,23 @@ export function lazyWithPreload<T extends AnyComponent>(
 }
 
 /**
- * Lazy versions of the existing storefront pages. Session 20 can use these in App.tsx
- * in place of the static imports, wrapped in <Suspense fallback={<RouteFallback />}>.
+ * Route-level code splitting for every storefront page (wired in src/App.tsx by Session 20).
+ * Each page imports its module file directly (not a barrel) so Vite can split it into its own chunk.
  */
 export const LazyHome = lazyWithPreload(() => import('../../pages/Home'))
-export const LazyCollection = lazyWithPreload(() => import('../../pages/Collection'))
-export const LazyProduct = lazyWithPreload(() => import('../../pages/Product'))
-export const LazyInfoPage = lazyWithPreload(() => import('../../pages/InfoPage'))
+export const LazyCollection = lazyWithPreload(() => import('../collections/AdvancedCollectionPage'))
+export const LazyProduct = lazyWithPreload(() => import('../pdp/LuxuryProductPage'))
+export const LazyInfoPage = lazyWithPreload(() => import('../footer/InfoPage'))
 export const LazyNotFound = lazyWithPreload(() => import('../../pages/NotFound'))
+export const LazyCatalog = lazyWithPreload(() => import('../catalog/CatalogPage'))
+export const LazyLookbook = lazyWithPreload(() => import('../lookbook/LookbookPage'))
+export const LazyJournal = lazyWithPreload(() => import('../lookbook/JournalPage'))
+export const LazyJournalArticle = lazyWithPreload(() => import('../lookbook/JournalArticlePage'))
+export const LazyAccount = lazyWithPreload(() => import('../account/AccountPage'))
+export const LazyStores = lazyWithPreload(() => import('../stores/StoresPage'))
+export const LazyStoreDetail = lazyWithPreload(() => import('../stores/StoreDetailPage'))
+export const LazyHospitality = lazyWithPreload(() => import('../stores/HospitalityPage'))
+export const LazyReleases = lazyWithPreload(() => import('../releases/ReleasesPage'))
 
 export interface RoutePreloadEntry {
   /** Matches a pathname (leading slash). */
@@ -90,6 +99,15 @@ const routeTable: RoutePreloadEntry[] = [
   { test: (p) => p.startsWith('/collections'), preload: LazyCollection.preload },
   { test: (p) => p.startsWith('/products/'), preload: LazyProduct.preload },
   { test: (p) => p.startsWith('/pages/'), preload: LazyInfoPage.preload },
+  { test: (p) => p.startsWith('/catalog'), preload: LazyCatalog.preload },
+  { test: (p) => p === '/lookbook', preload: LazyLookbook.preload },
+  { test: (p) => p === '/journal', preload: LazyJournal.preload },
+  { test: (p) => p.startsWith('/journal/'), preload: LazyJournalArticle.preload },
+  { test: (p) => p.startsWith('/account'), preload: LazyAccount.preload },
+  { test: (p) => p === '/stores', preload: LazyStores.preload },
+  { test: (p) => p.startsWith('/stores/'), preload: LazyStoreDetail.preload },
+  { test: (p) => p.startsWith('/hospitality'), preload: LazyHospitality.preload },
+  { test: (p) => p.startsWith('/releases'), preload: LazyReleases.preload },
 ]
 
 /** Register a preloader for a new route (e.g. a feature page added by another session). Added entries take priority. */

@@ -6,6 +6,8 @@ export interface RouteAnnouncerProps {
   mainId?: string
   /** Move focus to <main> on route change (default true). Skipped for hash-only changes. */
   focusMain?: boolean
+  /** What counts as a new page. Defaults to the pathname (e.g. pass a key that ignores PDP colourway swaps). */
+  routeKey?: string
 }
 
 /**
@@ -14,8 +16,9 @@ export interface RouteAnnouncerProps {
  * to <main>, so keyboard and screen reader users start at the new content.
  * Must render inside <BrowserRouter>.
  */
-export default function RouteAnnouncer({ mainId = 'main', focusMain = true }: RouteAnnouncerProps) {
-  const { pathname } = useLocation()
+export default function RouteAnnouncer({ mainId = 'main', focusMain = true, routeKey }: RouteAnnouncerProps) {
+  const { pathname: currentPath } = useLocation()
+  const pathname = routeKey ?? currentPath
   const [message, setMessage] = useState('')
   const first = useRef(true)
 

@@ -1,3 +1,5 @@
+import { journalArticles } from '../lookbook/data'
+import { stores } from '../stores/data'
 import { campaigns } from '../../config/brand'
 import { collections, lookbookLooks, productsIn } from '../../data/collections'
 import { infoPages } from '../../data/pages'
@@ -19,7 +21,7 @@ export interface CollectionHit {
 
 export interface EditorialHit {
   id: string
-  kind: 'Campaign' | 'Lookbook' | 'Guide'
+  kind: 'Campaign' | 'Lookbook' | 'Journal' | 'Releases' | 'Stores' | 'Guide'
   title: string
   excerpt: string
   href: string
@@ -132,7 +134,7 @@ const editorialEntries: EditorialHit[] = [
       kind: 'Lookbook' as const,
       title: c.title,
       excerpt: c.description ?? '',
-      href: `/collections/${c.slug}`,
+      href: c.slug === 'lookbook' ? '/lookbook' : `/collections/${c.slug}`,
       image: c.heroImage,
     })),
   ...lookbookLooks.map((l) => {
@@ -145,10 +147,41 @@ const editorialEntries: EditorialHit[] = [
       kind: 'Lookbook' as const,
       title: `Winter 2026 Lookbook — ${l.title}`,
       excerpt: names,
-      href: '/collections/lookbook',
+      href: '/lookbook',
       image: l.image,
     }
   }),
+  ...journalArticles.map((a) => ({
+    id: `journal-${a.slug}`,
+    kind: 'Journal' as const,
+    title: a.title,
+    excerpt: a.dek,
+    href: `/journal/${a.slug}`,
+    image: a.cover,
+  })),
+  {
+    id: 'releases',
+    kind: 'Releases' as const,
+    title: 'Release Calendar — Upcoming Drops',
+    excerpt: 'Countdowns, drop dates and Notify Me alerts for every upcoming OVER IT release. Archive of past drops.',
+    href: '/releases',
+    image: '/images/editorial/ed-16.jpg',
+  },
+  ...stores.map((st) => ({
+    id: `store-${st.slug}`,
+    kind: 'Stores' as const,
+    title: st.name,
+    excerpt: `${st.neighborhood}, ${st.city} — ${st.address.join(', ')}. Store locations, opening hours and directions.`,
+    href: `/stores/${st.slug}`,
+    image: st.image,
+  })),
+  {
+    id: 'hospitality',
+    kind: 'Stores' as const,
+    title: 'Café OVER IT',
+    excerpt: 'Coffee, pastries and the hospitality programme at our flagship stores.',
+    href: '/hospitality',
+  },
   ...Object.entries(infoPages).map(([slug, page]) => ({
     id: `page-${slug}`,
     kind: 'Guide' as const,

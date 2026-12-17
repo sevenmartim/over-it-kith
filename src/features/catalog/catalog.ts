@@ -12,7 +12,7 @@
  * Image paths are written as full literals on purpose so both the global
  * scripts/verify-images.mjs and the catalog verifier can statically find them.
  */
-import { products as baseProducts, type Category, type Gender, type Product, type ProductColor } from '../../data/products'
+import type { Category, Gender, Product, ProductColor } from '../../data/products'
 
 // ——— Photography (Unsplash, downloaded + verified locally) ————————————————
 export const CATALOG_PHOTOS = {
@@ -365,14 +365,10 @@ export const catalogBySection = (id: CatalogSectionId): Product[] => {
 export const catalogImages: string[] = Array.from(new Set(catalog.flatMap((p) => p.images)))
 
 /**
- * Base products + catalog, de-duplicated by slug (base wins). Session 20 can use this as the
- * single source for collections, search, product pages and `productBySlug` lookups.
+ * Base products + catalog (de-duplicated by slug, base wins). Since Session 20 the merge lives in
+ * `src/data/products.ts` (`products`), so these are live re-exports of the single source of truth.
+ * (Re-exported rather than imported to avoid a runtime circular import.)
  */
-export const allProducts: Product[] = (() => {
-  const seen = new Set(baseProducts.map((p) => p.slug))
-  return [...baseProducts, ...catalog.filter((p) => !seen.has(p.slug))]
-})()
-
-export const findAnyProductBySlug = (slug: string): Product | undefined => allProducts.find((p) => p.slug === slug)
+export { products as allProducts, productBySlug as findAnyProductBySlug } from '../../data/products'
 
 export default catalog

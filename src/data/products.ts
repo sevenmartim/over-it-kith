@@ -1,3 +1,5 @@
+import { catalog } from '../features/catalog/catalog'
+
 export type Gender = 'mens' | 'womens' | 'unisex' | 'kids'
 export type Category =
   | 'tees'
@@ -35,6 +37,7 @@ export interface Product {
   details: string[]
   fabric: string
 }
+
 
 const img = (id: string) => `/images/products/${id}.jpg`
 const ed = (n: string) => `/images/editorial/ed-${n}.jpg`
@@ -191,7 +194,7 @@ function describe(s: Seed): string {
   return `${lead[s.category]} The ${s.title} arrives in ${s.color.name.toLowerCase()} as part of the ${who} offering from ${s.tags.includes('winter-2026') ? 'OVER IT Winter 2026' : s.tags.includes('atelier') ? 'the OVER IT Atelier line' : 'OVER IT'}.`
 }
 
-export const products: Product[] = seeds.map((s, i) => ({
+export const baseProducts: Product[] = seeds.map((s, i) => ({
   ...s,
   id: `p${String(i + 1).padStart(3, '0')}`,
   colors: s.colors ?? [s.color],
@@ -199,6 +202,15 @@ export const products: Product[] = seeds.map((s, i) => ({
   fabric: s.fabric ?? DEFAULT_FABRIC[s.category],
   description: s.description ?? describe(s),
 }))
+
+/**
+ * Single product source for the whole storefront: Session 01 base products + the Session 06
+ * expanded catalog (src/features/catalog), de-duplicated by slug (base wins).
+ */
+export const products: Product[] = (() => {
+  const seen = new Set(baseProducts.map((p) => p.slug))
+  return [...baseProducts, ...catalog.filter((p) => !seen.has(p.slug))]
+})()
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug)
 

@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import ProductCard from '../../components/ProductCard'
+import { brand } from '../../config/brand'
 import { useStore } from '../../context/StoreContext'
 import { productBySlug, type Product } from '../../data/products'
+import { ProductSeo, useAnnounce } from '../a11y'
+import StickyMobileBuyBar from '../mobile/StickyMobileBuyBar'
 import NotFound from '../../pages/NotFound'
 import BuyBox from './BuyBox'
 import CompleteTheLook from './CompleteTheLook'
@@ -72,12 +75,12 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
   const slug = slugProp ?? params.slug ?? ''
   const product = productBySlug(slug)
   const navigate = useNavigate()
-  const { addToCart, openOverlay } = useStore()
+  const { addToCart, openOverlay, currency } = useStore()
+  const announce = useAnnounce()
 
   const [size, setSize] = useState<string | null>(null)
   const [added, setAdded] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
-  const [stickyVisible, setStickyVisible] = useState(false)
   const addRef = useRef<HTMLButtonElement>(null)
   const buyBoxRef = useRef<HTMLDivElement>(null)
 
@@ -98,34 +101,17 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
     prevSize.current = size
   }, [size])
 
-  // Mobile sticky bar visibility
-  useEffect(() => {
-    let raf = 0
-    const check = () => {
-      raf = 0
-      const el = addRef.current
-      setStickyVisible(!!el && el.getBoundingClientRect().bottom < 0)
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(check)
-    }
-    check()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      if (raf) cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [product])
-
   if (!product) return <NotFound />
 
-  const add = () => {
-    if (!size) return
-    addToCart(product, size)
+  const addSize = (s: string) => {
+    addToCart(product, s)
+    setSize(s)
     setAdded(true)
+    announce(`Added to bag: ${product.title}, size ${s}`)
     openOverlay('cart')
+  }
+  const add = () => {
+    if (size) addSize(size)
   }
 
   const changeVariant = (p: Product) => {
@@ -140,10 +126,6 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
     })
   }
 
-  const chooseSize = () => {
-    buyBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   const selectFromGuide = (s: string) => {
     setSize(s)
     setAdded(false)
@@ -153,6 +135,7 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
 
   return (
     <div>
+      <ProductSeo product={product} currency={currency} price={Math.round(product.price * brand.currency.rates[currency] * 100) / 100} />
       <div className="md:grid md:grid-cols-[minmax(0,1fr)_400px] lg:grid-cols-[minmax(0,1fr)_460px] md:gap-8 lg:gap-14 mx-auto max-w-[1440px] md:px-10 md:pt-6">
         <PdpGallery images={gallery} title={product.title} variantKey={product.slug} badge={badge} />
 
@@ -203,7 +186,16 @@ export default function LuxuryProductPage({ slug: slugProp, hideRelated = false 
         />
       ) : null}
 
-      <MobileStickyAddBar product={product} size={size} visible={stickyVisible} onAdd={add} onChooseSize={chooseSize} />
+      <StickyMobileBuyBar
+        product={product}
+        size={size}
+        onSizeChange={(s) => {
+          setSize(s)
+          setAdded(false)
+        }}
+        onAdd={(_, s) => addSize(s)}
+        watchRef={addRef}
+      />
     </div>
   )
 }

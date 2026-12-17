@@ -33,7 +33,9 @@ export function defaultFooterColumns(pagesBase = '/pages'): FooterColumn[] {
       title: brand.name,
       links: [
         { label: 'About', to: `${pagesBase}/about` },
-        { label: 'Stores', to: `${pagesBase}/stores` },
+        { label: 'Stores', to: '/stores' },
+        { label: 'Café OVER IT', to: '/hospitality' },
+        { label: 'Journal', to: '/journal' },
         { label: 'Careers', to: `${pagesBase}/careers` },
         { label: 'Contact', to: `${pagesBase}/contact` },
       ],
@@ -44,6 +46,7 @@ export function defaultFooterColumns(pagesBase = '/pages'): FooterColumn[] {
         { label: 'FAQ', to: `${pagesBase}/faq` },
         { label: 'Shipping & Returns', to: `${pagesBase}/shipping-returns` },
         { label: 'Size Guide', to: `${pagesBase}/size-guide` },
+        { label: 'My Account', to: '/account' },
         { label: 'Accessibility', to: `${pagesBase}/accessibility` },
       ],
     },
@@ -53,7 +56,9 @@ export function defaultFooterColumns(pagesBase = '/pages'): FooterColumn[] {
         { label: 'New Arrivals', to: '/collections/new' },
         { label: 'Mens', to: '/collections/mens' },
         { label: 'Womens', to: '/collections/womens' },
-        { label: 'Lookbook', to: '/collections/lookbook' },
+        { label: 'The Catalog', to: '/catalog' },
+        { label: 'Release Calendar', to: '/releases' },
+        { label: 'Lookbook', to: '/lookbook' },
       ],
     },
     {
@@ -147,7 +152,7 @@ export default function KithFooter({
           <div className="flex flex-wrap gap-x-12 gap-y-6">
             {brandFooter.stores.map((s) => (
               <div key={s.city} className="text-[12px] leading-relaxed">
-                <p className="micro font-semibold mb-1.5">{brand.name} {s.city}</p>
+                <Link to={`/stores/${s.city.toLowerCase()}`} className="micro font-semibold mb-1.5 block hover:text-muted transition-colors">{brand.name} {s.city}</Link>
                 <p className="text-muted">{s.address}</p>
                 <p className="text-muted">{s.hours}</p>
               </div>

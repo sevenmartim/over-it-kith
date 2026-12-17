@@ -74,7 +74,7 @@ export default function CompleteTheLook({ product, items: itemsProp, image: imag
             Complete the Look
           </h2>
         </div>
-        <Link to="/collections/lookbook" className="micro !text-[10px] text-muted underline underline-offset-4 hover:text-black">
+        <Link to="/lookbook" className="micro !text-[10px] text-muted underline underline-offset-4 hover:text-black">
           View Lookbook
         </Link>
       </div>

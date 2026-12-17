@@ -46,7 +46,7 @@ export function websiteJsonLd(searchPath = '/search?q={search_term_string}'): Js
 }
 
 export interface ProductJsonLdOptions {
-  currency?: 'EUR' | 'USD'
+  currency?: 'EUR' | 'USD' | 'GBP'
   /** Override price (already converted to `currency`). Defaults to product.price (EUR). */
   price?: number
 }

@@ -16,6 +16,15 @@ export {
   LazyProduct,
   LazyInfoPage,
   LazyNotFound,
+  LazyCatalog,
+  LazyLookbook,
+  LazyJournal,
+  LazyJournalArticle,
+  LazyAccount,
+  LazyStores,
+  LazyStoreDetail,
+  LazyHospitality,
+  LazyReleases,
 } from './lazyRoute'
 export type { PreloadableComponent, RoutePreloadEntry } from './lazyRoute'
 export { preloadImages, addImagePreloadHint, useIdleImagePreload, useHeroPreload } from './imagePreload'

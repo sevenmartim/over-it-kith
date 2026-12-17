@@ -23,9 +23,9 @@ const editorialByLabel: Record<string, HeaderEditorialTile[]> = {
     { image: '/images/products/1519238263530-99bdd11df2ea.jpg', title: 'Mini Knitwear', cta: 'Shop Now', to: '/collections/kids' },
   ],
   Lookbook: [
-    { image: '/images/editorial/ed-01.jpg', title: 'The Lookbook', cta: 'View', to: '/collections/lookbook' },
-    { image: '/images/editorial/ed-12.jpg', title: 'Look 02', cta: 'View', to: '/collections/lookbook' },
-    { image: '/images/editorial/ed-16.jpg', title: 'Look 10', cta: 'View', to: '/collections/lookbook' },
+    { image: '/images/lookbook/hero.jpg', title: 'Winter 2026 Lookbook', cta: 'View', to: '/lookbook' },
+    { image: '/images/lookbook/journal-01.jpg', title: 'The Journal', cta: 'Read', to: '/journal' },
+    { image: '/images/editorial/ed-16.jpg', title: 'Release Calendar', cta: 'View Drops', to: '/releases' },
   ],
 }
 
@@ -41,7 +41,8 @@ export const defaultHeaderNav: HeaderNavItem[] = navigation.map((item) => ({
 
 /** Secondary links shown in the utility bar (desktop) and drawer footer (mobile). */
 export const defaultUtilityLinks = [
-  { label: 'Stores', to: '/pages/about' },
+  { label: 'Stores', to: '/stores' },
+  { label: 'Releases', to: '/releases' },
+  { label: 'Account', to: '/account' },
   { label: 'Help', to: '/pages/faq' },
-  { label: 'Shipping', to: '/pages/shipping' },
 ]
