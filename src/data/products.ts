@@ -194,6 +194,8 @@ function describe(s: Seed): string {
   return `${lead[s.category]} The ${s.title} arrives in ${s.color.name.toLowerCase()} as part of the ${who} offering from ${s.tags.includes('winter-2026') ? 'OVER IT Winter 2026' : s.tags.includes('atelier') ? 'the OVER IT Atelier line' : 'OVER IT'}.`
 }
 
+export const studioImage = (slug: string) => `/images/products/studio/${slug}.jpg`
+
 export const baseProducts: Product[] = seeds.map((s, i) => ({
   ...s,
   id: `p${String(i + 1).padStart(3, '0')}`,
@@ -216,8 +218,6 @@ export const products: Product[] = (() => {
     images: [studioImage(p.slug), ...p.images.filter((src) => src !== studioImage(p.slug))],
   }))
 })()
-
-export const studioImage = (slug: string) => `/images/products/studio/${slug}.jpg`
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug)
 
