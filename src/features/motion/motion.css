@@ -1,0 +1,198 @@
+/* OVER IT — Session 16 motion primitives.
+   Plain CSS (no Tailwind layer dependency). Imported by src/features/motion/index.ts. */
+
+:root {
+  --oi-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --oi-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --oi-dur-fast: 160ms;
+  --oi-dur: 320ms;
+  --oi-dur-slow: 700ms;
+}
+
+/* ---------- Reveal (scroll-in) ---------- */
+.oi-reveal {
+  opacity: 0;
+  transition:
+    opacity var(--oi-dur-slow) var(--oi-ease),
+    transform var(--oi-dur-slow) var(--oi-ease);
+  transition-delay: var(--oi-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.oi-reveal[data-variant='fade-up'] { transform: translate3d(0, var(--oi-reveal-distance, 24px), 0); }
+.oi-reveal[data-variant='fade-down'] { transform: translate3d(0, calc(var(--oi-reveal-distance, 24px) * -1), 0); }
+.oi-reveal[data-variant='fade-left'] { transform: translate3d(var(--oi-reveal-distance, 24px), 0, 0); }
+.oi-reveal[data-variant='fade-right'] { transform: translate3d(calc(var(--oi-reveal-distance, 24px) * -1), 0, 0); }
+.oi-reveal[data-variant='scale'] { transform: scale(0.97); }
+.oi-reveal[data-variant='fade'] { transform: none; }
+.oi-reveal.is-visible { opacity: 1; transform: none; }
+.oi-reveal.is-done { will-change: auto; }
+
+/* ---------- Page transition ---------- */
+.oi-page {
+  animation: oi-page-in var(--oi-page-dur, 420ms) var(--oi-ease) both;
+}
+.oi-page[data-variant='fade'] { animation-name: oi-page-fade; }
+@keyframes oi-page-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes oi-page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Thin top progress hairline shown during navigation */
+.oi-route-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 120;
+  pointer-events: none;
+  background: #000;
+  transform-origin: 0 50%;
+  animation: oi-route-bar 600ms var(--oi-ease) forwards;
+}
+@keyframes oi-route-bar {
+  0% { transform: scaleX(0); opacity: 1; }
+  70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ---------- Skeleton ---------- */
+.oi-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+.oi-skeleton[data-tone='hair'] { background: #e5e5e5; }
+.oi-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: oi-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes oi-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* ---------- Image fade-in ---------- */
+.oi-img { opacity: 0; transition: opacity var(--oi-dur-slow) var(--oi-ease); }
+.oi-img.is-loaded { opacity: 1; }
+
+/* ---------- Toasts ---------- */
+.oi-toast-region {
+  position: fixed;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .oi-toast-region { left: auto; right: 24px; bottom: 24px; width: 360px; }
+  .oi-toast-region[data-position='top-right'] { top: 112px; bottom: auto; }
+  .oi-toast-region[data-position='bottom-center'] { right: 50%; transform: translateX(50%); }
+}
+.oi-toast {
+  pointer-events: auto;
+  animation: oi-toast-in var(--oi-dur) var(--oi-ease) both;
+}
+.oi-toast.is-leaving { animation: oi-toast-out 220ms var(--oi-ease-in) both; }
+@keyframes oi-toast-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes oi-toast-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate3d(0, 8px, 0); }
+}
+.oi-toast-progress {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  transform-origin: 0 50%;
+  animation: oi-toast-progress linear forwards;
+}
+.oi-toast:hover .oi-toast-progress,
+.oi-toast:focus-within .oi-toast-progress { animation-play-state: paused; }
+@keyframes oi-toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* ---------- Micro-interactions ---------- */
+/* Press feedback for buttons / tiles */
+.oi-press { transition: transform var(--oi-dur-fast) var(--oi-ease); }
+.oi-press:active:not(:disabled) { transform: scale(0.98); }
+/* Image zoom on hover (wrap image in .oi-zoom) */
+.oi-zoom { overflow: hidden; }
+.oi-zoom img { transition: transform 900ms var(--oi-ease); }
+.oi-zoom:hover img { transform: scale(1.04); }
+/* Arrow nudge — put .oi-nudge on a child of a .group/hovered link */
+.oi-nudge { display: inline-block; transition: transform var(--oi-dur) var(--oi-ease); }
+a:hover .oi-nudge, button:hover .oi-nudge { transform: translateX(4px); }
+/* Hairline underline sweep */
+.oi-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--oi-dur) var(--oi-ease);
+}
+.oi-underline:hover, .oi-underline:focus-visible { background-size: 100% 1px; }
+/* Bag count bump — toggle the class (or re-key element) on change */
+.oi-bump { animation: oi-bump 360ms var(--oi-ease); }
+@keyframes oi-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+/* Simple spinner for inline loading */
+.oi-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: oi-spin 700ms linear infinite;
+}
+@keyframes oi-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Reduced motion ---------- */
+/* Honour OS setting AND an explicit opt-in class (<html class="oi-reduce-motion">). */
+@media (prefers-reduced-motion: reduce) {
+  .oi-reveal,
+  .oi-reveal[data-variant] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .oi-page, .oi-toast, .oi-toast.is-leaving, .oi-bump { animation: none !important; }
+  .oi-route-bar { display: none !important; }
+  .oi-skeleton::after { animation: none !important; display: none; }
+  .oi-toast-progress { animation: none !important; transform: scaleX(0); }
+  .oi-img { transition: none !important; }
+  .oi-zoom img, .oi-zoom:hover img { transition: none !important; transform: none !important; }
+  .oi-nudge, .oi-press, .oi-underline { transition: none !important; }
+  a:hover .oi-nudge, button:hover .oi-nudge, .oi-press:active:not(:disabled) { transform: none !important; }
+  .oi-spinner { animation-duration: 2.4s; }
+
+  /* Global safety net: tame site-wide Tailwind animations/transitions (drawers, marquee, hover zooms). */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .oi-spinner { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+}
+
+html.oi-reduce-motion *,
+html.oi-reduce-motion *::before,
+html.oi-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html.oi-reduce-motion .oi-reveal { opacity: 1 !important; transform: none !important; }
+html.oi-reduce-motion .oi-route-bar { display: none !important; }
+html.oi-reduce-motion .oi-skeleton::after { display: none; }
