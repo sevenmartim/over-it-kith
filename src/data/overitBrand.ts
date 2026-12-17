@@ -28,6 +28,8 @@ const C = {
   terracotta: { name: 'Terracotta', hex: '#A0522D' },
   stone: { name: 'Stone', hex: '#D9D2C3' },
   red: { name: 'Brick Red', hex: '#9A3A2C' },
+  solidBlack: { name: 'Black', hex: '#141414' },
+  blueStripe: { name: 'Blue Stripe', hex: '#4F74B8' },
   multi: { name: 'Multi', hex: 'linear-gradient(135deg,#A0522D,#5E6B3A,#6A1F2B)' },
 } satisfies Record<string, ProductColor>
 
@@ -55,6 +57,44 @@ const FLEECE = '100% organic cotton loopback fleece, 480gsm. Garment dyed and wa
 const BOOK_DETAILS = ['Hardcover, cloth-bound with debossed eye', '240 pages, 24 × 30cm', 'Printed on uncoated 150gsm stock', 'Published by OVER IT Publishing']
 
 const seeds: Seed[] = [
+  // ——— NEW IN
+  {
+    slug: 'over-it-eye-knit-cardigan-black', title: 'OVER IT Eye Knit Cardigan', price: 245, category: 'knitwear', gender: 'unisex',
+    color: C.solidBlack, colors: [C.solidBlack, C.ecru], sizes: APPAREL,
+    images: ['/images/overit-brand/eye-knit-cardigan-black.jpg'],
+    tags: ['new', 'over-it-core', 'winter-2026'], createdAt: '2026-12-18',
+    description: 'A heavyweight black V-neck cardigan with a cream embroidered eye at the left chest and a woven eye label at the neck.',
+    details: ['Relaxed fit', 'V-neck, button front', 'Embroidered eye at left chest', 'Woven eye neck label', 'Ribbed cuffs and hem'],
+    fabric: 'Heavyweight knit. Hand wash cold, dry flat.',
+  },
+  {
+    slug: 'over-it-eye-knit-cardigan-ecru', title: 'OVER IT Eye Knit Cardigan', price: 245, category: 'knitwear', gender: 'unisex',
+    color: C.ecru, colors: [C.solidBlack, C.ecru], sizes: APPAREL,
+    images: ['/images/overit-brand/eye-knit-cardigan-ecru.jpg'],
+    tags: ['new', 'over-it-core', 'winter-2026'], createdAt: '2026-12-18',
+    description: 'The same heavyweight V-neck cardigan in ecru, finished with a rust-burgundy embroidered eye at the left chest.',
+    details: ['Relaxed fit', 'V-neck, button front', 'Embroidered eye at left chest', 'Ribbed cuffs and hem'],
+    fabric: 'Heavyweight knit. Hand wash cold, dry flat.',
+  },
+  {
+    slug: 'over-it-striped-oxford-shirt-blue', title: 'OVER IT Striped Oxford Shirt', price: 175, category: 'shirts', gender: 'unisex',
+    color: C.blueStripe, sizes: APPAREL,
+    images: ['/images/overit-brand/striped-oxford-shirt-blue.jpg'],
+    tags: ['new', 'over-it-core'], createdAt: '2026-12-18',
+    description: 'A crisp blue and white fine-stripe oxford with a button-down collar, a cream and olive embroidered eye at the left chest and a woven eye neck label.',
+    details: ['Relaxed fit, long sleeve', 'Button-down collar', 'Embroidered eye at left chest', 'Woven eye neck label'],
+    fabric: '100% cotton oxford, fine pinstripe. Machine wash cold, hang dry.',
+  },
+  {
+    slug: 'over-it-canvas-field-backpack-olive', title: 'OVER IT Canvas Field Backpack', price: 295, category: 'accessories', subcategory: 'bags', gender: 'unisex',
+    color: C.olive, sizes: OS,
+    images: ['/images/overit-brand/canvas-field-backpack-olive.jpg'],
+    tags: ['new', 'over-it-core'], createdAt: '2026-12-18',
+    description: 'A two-tone olive and sand rucksack in heavy canvas, trimmed in brown leather, with front flap pockets, buckle straps and a leather eye patch on the top flap.',
+    details: ['Drawstring main compartment under buckled top flap', 'Two front flap pockets', 'Brown leather trim and buckle straps', 'Leather eye patch on top flap'],
+    fabric: 'Heavy cotton canvas with leather trim. Spot clean.',
+  },
+
   // ——— TEES
   {
     slug: 'im-over-it-heavyweight-tee-cream', title: "I'm Over It Heavyweight Tee", price: 65, category: 'tees', gender: 'unisex',

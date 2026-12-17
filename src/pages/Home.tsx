@@ -92,10 +92,10 @@ const knitHero: KithHeroSlide = {
 }
 
 const technicalHero: KithHeroSlide = {
-  image: '/images/hero/technical-outerwear.jpg',
-  mobileImage: '/images/hero/technical-outerwear-mobile.jpg',
+  image: '/images/overit-brand/washed-leather-jacket-back.jpg',
+  mobileImage: '/images/overit-brand/washed-leather-jacket-back.jpg',
   title: 'OVER IT Technical Outerwear',
-  description: 'Seam-sealed shells, insulated parkas and weatherproof layers engineered for altitude and asphalt alike.',
+  description: 'Washed leather and cold-weather layers, built to be worn in and handed down.',
   href: '/collections/technical-outerwear',
   ctas: [{ label: 'Shop Now', to: '/collections/technical-outerwear' }],
 }

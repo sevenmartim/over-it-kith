@@ -9,7 +9,5 @@ export {
   allProducts,
   findAnyProductBySlug,
   CATALOG_SECTIONS,
-  CATALOG_PHOTOS,
-  CATALOG_COLORS,
 } from './catalog'
-export type { CatalogSection, CatalogSectionId, CatalogPhoto } from './catalog'
+export type { CatalogSection, CatalogSectionId } from './catalog'

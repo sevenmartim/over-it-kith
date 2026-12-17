@@ -1,4 +1,4 @@
-// Session 13 — Flagship Stores & Hospitality feature module.
+// Session 13 — Flagship Stores & OVER IT Gallery feature module.
 export { default as StoresPage } from './StoresPage'
 export type { StoresPageProps } from './StoresPage'
 export { default as HospitalityPage } from './HospitalityPage'
@@ -8,6 +8,6 @@ export type { StoreDetailPageProps } from './StoreDetailPage'
 export { default as StoreMap } from './StoreMap'
 export type { StoreMapProps, MapView } from './StoreMap'
 export { StoreDetail, OpenBadge, HoursTable, directionsUrl } from './StoreParts'
-export { stores, cafes, menu, getStore, regions } from './data'
-export type { StoreLocation, Cafe, WeeklyHours, DayHours, MenuItem, MenuSection, Region } from './data'
+export { stores, gallerySpaces, programme, galleryFeatures, galleryWall, getStore, regions } from './data'
+export type { StoreLocation, GallerySpace, WeeklyHours, DayHours, ProgrammeItem, ProgrammeSection, GalleryFeature, Region } from './data'
 export { openStatus, compactHours } from './hours'

@@ -127,7 +127,7 @@ export default function StickyMobileBuyBar({
         aria-label="Quick purchase"
       >
         <div className="mx-auto max-w-[1024px] flex items-center gap-3 px-4 md:px-10 py-2.5">
-          <div className="h-[55px] w-11 shrink-0 bg-tile overflow-hidden">
+          <div className="h-[55px] w-11 shrink-0 bg-white overflow-hidden">
             <img src={product.images[0]} alt="" className="h-full w-full object-cover" loading="lazy" />
           </div>
           <div className="min-w-0 flex-1">

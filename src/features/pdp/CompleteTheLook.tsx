@@ -103,7 +103,7 @@ export default function CompleteTheLook({ product, items: itemsProp, image: imag
                   >
                     {row.checked ? <CheckIcon width={12} height={12} /> : null}
                   </button>
-                  <Link to={`/products/${p.slug}`} className="shrink-0 w-[84px] md:w-[112px] aspect-[4/5] bg-tile overflow-hidden group">
+                  <Link to={`/products/${p.slug}`} className="shrink-0 w-[84px] md:w-[112px] aspect-[4/5] bg-white overflow-hidden group">
                     <img
                       src={p.images[0]}
                       alt={`${p.title} — ${p.color.name}`}

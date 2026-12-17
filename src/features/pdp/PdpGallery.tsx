@@ -75,7 +75,7 @@ export default function PdpGallery({ images, title, variantKey }: PdpGalleryProp
 
   return (
     <div ref={root} className="relative">
-      {/* ——— Desktop / tablet: slim thumbnail rail + big square frames on #F2F2F2 ——— */}
+      {/* ——— Desktop / tablet: slim thumbnail rail + big square frames on #FFFFFF ——— */}
       <div className="hidden md:grid grid-cols-[48px_1fr] gap-[18px]">
         <div className="relative">
           <ul className="sticky top-[88px] flex flex-col gap-[6px]" aria-label="Product images">
@@ -85,7 +85,7 @@ export default function PdpGallery({ images, title, variantKey }: PdpGalleryProp
                   onClick={() => scrollToFrame(i)}
                   aria-label={`Scroll to image ${i + 1}`}
                   aria-current={i === active}
-                  className={`block w-full aspect-square bg-tile border transition-colors ${
+                  className={`block w-full aspect-square bg-white border transition-colors ${
                     i === active ? 'border-[#333]' : 'border-transparent hover:border-[#D9D9D9]'
                   }`}
                 >
@@ -105,7 +105,7 @@ export default function PdpGallery({ images, title, variantKey }: PdpGalleryProp
               }}
               onClick={() => setLightbox(i)}
               aria-label={`Open zoom view of image ${i + 1}`}
-              className="group relative block w-full aspect-square bg-tile overflow-hidden cursor-zoom-in"
+              className="group relative block w-full aspect-square bg-white overflow-hidden cursor-zoom-in"
             >
               <img
                 src={img.src}
@@ -131,7 +131,7 @@ export default function PdpGallery({ images, title, variantKey }: PdpGalleryProp
               key={img.src + i}
               onClick={() => setLightbox(i)}
               aria-label={`Open zoom view of image ${i + 1}`}
-              className="snap-center shrink-0 w-full aspect-square bg-tile"
+              className="snap-center shrink-0 w-full aspect-square bg-white"
             >
               <img src={img.src} alt={img.alt} className="h-full w-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
             </button>

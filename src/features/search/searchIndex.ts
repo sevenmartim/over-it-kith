@@ -165,7 +165,7 @@ const editorialEntries: EditorialHit[] = [
     title: 'Release Calendar — Upcoming Drops',
     excerpt: 'Countdowns, drop dates and Notify Me alerts for every upcoming OVER IT release. Archive of past drops.',
     href: '/releases',
-    image: '/images/editorial/ed-16.jpg',
+    image: '/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg',
   },
   ...stores.map((st) => ({
     id: `store-${st.slug}`,
@@ -176,11 +176,12 @@ const editorialEntries: EditorialHit[] = [
     image: st.image,
   })),
   {
-    id: 'hospitality',
+    id: 'over-it-gallery',
     kind: 'Stores' as const,
-    title: 'Café OVER IT',
-    excerpt: 'Coffee, pastries and the hospitality programme at our flagship stores.',
+    title: 'OVER IT Gallery',
+    excerpt: 'Rotating exhibitions, sculptural objects and photography monographs curated in-house. Gallery spaces in Lisbon and Porto.',
     href: '/hospitality',
+    image: '/images/nowness/oi-im-over-it-black-tee-gallery.jpg',
   },
   ...Object.entries(infoPages).map(([slug, page]) => ({
     id: `page-${slug}`,

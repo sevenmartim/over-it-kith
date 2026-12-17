@@ -16,7 +16,7 @@ export interface ToastOptions {
   /** Optional secondary line (product name, explanation). */
   message?: string
   tone?: ToastTone
-  /** Thumbnail (must be an existing /images/... path). Rendered 48×60 on #F5F5F5. */
+  /** Thumbnail (must be an existing /images/... path). Rendered 48×60 on #FFFFFF. */
   image?: string
   imageAlt?: string
   action?: ToastAction
@@ -169,7 +169,7 @@ function ToastView({ item, onDismiss, onRemoved }: { item: ToastItem; onDismiss:
       onBlur={() => setPaused(false)}
     >
       <div className="flex items-start gap-3 p-3 md:p-4">
-        {image ? <img src={image} alt={imageAlt ?? ''} className="h-[60px] w-12 shrink-0 object-cover bg-tile" /> : null}
+        {image ? <img src={image} alt={imageAlt ?? ''} className="h-[60px] w-12 shrink-0 object-cover bg-white" /> : null}
         <div className="min-w-0 flex-1">
           <p className={`micro flex items-center gap-2 ${ink}`}>
             {tone === 'success' ? (

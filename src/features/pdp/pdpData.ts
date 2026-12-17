@@ -11,13 +11,6 @@ export interface GalleryImage {
   kind: 'product' | 'editorial'
 }
 
-const ed = (n: number) => `/images/editorial/ed-${String(n).padStart(2, '0')}.jpg`
-/** Editorial frames grouped by who is pictured (still lifes / interiors are neutral). */
-const EDITORIAL_BY_SUBJECT = {
-  mens: [1, 2, 5, 6, 11, 13, 15].map(ed),
-  womens: [3, 10, 12, 16].map(ed),
-  neutral: [4, 8, 9, 14].map(ed),
-}
 /** Real OVER IT brand campaign frames — used for the brand line so galleries stay on-brand. */
 const BRAND_EDITORIAL = {
   apparel: [
@@ -35,32 +28,9 @@ const BRAND_EDITORIAL = {
     '/images/overit-brand/new-york-book-leather-sofa.jpg',
   ],
 }
-const isBrandProduct = (product: Product) => product.images.some((src) => src.includes('/overit-brand/'))
 
 function editorialPoolFor(product: Product): string[] {
-  if (isBrandProduct(product)) {
-    return product.category === 'home' || product.category === 'books' ? BRAND_EDITORIAL.home : BRAND_EDITORIAL.apparel
-  }
-  const { mens, womens, neutral } = EDITORIAL_BY_SUBJECT
-  if (product.gender === 'womens') return [...womens, ...neutral]
-  if (product.gender === 'mens') return [...mens, ...neutral]
-  if (product.gender === 'kids') return neutral
-  return [...neutral, ...mens, ...womens]
-}
-
-/**
- * Editorial frames that are alternate crops of a product packshot (verified via perceptual hash).
- * Used to avoid showing the same photograph twice in one gallery.
- */
-const EDITORIAL_DUPES: Record<string, string> = {
-  '/images/editorial/ed-01.jpg': '/images/products/1544923246-77307dd654cb.jpg',
-  '/images/editorial/ed-03.jpg': '/images/products/1485462537746-965f33f7f6a7.jpg',
-  '/images/editorial/ed-10.jpg': '/images/products/1483985988355-763728e1935b.jpg',
-  '/images/editorial/ed-11.jpg': '/images/products/1520975954732-35dd22299614.jpg',
-  '/images/editorial/ed-12.jpg': '/images/products/1539109136881-3be0616acf4b.jpg',
-  '/images/editorial/ed-13.jpg': '/images/products/1548883354-94bcfe321cbb.jpg',
-  '/images/editorial/ed-14.jpg': '/images/products/1558769132-cb1aea458c5e.jpg',
-  '/images/editorial/ed-16.jpg': '/images/products/1517841905240-472988babdf9.jpg',
+  return product.category === 'home' || product.category === 'books' ? BRAND_EDITORIAL.home : BRAND_EDITORIAL.apparel
 }
 
 function hash(s: string): number {
@@ -77,7 +47,7 @@ export function galleryFor(product: Product): GalleryImage[] {
     kind: src.includes('/editorial/') ? 'editorial' : 'product',
   }))
   const look = lookFor(product)
-  const isDupe = (src: string) => product.images.includes(src) || product.images.includes(EDITORIAL_DUPES[src] ?? '')
+  const isDupe = (src: string) => product.images.includes(src)
   const candidates: string[] = []
   if (look) candidates.push(look.image)
   const h = hash(product.slug)
@@ -93,14 +63,7 @@ export function galleryFor(product: Product): GalleryImage[] {
 /* ───────────────────────── Variants ───────────────────────── */
 
 /** Explicit colorway pairings the generic sibling lookup cannot infer (different product titles). */
-const VARIANT_MAP: Record<string, Record<string, string>> = {
-  'vintage-box-logo-tee-white': { Black: 'classic-logo-tee-black' },
-  'classic-logo-tee-black': { White: 'vintage-box-logo-tee-white' },
-  'nelson-crewneck-white': { Blush: 'garment-dyed-crewneck-blush' },
-  'garment-dyed-crewneck-blush': { White: 'nelson-crewneck-white' },
-  'womens-overcoat-blush': { 'Powder Blue': 'womens-overcoat-powder-blue' },
-  'womens-overcoat-powder-blue': { Blush: 'womens-overcoat-blush' },
-}
+const VARIANT_MAP: Record<string, Record<string, string>> = {}
 
 export interface Variant {
   color: ProductColor

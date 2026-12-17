@@ -1,4 +1,4 @@
-// Ready-made hero content for OVER IT. All images are existing files under /public/images.
+// Ready-made hero content for OVER IT. All images are real OVER IT brand photography (/public/images/overit-brand).
 import { campaigns, type Campaign } from '../../config/brand'
 import type { EditorialHeroProps } from './EditorialHero'
 import type { SplitHeroPanel } from './SplitHero'
@@ -55,25 +55,25 @@ export const heroPresets = {
 export const splitPresets: Record<'mensWomens' | 'lookbookNew', [SplitHeroPanel, SplitHeroPanel]> = {
   mensWomens: [
     {
-      image: '/images/editorial/ed-01.jpg',
+      image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
       title: 'Mens Winter 2026',
       eyebrow: 'Shop Mens',
-      description: 'Heavyweight fleece, leather and technical layers.',
+      description: 'Heavyweight tees, washed fleece, leather and denim.',
       href: '/collections/mens',
       ctas: [{ label: 'Shop Mens', to: '/collections/mens' }],
     },
     {
-      image: '/images/editorial/ed-02.jpg',
+      image: '/images/overit-brand/over-it-crewneck-ecru.jpg',
       title: 'Womens Winter 2026',
       eyebrow: 'Shop Womens',
-      description: 'Tailored wool coats and refined layers in powder, camel and ink.',
+      description: 'Soft knits, washed fleece and oversized layers in ecru and burgundy.',
       href: '/collections/womens',
       ctas: [{ label: 'Shop Womens', to: '/collections/womens' }],
     },
   ],
   lookbookNew: [
     {
-      image: '/images/editorial/ed-03.jpg',
+      image: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
       title: 'The Lookbook',
       eyebrow: 'Editorial',
       href: '/lookbook',
@@ -81,7 +81,7 @@ export const splitPresets: Record<'mensWomens' | 'lookbookNew', [SplitHeroPanel,
       ctas: [{ label: 'View Lookbook', to: '/lookbook', style: 'underline' }],
     },
     {
-      image: '/images/editorial/ed-04.jpg',
+      image: '/images/overit-brand/eye-knit-cardigan-black.jpg',
       title: 'New Arrivals',
       eyebrow: 'Updated Weekly',
       href: '/collections/new',

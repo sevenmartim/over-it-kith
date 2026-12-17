@@ -59,7 +59,7 @@ export const brand = {
 
   sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
 
-  popularSearches: ['Hoodie', 'Parka', 'Box Logo Tee', 'Denim', 'Sneakers', 'Cap', 'Womens Coat'],
+  popularSearches: ['Hoodie', 'Box Logo Tee', 'Cardigan', 'Denim', 'Leather Jacket', 'Cap', 'Books'],
 }
 
 export const campaigns: Campaign[] = [
@@ -69,8 +69,8 @@ export const campaigns: Campaign[] = [
     title: 'OVER IT Winter 2026',
     description:
       'A study in weight and texture. Heavy leathers, brushed fleece and cold-weather staples cut for the city after dark.',
-    image: '/images/hero/winter-2026.jpg',
-    mobileImage: '/images/hero/winter-2026-mobile.jpg',
+    image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
+    mobileImage: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
     ctas: [
       { label: 'Shop Now', to: '/collections/winter-2026' },
       { label: 'Explore Lookbook', to: '/lookbook' },
@@ -81,9 +81,9 @@ export const campaigns: Campaign[] = [
     eyebrow: 'Atelier',
     title: 'OVER IT Atelier Essentials',
     description:
-      'Undyed knits, garment-washed fleece and loopback cotton. The quiet foundation of every wardrobe.',
-    image: '/images/hero/atelier-essentials.jpg',
-    mobileImage: '/images/hero/atelier-essentials-mobile.jpg',
+      'Undyed knits, garment-washed fleece and heavyweight cotton. The quiet foundation of every wardrobe.',
+    image: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
+    mobileImage: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
     ctas: [{ label: 'Shop Essentials', to: '/collections/atelier-essentials' }],
   },
   {
@@ -91,9 +91,9 @@ export const campaigns: Campaign[] = [
     eyebrow: 'Performance',
     title: 'OVER IT Technical Outerwear',
     description:
-      'Seam-sealed shells, insulated parkas and weatherproof layers engineered for altitude and asphalt alike.',
-    image: '/images/hero/technical-outerwear.jpg',
-    mobileImage: '/images/hero/technical-outerwear-mobile.jpg',
+      'Washed leather and cold-weather layers, built to be worn in and handed down.',
+    image: '/images/overit-brand/washed-leather-jacket-back.jpg',
+    mobileImage: '/images/overit-brand/washed-leather-jacket-back.jpg',
     ctas: [{ label: 'Shop Outerwear', to: '/collections/technical-outerwear' }],
   },
   {
@@ -101,9 +101,9 @@ export const campaigns: Campaign[] = [
     eyebrow: 'Womens',
     title: 'OVER IT Womens Winter 2026',
     description:
-      'Tailored wool coats, soft-shouldered outerwear and refined layers in a palette of powder, camel and ink.',
-    image: '/images/hero/womens-winter-2026.jpg',
-    mobileImage: '/images/hero/womens-winter-2026-mobile.jpg',
+      'Soft eye knits, washed fleece and oversized layers in a palette of ecru, black and burgundy.',
+    image: '/images/overit-brand/eye-knit-cardigan-ecru.jpg',
+    mobileImage: '/images/overit-brand/eye-knit-cardigan-ecru.jpg',
     ctas: [
       { label: 'Shop Womens', to: '/collections/womens-winter-2026' },
       { label: 'Explore', to: '/collections/womens' },
@@ -141,7 +141,7 @@ export const navigation: NavItem[] = [
       },
     ],
     promo: {
-      image: '/images/editorial/ed-11.jpg',
+      image: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg',
       title: 'Winter 2026',
       cta: 'Shop Now',
       to: '/collections/winter-2026',
@@ -183,7 +183,7 @@ export const navigation: NavItem[] = [
       },
     ],
     promo: {
-      image: '/images/editorial/ed-13.jpg',
+      image: '/images/overit-brand/washed-leather-jacket-back.jpg',
       title: 'Technical Outerwear',
       cta: 'Shop Now',
       to: '/collections/technical-outerwear',
@@ -222,7 +222,7 @@ export const navigation: NavItem[] = [
       },
     ],
     promo: {
-      image: '/images/editorial/ed-03.jpg',
+      image: '/images/overit-brand/eye-knit-cardigan-ecru.jpg',
       title: 'Womens Winter 2026',
       cta: 'Discover',
       to: '/collections/womens-winter-2026',
@@ -259,13 +259,13 @@ export const navigation: NavItem[] = [
         title: 'Visit',
         links: [
           { label: 'Stores', to: '/stores' },
-          { label: 'Café OVER IT', to: '/hospitality' },
+          { label: 'OVER IT Gallery', to: '/hospitality' },
           { label: 'About OVER IT', to: '/pages/about' },
         ],
       },
     ],
     promo: {
-      image: '/images/editorial/ed-01.jpg',
+      image: '/images/overit-brand/eye-knit-sweater-ecru.jpg',
       title: 'The Lookbook',
       cta: 'View',
       to: '/lookbook',
@@ -281,13 +281,13 @@ export const navigation: NavItem[] = [
           { label: 'Journal', to: '/journal' },
           { label: 'Release Calendar', to: '/releases' },
           { label: 'Stores', to: '/stores' },
-          { label: 'Café OVER IT', to: '/hospitality' },
+          { label: 'OVER IT Gallery', to: '/hospitality' },
           { label: 'About OVER IT', to: '/pages/about' },
         ],
       },
     ],
     promo: {
-      image: '/images/lookbook/journal-01.jpg',
+      image: '/images/overit-brand/book-open-coffee-table.jpg',
       title: 'The Journal',
       cta: 'Read',
       to: '/journal',

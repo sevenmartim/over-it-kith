@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes
 
 export interface LazyImageProps
   extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt' | 'loading' | 'onLoad' | 'onError'> {
-  /** Image URL (must be a real file under /public, e.g. /images/products/…jpg). */
+  /** Image URL (must be a real file under /public, e.g. /images/overit-brand/…jpg). */
   src: string
   /** Alt text. Pass "" for decorative images. */
   alt: string

@@ -44,7 +44,8 @@ const GRID: Record<GridColumns, string> = {
 /** Kith toolbar / label type: 11px uppercase 500, tracking .1em, #333. */
 const LABEL = 'text-[11px] leading-[15px] font-medium uppercase tracking-[0.1em] text-[#333]'
 
-const mobileHero = (src: string) => (src.startsWith('/images/hero/') && src.endsWith('.jpg') ? src.replace(/\.jpg$/, '-mobile.jpg') : undefined)
+// Brand photography is square and art-directed for both breakpoints — no separate mobile crops.
+const mobileHero = (_src: string): string | undefined => undefined
 
 function useBodyLockAndEscape(active: boolean, onEscape: () => void) {
   useEffect(() => {

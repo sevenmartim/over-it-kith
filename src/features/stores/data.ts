@@ -1,5 +1,5 @@
-// Flagship store + hospitality data for OVER IT (Session 13).
-// All image paths point at files in public/images/stores/ (see scripts/session-13-fetch-store-images.sh).
+// Flagship store + OVER IT Gallery data (Session 13).
+// All imagery is real OVER IT brand photography (public/images/overit-brand + public/images/nowness/oi-*).
 
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6 // 0 = Sunday (matches Date#getDay)
 
@@ -40,8 +40,10 @@ export interface StoreLocation {
   image: string
   interior: string
   gallery: string[]
-  /** Slug of the café in `cafes` when this flagship has hospitality. */
-  cafe?: string
+  /** Alt text describing the real photographs above (image, interior, gallery[i]). */
+  alts: { image: string; interior: string; gallery: string[] }
+  /** Slug of the art space in `gallerySpaces` when this flagship hosts the OVER IT Gallery. */
+  gallerySpace?: string
 }
 
 const h = (open: string, close: string): DayHours => ({ open, close })
@@ -68,13 +70,18 @@ export const stores: StoreLocation[] = [
     intro: 'Where it started. Three floors in a restored 19th-century pharmacy at the top of Chiado.',
     description: [
       'Our first and largest store occupies a restored 1880s pharmacy on Rua Garrett, with its original azulejo-lined stairwell and oak apothecary cabinets repurposed as product displays.',
-      'The ground floor carries the full mens and womens collections; the first floor houses the archive room and in-house alterations atelier. Café OVER IT sits in the old courtyard at the back.',
+      'The ground floor carries the full mens and womens collections; the first floor houses the archive room and in-house alterations atelier. The OVER IT Gallery occupies the old courtyard rooms at the back, with rotating exhibitions, sculptural objects and photography monographs.',
     ],
-    services: ['Café OVER IT', 'Alterations Atelier', 'Archive Room', 'Personal Styling', 'Reserve Online, Pick Up In Store', 'Tax-Free Shopping'],
-    image: '/images/stores/lisbon.jpg',
-    interior: '/images/stores/interior-1.jpg',
-    gallery: ['/images/stores/lisbon-2.jpg', '/images/stores/interior-2.jpg', '/images/stores/lisbon-3.jpg'],
-    cafe: 'cafe-lisbon',
+    services: ['OVER IT Gallery', 'Alterations Atelier', 'Archive Room', 'Personal Styling', 'Reserve Online, Pick Up In Store', 'Tax-Free Shopping'],
+    image: '/images/overit-brand/ceramic-objects-interior.jpg',
+    interior: '/images/overit-brand/ceramic-eye-table-lamp.jpg',
+    gallery: ['/images/nowness/oi-im-over-it-black-tee-gallery.jpg', '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg', '/images/overit-brand/burgundy-stack-lamp-interior.jpg'],
+    alts: {
+      image: 'Sculptural OVER IT ceramics displayed in the Lisbon store interior',
+      interior: 'Ceramic Eye Table Lamp on a sideboard',
+      gallery: ["The I'm Over It tee in black, photographed in the OVER IT Gallery", 'The OVER IT crew on a studio sofa', 'Burgundy stacked ceramic lamp in a living room'],
+    },
+    gallerySpace: 'gallery-lisbon',
   },
   {
     slug: 'porto',
@@ -96,13 +103,18 @@ export const stores: StoreLocation[] = [
     intro: 'A granite townhouse on the city’s oldest merchant street, a few minutes from the Douro.',
     description: [
       'Rua das Flores has been home to goldsmiths and textile merchants since the 1500s. Our Porto store continues that lineage with a focus on knitwear and outerwear, much of it made within 50 km of the shop floor.',
-      'The upper floor hosts our seasonal maker residencies, with visiting Portuguese mills and workshops demonstrating their craft.',
+      'The upper floor hosts our seasonal maker residencies and the OVER IT Gallery Porto, a white room for exhibitions, ceramics and monograph launches.',
     ],
-    services: ['Café OVER IT', 'Maker Residencies', 'Knitwear Repair', 'Reserve Online, Pick Up In Store', 'Tax-Free Shopping'],
-    image: '/images/stores/porto.jpg',
-    interior: '/images/stores/interior-3.jpg',
-    gallery: ['/images/stores/porto-2.jpg', '/images/stores/interior-5.jpg', '/images/stores/cafe-front.jpg'],
-    cafe: 'cafe-porto',
+    services: ['OVER IT Gallery', 'Maker Residencies', 'Knitwear Repair', 'Reserve Online, Pick Up In Store', 'Tax-Free Shopping'],
+    image: '/images/nowness/oi-ceramics-sideboard.jpg',
+    interior: '/images/nowness/oi-wide-leg-denim-workshop.jpg',
+    gallery: ['/images/nowness/oi-eye-tee-gallery-sofa.jpg', '/images/overit-brand/eye-knit-sweater-ecru.jpg', '/images/nowness/oi-ceramic-lamp-sideboard.jpg'],
+    alts: {
+      image: 'Hand-thrown ceramics arranged on a sideboard',
+      interior: 'Wide-leg vintage denim in the workshop',
+      gallery: ['Eye tee on a gallery sofa', 'Eye Intarsia Knit Sweater in ecru on a leather sofa', 'Ceramic lamp on a sideboard'],
+    },
+    gallerySpace: 'gallery-porto',
   },
   {
     slug: 'paris',
@@ -124,13 +136,17 @@ export const stores: StoreLocation[] = [
     intro: 'A former textile workshop in the upper Marais, opened onto a cobbled courtyard.',
     description: [
       'Set behind a carriage door on Rue de Turenne, the Paris flagship occupies a double-height former textile workshop with its original iron trusses intact.',
-      'The courtyard hosts Café OVER IT Paris and, in summer, a rotating programme of book launches and listening sessions.',
+      'In summer the courtyard hosts a rotating programme of book launches and listening sessions.',
     ],
-    services: ['Café OVER IT', 'Personal Styling', 'Monogramming', 'Reserve Online, Pick Up In Store', 'Détaxe'],
-    image: '/images/stores/paris.jpg',
-    interior: '/images/stores/interior-2.jpg',
-    gallery: ['/images/stores/paris-2.jpg', '/images/stores/interior-4.jpg', '/images/stores/cafe-window.jpg'],
-    cafe: 'cafe-paris',
+    services: ['Book Launches', 'Personal Styling', 'Monogramming', 'Reserve Online, Pick Up In Store', 'Détaxe'],
+    image: '/images/nowness/oi-designer-lamp-reading-corner.jpg',
+    interior: '/images/nowness/oi-sculptural-lamp-bookshelf.jpg',
+    gallery: ['/images/nowness/oi-luxury-editorial-book-table.jpg', '/images/overit-brand/mundo-darkroom-book-sofa.jpg', '/images/nowness/oi-chocolate-over-it-tee-loft.jpg'],
+    alts: {
+      image: 'Designer lamp in a reading corner',
+      interior: 'Sculptural lamp beside a bookshelf',
+      gallery: ['OVER IT Publishing monograph on a table', 'Mendo Dornellas: Darkroom on a sofa', 'OVER IT tee in chocolate in a loft'],
+    },
   },
   {
     slug: 'london',
@@ -155,9 +171,14 @@ export const stores: StoreLocation[] = [
       'The lower ground floor is dedicated to technical outerwear and footwear, with a fitting lounge available by appointment.',
     ],
     services: ['Footwear Lounge', 'Personal Styling', 'Appointments', 'Reserve Online, Pick Up In Store'],
-    image: '/images/stores/london.jpg',
-    interior: '/images/stores/interior-4.jpg',
-    gallery: ['/images/stores/london-2.jpg', '/images/stores/interior-1.jpg', '/images/stores/interior-3.jpg'],
+    image: '/images/nowness/oi-analogue-campaign-group.jpg',
+    interior: '/images/nowness/oi-cream-tee-recording-studio.jpg',
+    gallery: ['/images/nowness/oi-studio-portrait-green-tee.jpg', '/images/overit-brand/washed-leather-jacket-back.jpg', '/images/nowness/oi-im-over-it-tee-concrete.jpg'],
+    alts: {
+      image: 'The OVER IT Analogue campaign, shot in a London room full of record crates',
+      interior: 'Cream OVER IT tee in a recording studio',
+      gallery: ['Studio portrait in a green OVER IT tee', 'Washed Leather Jacket, back print', "I'm Over It tee against concrete"],
+    },
   },
   {
     slug: 'new-york',
@@ -179,13 +200,17 @@ export const stores: StoreLocation[] = [
     intro: 'A cast-iron loft on Mercer Street — our first store outside Europe.',
     description: [
       'Behind a landmarked cast-iron façade, the New York flagship spans 600 m² across a single open floor with 5-metre ceilings and original Corinthian columns.',
-      'Café OVER IT New York anchors the rear of the space with a walk-up espresso bar, and the store hosts monthly releases and community events.',
+      'A long reading table stocked with OVER IT Publishing monographs anchors the rear of the space, and the store hosts monthly releases and community events.',
     ],
-    services: ['Café OVER IT', 'Release Raffles', 'Personal Styling', 'Alterations', 'Reserve Online, Pick Up In Store'],
-    image: '/images/stores/new-york.jpg',
-    interior: '/images/stores/interior-5.jpg',
-    gallery: ['/images/stores/new-york-2.jpg', '/images/stores/interior-2.jpg', '/images/stores/cafe-bar.jpg'],
-    cafe: 'cafe-new-york',
+    services: ['Reading Table', 'Release Raffles', 'Personal Styling', 'Alterations', 'Reserve Online, Pick Up In Store'],
+    image: '/images/overit-brand/new-york-book-leather-sofa.jpg',
+    interior: '/images/nowness/oi-im-over-it-tee-leather-sofa.jpg',
+    gallery: ['/images/nowness/oi-over-it-hoodie-street.jpg', '/images/nowness/oi-vintage-leather-jacket-car.jpg', '/images/overit-brand/im-over-it-tee-cream-sofa.jpg'],
+    alts: {
+      image: 'New York: The Art of Making It on a leather sofa',
+      interior: "I'm Over It tee on a leather sofa",
+      gallery: ['OVER IT hoodie on the street', 'Vintage leather jacket by a car', "I'm Over It Heavyweight Tee in cream on a sofa"],
+    },
   },
   {
     slug: 'tokyo',
@@ -207,13 +232,17 @@ export const stores: StoreLocation[] = [
     intro: 'A concrete-and-cedar pavilion on the backstreets between Harajuku and Shibuya.',
     description: [
       'Designed with a Tokyo studio, the pavilion pairs board-formed concrete with Japanese cedar and a sunken central courtyard planted with maples.',
-      'Tokyo carries exclusive collaborations with Japanese denim and knit makers, alongside Café OVER IT’s first kissaten-style counter.',
+      'Tokyo carries exclusive collaborations with Japanese denim and knit makers, alongside a quiet reading counter stocked with OVER IT Publishing monographs.',
     ],
-    services: ['Café OVER IT', 'Japan Exclusives', 'Denim Hemming', 'Tax-Free Shopping'],
-    image: '/images/stores/tokyo.jpg',
-    interior: '/images/stores/interior-3.jpg',
-    gallery: ['/images/stores/tokyo-2.jpg', '/images/stores/tokyo-3.jpg', '/images/stores/interior-1.jpg'],
-    cafe: 'cafe-tokyo',
+    services: ['Monograph Library', 'Japan Exclusives', 'Denim Hemming', 'Tax-Free Shopping'],
+    image: '/images/overit-brand/tokyo-night-book.jpg',
+    interior: '/images/nowness/oi-mushroom-lamp-olive-ceramic.jpg',
+    gallery: ['/images/overit-brand/book-burgundy-circle-cover.jpg', '/images/nowness/oi-collectible-photo-book.jpg', '/images/nowness/oi-hardcover-book-burgundy.jpg'],
+    alts: {
+      image: 'OVER IT: Tokyo After Hours photo book',
+      interior: 'Olive ceramic mushroom lamp',
+      gallery: ['Tokyo: Burgundy Circle Monograph cover', 'Collectible OVER IT photo book', 'Burgundy hardcover book'],
+    },
   },
 ]
 
@@ -227,160 +256,140 @@ export const regions: { id: Region | 'all'; label: string }[] = [
 ]
 
 /* ----------------------------------------------------------------------------
- * Hospitality
+ * OVER IT Gallery (art spaces inside the Lisbon and Porto flagships; route: /hospitality)
  * --------------------------------------------------------------------------*/
 
-export interface Cafe {
+export interface GallerySpace {
   slug: string
   name: string
   storeSlug: string
   city: string
   blurb: string
-  seats: number
+  /** Exhibition floor area in m². */
+  area: number
   hours: WeeklyHours
   image: string
-  /** Signature item only available at this location. */
-  signature: { name: string; description: string; price: number }
+  imageAlt: string
+  /** The exhibition currently on view at this space. */
+  exhibition: { title: string; description: string; dates: string }
 }
 
-export const cafes: Cafe[] = [
+export const gallerySpaces: GallerySpace[] = [
   {
-    slug: 'cafe-lisbon',
-    name: 'Café OVER IT Lisbon',
+    slug: 'gallery-lisbon',
+    name: 'OVER IT Gallery Lisbon',
     storeSlug: 'lisbon',
     city: 'Lisbon',
-    blurb: 'In the courtyard of the old pharmacy, under a lemon tree. Breakfast from 8:30.',
-    seats: 40,
-    hours: [h('09:30', '19:00'), h('08:30', '20:00'), h('08:30', '20:00'), h('08:30', '20:00'), h('08:30', '21:00'), h('08:30', '21:00'), h('09:00', '21:00')],
-    image: '/images/stores/cafe-garden.jpg',
-    signature: { name: 'Pastel de Nata Affogato', description: 'Warm custard tart, espresso, salted caramel gelato.', price: 6.5 },
+    blurb: 'Three white rooms around the old pharmacy courtyard. Exhibitions change every eight weeks.',
+    area: 140,
+    hours: [h('11:00', '19:00'), h('10:00', '20:00'), h('10:00', '20:00'), h('10:00', '20:00'), h('10:00', '22:00'), h('10:00', '22:00'), h('10:00', '22:00')],
+    image: '/images/nowness/oi-im-over-it-black-tee-gallery.jpg',
+    imageAlt: "The I'm Over It tee in black, photographed in the OVER IT Gallery",
+    exhibition: { title: 'Mendo Dornellas: Darkroom', description: 'Silver gelatin prints from the darkroom of Mendo Dornellas, shown alongside the monograph.', dates: '12 Dec 2026 – 22 Feb 2027' },
   },
   {
-    slug: 'cafe-porto',
-    name: 'Café OVER IT Porto',
+    slug: 'gallery-porto',
+    name: 'OVER IT Gallery Porto',
     storeSlug: 'porto',
     city: 'Porto',
-    blurb: 'A standing espresso bar on Rua das Flores, roasting in small batches every Thursday.',
-    seats: 18,
-    hours: [null, h('09:00', '19:30'), h('09:00', '19:30'), h('09:00', '19:30'), h('09:00', '19:30'), h('09:00', '19:30'), h('09:30', '19:30')],
-    image: '/images/stores/cafe-front.jpg',
-    signature: { name: 'Port Tonic Cold Brew', description: '18-hour cold brew, white port, tonic, orange peel.', price: 7 },
-  },
-  {
-    slug: 'cafe-paris',
-    name: 'Café OVER IT Paris',
-    storeSlug: 'paris',
-    city: 'Paris',
-    blurb: 'A courtyard café in the Marais with a short all-day menu and natural wine after five.',
-    seats: 32,
-    hours: [h('11:00', '19:00'), h('09:00', '20:00'), h('09:00', '20:00'), h('09:00', '20:00'), h('09:00', '22:00'), h('09:00', '22:00'), h('09:30', '22:00')],
-    image: '/images/stores/cafe-window.jpg',
-    signature: { name: 'Brown Butter Financier', description: 'Baked to order, served with crème fraîche.', price: 5 },
-  },
-  {
-    slug: 'cafe-new-york',
-    name: 'Café OVER IT New York',
-    storeSlug: 'new-york',
-    city: 'New York',
-    blurb: 'A walk-up espresso bar at the back of the Mercer Street loft. Open early for the neighbourhood.',
-    seats: 24,
-    hours: [h('09:00', '19:00'), h('07:30', '20:00'), h('07:30', '20:00'), h('07:30', '20:00'), h('07:30', '20:00'), h('07:30', '21:00'), h('08:30', '21:00')],
-    image: '/images/stores/cafe-bar.jpg',
-    signature: { name: 'Black Sesame Soft Serve', description: 'Toasted black sesame, sea salt, olive oil.', price: 7.5 },
-  },
-  {
-    slug: 'cafe-tokyo',
-    name: 'Café OVER IT Tokyo',
-    storeSlug: 'tokyo',
-    city: 'Tokyo',
-    blurb: 'A kissaten-style counter overlooking the maple courtyard. Hand-poured coffee only.',
-    seats: 14,
-    hours: everyDay('10:00', '20:00'),
-    image: '/images/stores/cafe-pourover.jpg',
-    signature: { name: 'Hojicha Cortado', description: 'Roasted green tea, single espresso, steamed oat milk.', price: 6 },
+    blurb: 'A single granite-walled room above the Rua das Flores store, given over to ceramics and sculptural objects.',
+    area: 85,
+    hours: [null, h('10:00', '19:30'), h('10:00', '19:30'), h('10:00', '19:30'), h('10:00', '19:30'), h('10:00', '19:30'), h('10:00', '19:30')],
+    image: '/images/nowness/oi-eye-tee-gallery-sofa.jpg',
+    imageAlt: 'The OVER IT eye tee on a sofa in the gallery',
+    exhibition: { title: 'The Eye, In Clay', description: 'Hand-thrown lamps and vessels from our ceramic studio, each carrying the OVER IT eye.', dates: '28 Nov 2026 – 31 Jan 2027' },
   },
 ]
 
-export interface MenuItem {
+export interface ProgrammeItem {
   name: string
   description?: string
-  price: number // EUR base, formatted via StoreContext
+  /** EUR base, formatted via StoreContext. Omit for free entry. */
+  price?: number
   tag?: string
+  /** Optional link, e.g. to the product page of an object or monograph. */
+  to?: string
 }
 
-export interface MenuSection {
+export interface ProgrammeSection {
   title: string
-  items: MenuItem[]
+  items: ProgrammeItem[]
 }
 
-export const menu: MenuSection[] = [
+/** The OVER IT Gallery programme: exhibitions, objects, monographs and talks. */
+export const programme: ProgrammeSection[] = [
   {
-    title: 'Coffee',
+    title: 'Exhibitions',
     items: [
-      { name: 'Espresso', description: 'House blend — Brazil & Ethiopia', price: 2.5 },
-      { name: 'Cortado', price: 3.2 },
-      { name: 'Flat White', price: 3.8 },
-      { name: 'Filter of the Week', description: 'Rotating single origin, hand-poured', price: 4.5, tag: 'Seasonal' },
-      { name: 'Cold Brew', description: 'Steeped 18 hours', price: 4.5 },
+      { name: 'Mendo Dornellas: Darkroom', description: 'Lisbon · 12 Dec 2026 – 22 Feb 2027', tag: 'Now Showing' },
+      { name: 'The Eye, In Clay', description: 'Porto · 28 Nov 2026 – 31 Jan 2027', tag: 'Now Showing' },
+      { name: 'Tokyo After Hours', description: 'Lisbon · Night photographs from the monograph · from 6 Mar 2027', tag: 'Upcoming' },
+      { name: 'People Who Make Things', description: 'Porto · Portraits of the makers behind OVER IT · from 13 Feb 2027', tag: 'Upcoming' },
     ],
   },
   {
-    title: 'Not Coffee',
+    title: 'Objects',
     items: [
-      { name: 'Ceremonial Matcha', price: 4.8 },
-      { name: 'Hojicha Latte', price: 4.5 },
-      { name: 'Hot Chocolate', description: '70% single-origin, oat or whole milk', price: 4.5 },
-      { name: 'Fresh Orange Juice', price: 4 },
+      { name: 'Ceramic Eye Table Lamp', description: 'Hand-thrown stoneware, glazed one at a time', price: 345, tag: 'Signature', to: '/products/ceramic-eye-table-lamp' },
+      { name: 'Burgundy Stacked Ceramic Lamp', description: 'Stacked forms in a deep burgundy glaze', price: 295, to: '/products/burgundy-stacked-ceramic-lamp' },
+      { name: 'Mushroom Table Lamp Olive', description: 'Olive glaze, linen shade', price: 265, to: '/products/mushroom-table-lamp-olive' },
+      { name: 'Ceramic Objects Collection', description: 'Sculptural vessels made in small batches', price: 185, to: '/products/ceramic-objects-collection' },
     ],
   },
   {
-    title: 'Bakery',
+    title: 'Monographs',
     items: [
-      { name: 'Pastel de Nata', price: 1.8, tag: 'Signature' },
-      { name: 'Cardamom Bun', price: 3.5 },
-      { name: 'Olive Oil Cake', description: 'Lemon, Alentejo olive oil', price: 4.5 },
-      { name: 'Sourdough Toast', description: 'Cultured butter, sea salt, seasonal jam', price: 5.5 },
+      { name: 'Mendo Dornellas: Darkroom', description: 'Cloth-bound, published by OVER IT Publishing', price: 75, tag: 'On View', to: '/products/mendo-dornellas-darkroom-book' },
+      { name: 'Mendo Dornellas: Red Edition', price: 85, to: '/products/mendo-dornellas-red-edition-book' },
+      { name: 'OVER IT: Tokyo After Hours', price: 65, to: '/products/tokyo-after-hours-book' },
+      { name: 'New York: The Art of Making It', price: 70, to: '/products/new-york-art-of-making-it-book' },
+      { name: 'Tokyo: Burgundy Circle Monograph', price: 60, to: '/products/tokyo-burgundy-circle-monograph' },
+      { name: 'Behind The Lens', price: 65, to: '/products/behind-the-lens-book' },
     ],
   },
   {
-    title: 'Treats',
+    title: 'Talks',
     items: [
-      { name: 'OVER IT Soft Serve', description: 'Milk, vanilla bean — add a topping', price: 5 },
-      { name: 'Affogato', price: 5.5 },
-      { name: 'Cereal Sundae', description: 'Toasted cornflake milk, honeycomb, cream', price: 7, tag: 'New' },
+      { name: 'In Conversation: The Night Photographers', description: 'Lisbon · Thursday 15 Jan 2027, 19:00 · RSVP via our list' },
+      { name: 'Studio Visit: The Ceramicist', description: 'Porto · Saturday 24 Jan 2027, 11:00 · RSVP via our list' },
+      { name: 'Monograph Signing: Mendo Dornellas', description: 'Lisbon · Saturday 7 Feb 2027, 17:00', tag: 'New' },
     ],
   },
 ]
 
-export interface HospitalityFeature {
+export interface GalleryFeature {
   eyebrow: string
   title: string
   body: string
   image: string
+  imageAlt: string
   cta?: { label: string; to: string }
 }
 
-export const hospitalityFeatures: HospitalityFeature[] = [
+export const galleryFeatures: GalleryFeature[] = [
   {
-    eyebrow: 'The Roastery',
-    title: 'Roasted in Porto, Every Thursday',
-    body: 'All five cafés pour coffee roasted in small batches above our Porto store. We buy directly from three farms in Minas Gerais and Sidama and publish what we pay.',
-    image: '/images/stores/cafe-tools.jpg',
+    eyebrow: 'The Collection',
+    title: 'Objects & Monographs, Curated In-House',
+    body: 'Every lamp, vessel and book shown in the gallery is made or published by OVER IT. Pieces from each exhibition are available to take home, in store and online.',
+    image: '/images/overit-brand/ceramic-objects-interior.jpg',
+    imageAlt: 'Sculptural OVER IT ceramic objects in an interior',
+    cta: { label: 'Shop Objects & Books', to: '/collections/home-objects' },
   },
   {
     eyebrow: 'Events',
     title: 'After Hours',
-    body: 'Listening sessions, book launches and supper clubs in our store courtyards. Seats are released to members of our list first.',
-    image: '/images/stores/restaurant.jpg',
+    body: 'Artist talks, monograph launches and late viewings in the gallery rooms. Places are released to members of our list first.',
+    image: '/images/overit-brand/burgundy-stack-lamp-interior.jpg',
+    imageAlt: 'Burgundy stacked ceramic lamp lighting a room in the evening',
     cta: { label: 'Join the List', to: '/pages/contact' },
   },
 ]
 
-export const hospitalityGallery: { src: string; alt: string }[] = [
-  { src: '/images/stores/cafe-latte.jpg', alt: 'Latte art in ceramic cups' },
-  { src: '/images/stores/cafe-interior.jpg', alt: 'Café interior with long wooden tables' },
-  { src: '/images/stores/cafe-espresso.jpg', alt: 'Iced espresso in a glass on a white table' },
-  { src: '/images/stores/cafe-cheers.jpg', alt: 'Two flat whites toasted across a table' },
-  { src: '/images/stores/cafe-hall.jpg', alt: 'Daylight café hall with industrial windows' },
-  { src: '/images/stores/cafe-beans.jpg', alt: 'Freshly ground coffee in a portafilter' },
+export const galleryWall: { src: string; alt: string }[] = [
+  { src: '/images/nowness/oi-ceramic-lamp-sideboard.jpg', alt: 'Ceramic lamp on a sideboard' },
+  { src: '/images/nowness/oi-sculptural-lamp-bookshelf.jpg', alt: 'Sculptural lamp beside a bookshelf' },
+  { src: '/images/nowness/oi-collectible-photo-book.jpg', alt: 'Collectible OVER IT photo book' },
+  { src: '/images/nowness/oi-editorial-photo-book-leather.jpg', alt: 'Editorial photo book on a leather surface' },
+  { src: '/images/nowness/oi-hardcover-book-burgundy.jpg', alt: 'Burgundy hardcover monograph' },
+  { src: '/images/nowness/oi-mushroom-lamp-olive-ceramic.jpg', alt: 'Olive ceramic mushroom lamp' },
 ]

@@ -196,7 +196,7 @@ function FeaturedDrop({ release, now, onComplete }: { release: Release; now: num
   return (
     <section aria-labelledby="featured-drop" className="mx-auto max-w-[1440px] px-5 md:px-10">
       <div className="grid md:grid-cols-2 gap-6 md:gap-12 lg:gap-16 items-start">
-        <div className="relative aspect-[4/5] bg-tile overflow-hidden">
+        <div className="relative aspect-[4/5] bg-white overflow-hidden">
           <img
             src={release.image}
             alt={release.title}
@@ -249,7 +249,7 @@ function FeaturedDrop({ release, now, onComplete }: { release: Release; now: num
                 {items.slice(0, 3).map((p) => (
                   <li key={p.id}>
                     <Link to={`/products/${p.slug}`} className="group block">
-                      <div className="aspect-[4/5] bg-tile overflow-hidden">
+                      <div className="aspect-[4/5] bg-white overflow-hidden">
                         <img src={p.images[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                       </div>
                       <p className="text-[11px] md:text-[12px] font-medium mt-2 leading-snug line-clamp-1">{p.title}</p>
@@ -287,14 +287,14 @@ function UpcomingRow({ release, now, onComplete }: { release: Release; now: numb
         </div>
 
         {/* Image — beside info on mobile, own column on desktop */}
-        <div className="hidden md:block aspect-[4/5] bg-tile overflow-hidden">
+        <div className="hidden md:block aspect-[4/5] bg-white overflow-hidden">
           <img src={release.image} alt={release.title} loading="lazy" className="h-full w-full object-cover" />
         </div>
 
         {/* Info */}
         <div className="min-w-0">
           <div className="flex gap-3 md:block">
-            <div className="md:hidden w-[84px] shrink-0 aspect-[4/5] bg-tile overflow-hidden">
+            <div className="md:hidden w-[84px] shrink-0 aspect-[4/5] bg-white overflow-hidden">
               <img src={release.image} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="min-w-0">
@@ -348,7 +348,7 @@ function ArchiveTile({ release }: { release: Release }) {
   return (
     <li className="group">
       <Link to={release.shopTo} className="block">
-        <div className="relative aspect-[4/5] bg-tile overflow-hidden">
+        <div className="relative aspect-[4/5] bg-white overflow-hidden">
           <img
             src={release.image}
             alt={release.title}
@@ -361,7 +361,7 @@ function ArchiveTile({ release }: { release: Release }) {
           {thumbs.length ? (
             <div className="absolute bottom-0 inset-x-0 hidden md:flex gap-1.5 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
               {thumbs.map((p) => (
-                <div key={p.id} className="w-14 aspect-[4/5] bg-tile overflow-hidden border border-white">
+                <div key={p.id} className="w-14 aspect-[4/5] bg-white overflow-hidden border border-white">
                   <img src={p.images[0]} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
                 </div>
               ))}
@@ -396,7 +396,7 @@ function MyAlerts({ items, now }: { items: { alert: { email: string }; release: 
             const status = releaseStatus(release, now)
             return (
               <li key={release.id} className="flex items-center gap-3 md:gap-5 p-3 md:p-4">
-                <div className="w-12 md:w-14 aspect-[4/5] bg-tile overflow-hidden shrink-0">
+                <div className="w-12 md:w-14 aspect-[4/5] bg-white overflow-hidden shrink-0">
                   <img src={release.image} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div className="min-w-0 flex-1">

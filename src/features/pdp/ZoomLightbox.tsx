@@ -143,7 +143,7 @@ export default function ZoomLightbox({ images, index, onIndexChange, onClose, ti
         </div>
       </div>
 
-      <div className="relative flex-1 min-h-0 flex items-center justify-center bg-tile">
+      <div className="relative flex-1 min-h-0 flex items-center justify-center bg-white">
         <div
           ref={stage}
           onClick={onStageClick}
@@ -197,7 +197,7 @@ export default function ZoomLightbox({ images, index, onIndexChange, onClose, ti
               onClick={() => onIndexChange(i)}
               aria-label={`View image ${i + 1}`}
               aria-current={i === index}
-              className={`shrink-0 h-16 w-[52px] md:h-20 md:w-16 bg-tile border transition-colors ${i === index ? 'border-black' : 'border-transparent hover:border-neutral-400'}`}
+              className={`shrink-0 h-16 w-[52px] md:h-20 md:w-16 bg-white border transition-colors ${i === index ? 'border-black' : 'border-transparent hover:border-neutral-400'}`}
             >
               <img src={img.src} alt="" className="h-full w-full object-cover" loading="lazy" />
             </button>

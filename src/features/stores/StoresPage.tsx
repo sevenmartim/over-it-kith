@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { cafes, regions, stores as allStores, type Region, type StoreLocation } from './data'
+import { gallerySpaces, regions, stores as allStores, type Region, type StoreLocation } from './data'
 import { openStatus } from './hours'
 import StoreMap, { type MapView } from './StoreMap'
 import { OpenBadge, StoreDetail } from './StoreParts'
@@ -11,7 +11,7 @@ export interface StoresPageProps {
   stores?: StoreLocation[]
   /** Hero image path. */
   heroImage?: string
-  /** Where the hospitality CTA links. Defaults to /hospitality. */
+  /** Where the OVER IT Gallery CTA links. Defaults to /hospitality (route kept for existing links). */
   hospitalityHref?: string
 }
 
@@ -22,7 +22,7 @@ type RegionFilter = Region | 'all'
  * dot-matrix map with pins, store list, and a full detail panel for the selected store.
  * Selection is mirrored to `?store=<slug>` so locations are linkable.
  */
-export default function StoresPage({ stores = allStores, heroImage = '/images/stores/stores-hero.jpg', hospitalityHref = '/hospitality' }: StoresPageProps) {
+export default function StoresPage({ stores = allStores, heroImage = '/images/overit-brand/burgundy-stack-lamp-interior.jpg', hospitalityHref = '/hospitality' }: StoresPageProps) {
   const [params, setParams] = useSearchParams()
   const [region, setRegion] = useState<RegionFilter>('all')
   const [openOnly, setOpenOnly] = useState(false)
@@ -70,13 +70,13 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/st
     <div className="bg-white">
       {/* Hero */}
       <section className="relative h-[62vh] min-h-[420px] max-h-[720px] overflow-hidden bg-tile">
-        <img src={heroImage} alt="Inside an OVER IT flagship" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={heroImage} alt="Burgundy stacked ceramic lamp in a warmly lit OVER IT interior" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 md:px-10 pb-10 md:pb-14 text-white">
           <p className="micro">Flagship Stores</p>
           <h1 className="mt-3 text-[34px] md:text-[56px] font-normal leading-[1.02]">Visit OVER IT</h1>
           <p className="mt-4 max-w-[520px] text-[14px] md:text-[15px] leading-relaxed text-white/90">
-            {stores.length} flagships across {countries} countries — each with its own character, most with a café. Built from old buildings, made for long visits.
+            {stores.length} flagships across {countries} countries — each with its own character, two with an art gallery. Built from old buildings, made for long visits.
           </p>
         </div>
       </section>
@@ -177,7 +177,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/st
                             {s.address[0]}, {s.neighborhood}
                           </p>
                           <OpenBadge hours={s.hours} timezone={s.timezone} comingSoon={s.status === 'coming-soon'} className="mt-3 text-[10px]" />
-                          {s.cafe ? <p className="micro text-[10px] text-muted mt-1.5">+ Café OVER IT</p> : null}
+                          {s.gallerySpace ? <p className="micro text-[10px] text-muted mt-1.5">+ OVER IT Gallery</p> : null}
                         </div>
                       </button>
                     </li>
@@ -212,7 +212,7 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/st
                 className="group text-left shrink-0 w-[62%] sm:w-[40%] md:w-auto snap-start"
               >
                 <div className="relative aspect-[3/4] bg-tile overflow-hidden">
-                  <img src={s.image} alt={`${s.name}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                  <img src={s.image} alt={`${s.name}: ${s.alts.image}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                   <p className="absolute bottom-4 left-4 text-white text-[18px] font-semibold">{s.city}</p>
                 </div>
@@ -223,21 +223,21 @@ export default function StoresPage({ stores = allStores, heroImage = '/images/st
         </section>
       </div>
 
-      {/* Hospitality teaser */}
+      {/* OVER IT Gallery teaser */}
       <section className="mt-20 md:mt-28 bg-tile">
         <div className="mx-auto max-w-[1440px] grid md:grid-cols-2">
           <div className="aspect-[4/3] md:aspect-auto md:min-h-[520px] overflow-hidden">
-            <img src="/images/stores/cafe-sign.jpg" alt="Café OVER IT interior with illuminated sign" loading="lazy" className="h-full w-full object-cover" />
+            <img src="/images/nowness/oi-im-over-it-black-tee-gallery.jpg" alt="The I'm Over It tee in black, photographed in the OVER IT Gallery" loading="lazy" className="h-full w-full object-cover" />
           </div>
           <div className="flex flex-col justify-center px-6 py-12 md:px-16 lg:px-24">
-            <p className="micro text-muted">Hospitality</p>
-            <h2 className="mt-3 text-[28px] md:text-[40px] font-normal leading-[1.05]">Café OVER IT</h2>
+            <p className="micro text-muted">Art Gallery</p>
+            <h2 className="mt-3 text-[28px] md:text-[40px] font-normal leading-[1.05]">OVER IT Gallery</h2>
             <p className="mt-4 text-[14px] md:text-[15px] leading-relaxed text-neutral-700 max-w-[440px]">
-              Coffee roasted in Porto, pastries baked each morning and soft serve all year. Find us inside {cafes.length} of our flagships.
+              Rotating exhibitions, sculptural objects, and photography monographs curated in-house. Visit our gallery spaces in {gallerySpaces.map((g) => g.city).join(' and ')}.
             </p>
             <div className="mt-8">
               <Link to={hospitalityHref} className="btn-black">
-                Explore Hospitality
+                Explore Gallery
               </Link>
             </div>
           </div>

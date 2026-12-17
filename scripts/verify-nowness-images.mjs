@@ -41,7 +41,7 @@ for (const f of brandFiles) {
 
 const nonBrand = [...usedPaths].filter((p) => !p.startsWith('nowness/'))
 
-const catalogSrc = ['src/data/products.ts', 'src/features/catalog/catalog.ts']
+const catalogSrc = ['src/data/overitBrand.ts']
   .map((f) => readFileSync(join(root, f), 'utf8'))
   .join('\n')
 const knownSlugs = new Set([...catalogSrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)].map((m) => m[1]))

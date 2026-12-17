@@ -93,7 +93,7 @@ export const infoContent: Record<InfoSlug, InfoContent> = {
     eyebrow: 'Our Story',
     title: `About ${brand.name}`,
     intro: brand.tagline,
-    hero: { src: '/images/hero/lookbook.jpg', mobileSrc: '/images/hero/lookbook-mobile.jpg', alt: `${brand.name} Winter 2026 lookbook` },
+    hero: { src: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg', mobileSrc: '/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg', alt: `The ${brand.name} crew on a studio sofa in Winter 2026 tees and denim` },
     sections: [
       {
         id: 'story',
@@ -107,7 +107,7 @@ export const infoContent: Record<InfoSlug, InfoContent> = {
         id: 'craft',
         heading: 'Craft',
         blocks: [
-          { type: 'image', src: '/images/editorial/ed-05.jpg', alt: `${brand.name} atelier detail`, caption: 'Atelier Essentials — garment-dyed in Barcelos.' },
+          { type: 'image', src: '/images/overit-brand/denim-jeans-eye-patch-detail.jpg', alt: `Close-up of the embroidered ${brand.name} eye patch on selvedge denim`, caption: 'Eye Patch Selvedge Jean — finished by hand in northern Portugal.' },
           { type: 'p', text: 'Our fleece is knitted and garment-dyed in Barcelos. Our leathers are tanned in Alcanena. Our knitwear is hand-finished in Guimarães. We visit every partner each season and publish the full list of our suppliers.' },
         ],
       },

@@ -49,7 +49,7 @@ function OrderRow({ order, defaultOpen }: { order: Order; defaultOpen?: boolean 
       >
         <div className="hidden sm:flex -space-x-3 shrink-0">
           {thumbs.slice(0, 3).map((p, i) => (
-            <div key={p.id + i} className="w-12 aspect-[4/5] bg-tile border border-white">
+            <div key={p.id + i} className="w-12 aspect-[4/5] bg-white border border-white">
               <img src={p.images[0]} alt="" className="h-full w-full object-cover" loading="lazy" />
             </div>
           ))}
@@ -91,7 +91,7 @@ function OrderRow({ order, defaultOpen }: { order: Order; defaultOpen?: boolean 
                 if (!p) return null
                 return (
                   <li key={l.productId + l.size + i} className="flex gap-4 py-4">
-                    <Link to={`/products/${p.slug}`} className="w-20 aspect-[4/5] bg-tile shrink-0">
+                    <Link to={`/products/${p.slug}`} className="w-20 aspect-[4/5] bg-white shrink-0">
                       <img src={p.images[0]} alt={p.title} className="h-full w-full object-cover" loading="lazy" />
                     </Link>
                     <div className="flex-1 text-[13px]">

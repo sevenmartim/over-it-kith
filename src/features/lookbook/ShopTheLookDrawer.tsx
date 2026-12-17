@@ -113,7 +113,7 @@ export default function ShopTheLookDrawer({ open, onClose, look }: ShopTheLookDr
             {items.map((p) => (
               <li key={p.id} className="p-5 border-b border-hair">
                 <div className="flex gap-4">
-                  <Link to={`/products/${p.slug}`} onClick={onClose} className="w-24 aspect-[4/5] bg-tile overflow-hidden shrink-0 block">
+                  <Link to={`/products/${p.slug}`} onClick={onClose} className="w-24 aspect-[4/5] bg-white overflow-hidden shrink-0 block">
                     <img src={p.images[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
                   </Link>
                   <div className="flex-1 min-w-0">

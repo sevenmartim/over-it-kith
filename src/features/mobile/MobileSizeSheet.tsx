@@ -52,7 +52,7 @@ export default function MobileSizeSheet({ open, product, selected, onSelect, onC
           </button>
         </div>
         <div className="flex gap-3 px-4 pt-4">
-          <div className="h-[75px] w-[60px] shrink-0 bg-tile overflow-hidden">
+          <div className="h-[75px] w-[60px] shrink-0 bg-white overflow-hidden">
             <img src={product.images[0]} alt="" className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0">

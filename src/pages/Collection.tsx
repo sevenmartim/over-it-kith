@@ -137,7 +137,7 @@ function Lookbook() {
                   {items.map((p) => (
                     <li key={p.id}>
                       <Link to={`/products/${p.slug}`} className="flex items-center gap-4 group">
-                        <span className="w-16 aspect-[4/5] bg-tile overflow-hidden shrink-0">
+                        <span className="w-16 aspect-[4/5] bg-white overflow-hidden shrink-0">
                           <img src={p.images[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
                         </span>
                         <span className="text-[13px]">

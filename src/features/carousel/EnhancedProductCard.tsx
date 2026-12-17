@@ -39,7 +39,7 @@ export interface EnhancedProductCardProps {
 }
 
 /**
- * Kith product tile: square #F2F2F2 packshot with zero chrome at rest, hover crossfade to the
+ * Kith product tile: square #FFFFFF packshot with zero chrome at rest, hover crossfade to the
  * lifestyle image, optional outlined tag above a Georgia title, "€65,00 EUR" price, round colour
  * swatches below the price, and a desktop-only hover Quick-Add size strip.
  */
@@ -113,8 +113,8 @@ export default function EnhancedProductCard({
 
   return (
     <article className={`group/card relative ${className}`} aria-label={current.title}>
-      {/* Kith: square #F2F2F2 tile, no border/badge at rest; hover crossfades to the 2nd image */}
-      <div className="relative aspect-square bg-tile overflow-hidden">
+      {/* Kith: square #FFFFFF (pure white) tile, no border/badge at rest; hover crossfades to the 2nd image */}
+      <div className="relative aspect-square bg-white overflow-hidden">
         <Link to={href} aria-label={`${current.title} — ${current.color.name}`} className="block h-full w-full" draggable={false}>
           <img
             key={primary}

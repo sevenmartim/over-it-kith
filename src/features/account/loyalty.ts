@@ -83,11 +83,11 @@ export interface Drop {
 }
 
 const dropSeeds: { id: string; title: string; releaseAt: string; minTier: TierId; earlyHours: number; slug: string }[] = [
-  { id: 'drop-shearling-rider', title: 'Shearling Rider — Final Run', releaseAt: '2026-12-22T10:00:00.000Z', minTier: 'member', earlyHours: 12, slug: 'shearling-rider-jacket-brown' },
-  { id: 'drop-prism-runner', title: 'Prism Runner — Winter Colourway', releaseAt: '2027-01-08T10:00:00.000Z', minTier: 'insider', earlyHours: 24, slug: 'prism-runner-multi' },
-  { id: 'drop-overcoat', title: 'Oversized Overcoat — Powder', releaseAt: '2027-01-15T10:00:00.000Z', minTier: 'insider', earlyHours: 24, slug: 'womens-overcoat-powder-blue' },
-  { id: 'drop-parka', title: 'Technical Shell Parka — Black', releaseAt: '2027-01-29T10:00:00.000Z', minTier: 'early-access', earlyHours: 48, slug: 'technical-shell-parka-olive' },
-  { id: 'drop-cardigan', title: 'Atelier Cashmere Cardigan', releaseAt: '2027-02-12T10:00:00.000Z', minTier: 'inner-circle', earlyHours: 72, slug: 'shawl-collar-cardigan-charcoal' },
+  { id: 'drop-shearling-rider', title: 'Washed Leather Jacket — Final Run', releaseAt: '2026-12-22T10:00:00.000Z', minTier: 'member', earlyHours: 12, slug: 'washed-leather-jacket-brown' },
+  { id: 'drop-prism-runner', title: 'Canvas Field Backpack — Olive', releaseAt: '2027-01-08T10:00:00.000Z', minTier: 'insider', earlyHours: 24, slug: 'over-it-canvas-field-backpack-olive' },
+  { id: 'drop-overcoat', title: 'Eye Knit Cardigan — Ecru', releaseAt: '2027-01-15T10:00:00.000Z', minTier: 'insider', earlyHours: 24, slug: 'over-it-eye-knit-cardigan-ecru' },
+  { id: 'drop-parka', title: 'Eye Knit Cardigan — Black', releaseAt: '2027-01-29T10:00:00.000Z', minTier: 'early-access', earlyHours: 48, slug: 'over-it-eye-knit-cardigan-black' },
+  { id: 'drop-cardigan', title: 'Ceramic Eye Table Lamp — Numbered Edition', releaseAt: '2027-02-12T10:00:00.000Z', minTier: 'inner-circle', earlyHours: 72, slug: 'ceramic-eye-table-lamp' },
 ]
 
 export const drops: Drop[] = dropSeeds

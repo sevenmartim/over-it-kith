@@ -2,8 +2,8 @@
  * Every image in the Films feature goes through `img()` so it resolves correctly both at `/`
  * and under a GitHub Pages sub-path (e.g. `/over-it-kith/`). `BASE_URL` always ends with `/`.
  *
- *   img('stores/lisbon.jpg')          → `${BASE_URL}images/stores/lisbon.jpg`
- *   img('/images/products/x.jpg')     → `${BASE_URL}images/products/x.jpg` (catalog paths)
+ *   img('overit-brand/x.jpg')        → `${BASE_URL}images/overit-brand/x.jpg`
+ *   img('/images/nowness/oi-x.jpg')   → `${BASE_URL}images/nowness/oi-x.jpg` (absolute paths)
  */
 export function img(path: string): string {
   const base = import.meta.env.BASE_URL

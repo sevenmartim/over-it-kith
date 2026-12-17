@@ -152,7 +152,7 @@ function Overview({ account, go }: { account: AccountState; go: (v: AccountView)
           <div className="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-3">
             {[...wishlist.items].reverse().slice(0, 5).map(({ product: p }, i) => (
               <Link key={p.id} to={`/products/${p.slug}`} className={`group block ${i >= 3 ? 'hidden md:block' : ''}`}>
-                <div className="aspect-[4/5] bg-tile overflow-hidden">
+                <div className="aspect-[4/5] bg-white overflow-hidden">
                   <img src={p.images[0]} alt={p.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" loading="lazy" />
                 </div>
                 <p className="text-[11px] md:text-[12px] mt-2 truncate">{p.title}</p>
@@ -315,7 +315,7 @@ export default function AccountPage({ defaultView = 'overview', syncWithUrl = tr
                   <p className="text-[12px] text-muted mt-1 inline-flex items-center gap-1">View saved items <ChevronRight width={12} height={12} /></p>
                 </button>
                 <button onClick={() => go('loyalty')} className="relative overflow-hidden bg-black text-white p-5 md:p-6 text-left group">
-                  <img src="/images/editorial/ed-09.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-700 group-hover:scale-[1.04]" />
+                  <img src="/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-700 group-hover:scale-[1.04]" />
                   <span className="relative block">
                     <span className="micro !text-[10px] text-white/70 block">Loyalty</span>
                     <span className="text-[18px] md:text-[20px] font-semibold mt-2 block leading-tight">Early Access, earned.</span>

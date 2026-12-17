@@ -41,7 +41,7 @@ function UpsellCard({ product }: { product: Product }) {
   }
   return (
     <li className="w-[148px] shrink-0 snap-start">
-      <div className="aspect-[4/5] bg-tile overflow-hidden">
+      <div className="aspect-[4/5] bg-white overflow-hidden">
         <img src={product.images[0]} alt={product.title} loading="lazy" className="h-full w-full object-cover" />
       </div>
       <p className="text-[12px] font-medium leading-snug mt-2 line-clamp-1">{product.title}</p>
@@ -124,7 +124,7 @@ export default function EnhancedCartDrawer({ open, onClose, onCheckout, upsellCo
           <ul className="divide-y divide-hair">
             {lines.map((l) => (
               <li key={l.key} className="flex gap-4 p-5">
-                <Link to={`/products/${l.product.slug}`} onClick={close} className="w-[92px] shrink-0 aspect-[4/5] bg-tile overflow-hidden">
+                <Link to={`/products/${l.product.slug}`} onClick={close} className="w-[92px] shrink-0 aspect-[4/5] bg-white overflow-hidden">
                   <img src={l.product.images[0]} alt={l.product.title} className="h-full w-full object-cover" />
                 </Link>
                 <div className="flex-1 min-w-0 flex flex-col">

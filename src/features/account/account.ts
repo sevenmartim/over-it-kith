@@ -139,10 +139,10 @@ function demoRecord(): AccountRecord {
       { id: 'addr-demo-2', firstName: 'Alex', lastName: 'Moreira', company: 'Studio Norte', address1: 'Rua das Flores 88', city: 'Porto', postalCode: '4050-265', country: 'Portugal', isDefault: false },
     ],
     orders: [
-      buildOrder('OI-480217', '2026-12-11T15:42:00.000Z', 'shipped', [line('technical-shell-parka-olive', 'M'), line('foam-trucker-cap-white', 'OS')], shipTo, 'CTT RR482917305PT'),
-      buildOrder('OI-471905', '2026-11-20T11:05:00.000Z', 'delivered', [line('williams-hoodie-heather-grey', 'M'), line('court-runner-burgundy', '42')], shipTo),
-      buildOrder('OI-455310', '2026-10-02T18:21:00.000Z', 'delivered', [line('raw-selvedge-denim-indigo', 'M'), line('shawl-collar-cardigan-charcoal', 'M')], shipTo),
-      buildOrder('OI-439882', '2026-08-15T09:33:00.000Z', 'returned', [line('classic-logo-tee-black', 'L', 2)], shipTo),
+      buildOrder('OI-480217', '2026-12-11T15:42:00.000Z', 'shipped', [line('washed-leather-jacket-brown', 'M'), line('eye-logo-washed-cap-burgundy', 'OS')], shipTo, 'CTT RR482917305PT'),
+      buildOrder('OI-471905', '2026-11-20T11:05:00.000Z', 'delivered', [line('im-over-it-hoodie-burgundy', 'M'), line('eye-patch-selvedge-jean-indigo', '32')], shipTo),
+      buildOrder('OI-455310', '2026-10-02T18:21:00.000Z', 'delivered', [line('wide-leg-vintage-denim-light', '32'), line('eye-intarsia-knit-sweater-ecru', 'M')], shipTo),
+      buildOrder('OI-439882', '2026-08-15T09:33:00.000Z', 'returned', [line('im-over-it-heavyweight-tee-black', 'L', 2)], shipTo),
     ],
   }
 }

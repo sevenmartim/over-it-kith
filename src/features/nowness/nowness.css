@@ -1224,7 +1224,7 @@
 .nowness-root .nw-product__img {
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #f4f4f4;
+  background: #fff;
 }
 .nowness-root .nw-product__img img {
   width: 100%;

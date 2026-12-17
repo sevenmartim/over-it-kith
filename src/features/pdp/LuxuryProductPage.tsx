@@ -50,7 +50,7 @@ export function MobileStickyAddBar({
         visible ? 'translate-y-0' : 'translate-y-full'
       }`}
     >
-      <img src={product.images[0]} alt="" className="h-12 w-10 object-cover bg-tile shrink-0" />
+      <img src={product.images[0]} alt="" className="h-12 w-10 object-cover bg-white shrink-0" />
       <div className="min-w-0 flex-1">
         <p className="text-[12px] font-medium truncate">{product.title}</p>
         <p className="text-[12px] text-muted">

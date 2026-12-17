@@ -464,7 +464,7 @@ function ProductTile({
       {...optProps}
       className="group block outline-offset-4 data-[active]:outline data-[active]:outline-1 data-[active]:outline-black"
     >
-      <div className="aspect-[4/5] bg-tile overflow-hidden">
+      <div className="aspect-[4/5] bg-white overflow-hidden">
         <img
           src={p.images[0]}
           alt={p.title}
