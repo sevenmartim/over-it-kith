@@ -151,8 +151,8 @@ export default function KithHeader({
             <button className="lg:hidden -ml-1 p-1 flex items-center justify-start hover:opacity-60" aria-label="Open menu" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
               <HamburgerLineIcon />
             </button>
-            <nav aria-label="Primary" className="hidden lg:block h-full">
-              <ul className="flex items-center gap-[42px] h-full">
+            <nav aria-label="Primary" className="hidden lg:block h-full min-w-0 whitespace-nowrap">
+              <ul className="flex items-center gap-[42px] max-xl:gap-[12px] xl:max-[1599px]:gap-[24px] h-full">
                 {items.map((item) => {
                   const isOpen = activeLabel === item.label
                   return (
@@ -164,7 +164,7 @@ export default function KithHeader({
                         aria-expanded={isOpen}
                         aria-controls={menuId}
                         className={({ isActive }) =>
-                          `nav-label leading-[15px] h-full flex items-center whitespace-nowrap transition-opacity ${isOpen || isActive ? 'opacity-100' : 'hover:opacity-60'}`
+                          `nav-label max-xl:tracking-[0.05em] xl:max-[1599px]:tracking-[0.15em] leading-[15px] h-full flex items-center whitespace-nowrap transition-opacity ${isOpen || isActive ? 'opacity-100' : 'hover:opacity-60'}`
                         }
                       >
                         {item.label}
