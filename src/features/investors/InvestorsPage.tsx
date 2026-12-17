@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { assetUrl } from '../../utils/assetUrl'
+import { CapStructure, CreatorTiers, EngineFlywheel, ExpansionTrack, FundsDonut, GrowthCurve, HubConstellation, MilestoneTrack, ScenarioExplorer } from './charts'
 import './investors.css'
 
 /*
@@ -19,8 +20,8 @@ const IMG = {
 }
 
 const NAV = [
-  { id: 'visao', label: 'Visão' },
   { id: 'numeros', label: 'Números-chave' },
+  { id: 'visao', label: 'Visão' },
   { id: 'estrategia', label: 'Estratégia' },
   { id: 'modelo', label: 'Modelo' },
   { id: 'financeiros', label: 'Financeiros' },
@@ -154,15 +155,6 @@ const PHASES = [
   { f: 'Fase III', t: 'Ambição de longo prazo', d: 'Construir uma marca global de consumo cultural', v: '1.000 M€+', note: 'ambição, não previsão' },
 ]
 
-const ENGINE = [
-  ['01', 'O criador', 'Pessoa, história, comunidade'],
-  ['02', 'A ideia', 'Conceito criativo, cocriado'],
-  ['03', 'O produto', 'Prototipagem e fabrico'],
-  ['04', 'O documentário', 'Um filme sobre o processo criativo'],
-  ['05', 'O lançamento', 'Mobilização orgânica da comunidade'],
-  ['→', 'O catálogo', 'Continua a receber novas audiências'],
-]
-
 const WHY = [
   ['01', 'Zero investimento inicial', 'A OVER IT financia produto, produção e lançamento.'],
   ['02', 'Total liberdade criativa', 'A direção criativa aprova cada projeto.'],
@@ -184,12 +176,6 @@ const AUDIENCE = [
   ['Stories de lançamento', '1.040'],
   ['Fotografia e grafismo', '520'],
   ['Posts colaborativos', '312'],
-]
-
-const TIERS = [
-  { t: 'Estrelas', p: '12,5%', n: '13', d: 'Grande alcance, trazem atenção e tráfego.' },
-  { t: 'Ícones culturais', p: '25%', n: '26', d: 'Definiram uma geração: significado e legado.' },
-  { t: 'Líderes de nicho', p: '62,5%', n: '65', d: 'Referências numa comunidade especializada: fidelidade.' },
 ]
 
 const MOATS = [
@@ -261,29 +247,6 @@ const MARGIN: { l: string; v: number; d: string; strong?: boolean }[] = [
   { l: 'Margem de contribuição', v: 30.4, d: '30,4%', strong: true },
 ]
 
-const HUBS = {
-  europa: [
-    ['Lisboa', 'sede'],
-    ['Amesterdão', 'eletrónica'],
-    ['Paris', 'moda'],
-    ['Berlim', 'techno'],
-    ['Londres', 'música'],
-  ],
-  eua: [
-    ['Nova Iorque', 'moda · arte · street'],
-    ['Los Angeles', 'entretenimento'],
-    ['Miami', 'cultura latina · arte'],
-  ],
-}
-
-const MILESTONES = [
-  ['Pré-lançamento', '16+', 'Preparar o motor', '16+ colaborações acumuladas; 16+ em preparação'],
-  ['T1', '26', 'Provar a execução', ''],
-  ['T2', '52', 'Provar o efeito cumulativo', ''],
-  ['T3', '78', 'Provar a tração internacional', ''],
-  ['T4', '104', 'Preparar a expansão', ''],
-]
-
 const KPIS = [
   ['Escala', '104', 'colaborações'],
   ['Finanças', '5–15 M€', 'intervalo de faturação da fase I'],
@@ -297,16 +260,6 @@ const TERMS = [
   ['Valorização post-money', '1.500.000 €', ''],
   ['Valorização pre-money', '900.000 €', ''],
   ['Horizonte', '12 meses', ''],
-]
-
-const FUNDS: { l: string; v: number; d: string; p: string }[] = [
-  { l: 'Equipa audiovisual e produções', v: 191200, d: '191.200 €', p: '31,9%' },
-  { l: 'Stock inicial e fabrico', v: 180000, d: '180.000 €', p: '30,0%' },
-  { l: 'Direção criativa', v: 70000, d: '70.000 €', p: '11,7%' },
-  { l: 'Desenvolvimento de produto e operação', v: 55000, d: '55.000 €', p: '9,2%' },
-  { l: 'Reserva de tesouraria', v: 50000, d: '50.000 €', p: '8,3%' },
-  { l: 'E-commerce e marketing', v: 30000, d: '30.000 €', p: '5,0%' },
-  { l: 'Equipamentos e preparação', v: 23800, d: '23.800 €', p: '4,0%' },
 ]
 
 const RISKS = [
@@ -365,18 +318,32 @@ export default function InvestorsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Highlight the section currently in view.
+  // Scroll-spy: the active tab is the last section (in NAV = page order) whose top has passed the sticky bar.
   useEffect(() => {
-    const els = NAV.map((n) => document.getElementById(n.id)).filter((e): e is HTMLElement => !!e)
-    const io = new IntersectionObserver(
-      (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (vis[0]) setActive(vis[0].target.id)
-      },
-      { rootMargin: '-120px 0px -55% 0px' },
-    )
-    els.forEach((e) => io.observe(e))
-    return () => io.disconnect()
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const line = 140
+      let current = ''
+      for (const n of NAV) {
+        const el = document.getElementById(n.id)
+        if (el && el.getBoundingClientRect().top <= line) current = n.id
+      }
+      // At the very bottom of the page, the last section wins even if its top cannot reach the line.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = NAV[NAV.length - 1].id
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) window.cancelAnimationFrame(raf)
+    }
   }, [])
 
   // Keep the active tab visible inside the horizontally-scrolling bar (mobile).
@@ -622,15 +589,7 @@ export default function InvestorsPage() {
             <p className="ir-p ir-muted" style={{ margin: '20px 0 24px' }}>
               Verticalmente integrado: desenvolvimento de produto, prototipagem, fabrico, audiovisual, distribuição e vendas, tudo internamente.
             </p>
-            <ol className="ir-steps">
-              {ENGINE.map(([n, t, d]) => (
-                <li key={t}>
-                  <span className="ir-num">{n}</span>
-                  <p className="ir-item-title">{t}</p>
-                  <p className="ir-note" style={{ margin: 0 }}>{d}</p>
-                </li>
-              ))}
-            </ol>
+            <EngineFlywheel />
           </div>
 
           {/* Why creators (s10) */}
@@ -652,15 +611,7 @@ export default function InvestorsPage() {
           <div className="ir-block">
             <BlockHead label="Rede de criadores" title="As estrelas trazem atenção, os nichos trazem comunidades, os ícones trazem significado." />
             <p className="ir-p ir-muted" style={{ margin: '20px 0 24px' }}>Seis áreas: música, moda, desporto, arte, design e empreendedorismo.</p>
-            <div className="ir-cols ir-cols--3" style={{ borderTop: 0 }}>
-              {TIERS.map((t) => (
-                <div key={t.t}>
-                  <p className="ir-label">{t.t} · {t.p}</p>
-                  <span className="ir-big" style={{ marginTop: 12 }}>{t.n}</span>
-                  <p className="ir-note" style={{ marginTop: 8 }}>{t.d}</p>
-                </div>
-              ))}
-            </div>
+            <CreatorTiers />
           </div>
 
           {/* Defensibility (s18) */}
@@ -929,7 +880,9 @@ export default function InvestorsPage() {
           {/* s23 */}
           <div className="ir-block">
             <BlockHead label="Cenários do 1.º ano" title="Simulação antes de impostos" aside={<span className="ir-tag">30,4% margem de contribuição nos quatro cenários</span>} />
-            <div className="ir-split" style={{ marginTop: 24 }}>
+            <ScenarioExplorer />
+            <p className="ir-label" style={{ margin: '40px 0 0' }}>Os quatro cenários lado a lado</p>
+            <div>
               <Table min={false}>
                 <thead>
                   <tr>
@@ -950,18 +903,17 @@ export default function InvestorsPage() {
                   ))}
                 </tbody>
               </Table>
-              <p className="ir-note" style={{ marginTop: 12 }}>¹ Adverso: menos 50% de volume comercial. Aceleração e Excecional: 2× e 2,5× o volume base.</p>
-              <Bars
-                label="Faturação do primeiro ano por cenário"
-                rows={SCENARIOS.map((r) => ({ label: r.s, sub: `EBITDA ${r.ebitda} (${r.m})`, value: r.v, display: r.rev, soft: r.s !== 'Base' }))}
-              />
+              <p className="ir-note" style={{ marginTop: 12 }}>¹ Adverso: menos 50% de volume comercial. Aceleração e Excecional: 2× e 2,5× o volume base. Simulação antes de impostos.</p>
             </div>
           </div>
 
           {/* s27 */}
           <div className="ir-block">
             <BlockHead label="Potencial a cinco anos" title="16× faturação do 5.º ano face ao 1.º" aside={<span className="ir-tag">Ilustrativo</span>} />
-            <div className="ir-split" style={{ marginTop: 24 }}>
+            <div className="ir-five">
+              <div>
+              <span className="ir-five-x ir-serif" aria-hidden="true">16<span>×</span></span>
+              <p className="ir-p" style={{ marginTop: 12 }}>faturação do 5.º ano face ao 1.º</p>
               <Table min={false}>
                 <thead>
                   <tr>
@@ -981,10 +933,8 @@ export default function InvestorsPage() {
                 </tbody>
               </Table>
               <p className="ir-note" style={{ marginTop: 12 }}>Nota: produtividade comercial constante por colaboração, incl. coleção própria; efeito de catálogo não modelado separadamente; não validado comercialmente.</p>
-              <Bars
-                label="Potencial de faturação a cinco anos (ilustrativo)"
-                rows={FIVE_YEARS.map((r) => ({ label: r.y, sub: `${r.c} colab.`, value: r.v, display: r.d }))}
-              />
+              </div>
+              <GrowthCurve />
             </div>
           </div>
 
@@ -1045,72 +995,19 @@ export default function InvestorsPage() {
         <div className="ir-wrap">
           <Head label="Roadmap" title={<span id="h-roadmap">Construir em Portugal, validar na Europa, escalar nos Estados Unidos.</span>} />
 
-          <div className="ir-cols ir-cols--3">
-            <div>
-              <span className="ir-num">1</span>
-              <p className="ir-item-title">Portugal — Construir e validar</p>
-              <p className="ir-note" style={{ margin: 0 }}>Moda · arte · hip-hop · street culture</p>
-            </div>
-            <div>
-              <span className="ir-num">2</span>
-              <p className="ir-item-title">Europa — Provar tração internacional</p>
-            </div>
-            <div>
-              <span className="ir-num">3</span>
-              <p className="ir-item-title">Estados Unidos — Escalar</p>
-              <p className="ir-note" style={{ margin: 0 }}>Três Creative Hubs: Nova Iorque, Los Angeles, Miami (primeiro ano, 3.º trimestre: testar a procura).</p>
-            </div>
-          </div>
+          <ExpansionTrack />
 
           {/* s24 */}
           <div className="ir-block">
             <BlockHead label="Infraestrutura global" title="Oito Creative Hubs, geridos a partir de Lisboa" />
-            <div className="ir-split" style={{ marginTop: 8 }}>
-              <div>
-                <p className="ir-label" style={{ margin: '16px 0 0' }}>Europa · a base</p>
-                <Table min={false}>
-                  <tbody>
-                    {HUBS.europa.map(([c, d]) => (
-                      <tr key={c}>
-                        <th scope="row" className="ir-serif" style={{ fontSize: 18 }}>{c}</th>
-                        <td className="r ir-muted">{d}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              </div>
-              <div>
-                <p className="ir-label" style={{ margin: '16px 0 0' }}>Estados Unidos · a expansão</p>
-                <Table min={false}>
-                  <tbody>
-                    {HUBS.eua.map(([c, d]) => (
-                      <tr key={c}>
-                        <th scope="row" className="ir-serif" style={{ fontSize: 18 }}>{c}</th>
-                        <td className="r ir-muted">{d}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-                <p className="ir-note" style={{ marginTop: 16 }}>
-                  Cada hub pode começar com duas pessoas. Lisboa mantém a direção criativa, o produto, a tecnologia e as finanças.
-                </p>
-              </div>
-            </div>
+            <HubConstellation />
           </div>
 
           {/* s31 */}
           <div className="ir-block">
             <BlockHead label="Marcos do primeiro ano" title="Colaborações acumuladas por trimestre" />
-            <ol className="ir-steps ir-steps--5" style={{ marginBottom: 32 }}>
-              {MILESTONES.map(([q, n, t, d]) => (
-                <li key={q}>
-                  <p className="ir-label">{q}</p>
-                  <span className="ir-big" style={{ marginTop: 8 }}>{n}</span>
-                  <p className="ir-item-title" style={{ fontSize: 17 }}>{t}</p>
-                  {d ? <p className="ir-note" style={{ margin: 0 }}>{d}</p> : null}
-                </li>
-              ))}
-            </ol>
+            <MilestoneTrack />
+            <div style={{ height: 40 }} />
             <p className="ir-label" style={{ marginBottom: 12 }}>Quatro frentes</p>
             <div className="ir-kpis">
               {KPIS.map(([l, n, t]) => (
@@ -1197,23 +1094,21 @@ export default function InvestorsPage() {
                   ))}
                 </tbody>
               </Table>
-              <div style={{ marginTop: 24 }}>
-                <p className="ir-label" style={{ marginBottom: 8 }}>Estrutura do capital</p>
-                <div className="ir-stack" role="img" aria-label="Fundador 60%, investidores Seed 40%">
-                  <span style={{ width: '60%', background: '#111' }} />
-                  <span style={{ width: '40%', background: '#9a9a9a' }} />
-                </div>
-                <div className="ir-legend" style={{ gridTemplateColumns: '1fr 1fr' }}>
-                  <div><i style={{ background: '#111' }} />Fundador 60%</div>
-                  <div><i style={{ background: '#9a9a9a' }} />Investidores Seed 40%</div>
-                </div>
+            </div>
+            <div>
+              <BlockHead label="Estrutura do capital" title="40% participação · o fundador mantém 60%" />
+              <div style={{ marginTop: 28 }}>
+                <CapStructure />
               </div>
             </div>
-            <div id="fundos" className="ir-sub">
-              <BlockHead label="Anexo A1 · Utilização dos fundos" title="Total 600.000 €" />
-              <Bars label="Utilização dos fundos" rows={FUNDS.map((f) => ({ label: f.l, value: f.v, display: f.d, sub: f.p }))} />
-              <p className="ir-p" style={{ marginTop: 20 }}>Quase dois terços do investimento financiam a produção audiovisual e o stock inicial.</p>
-              <p className="ir-note">Cenário base: tesouraria mínima 254.084 €; necessidade máxima de financiamento 345.916 €.</p>
+          </div>
+
+          <div id="fundos" className="ir-block ir-sub">
+            <BlockHead label="Anexo A1 · Utilização dos fundos" title="Total 600.000 €" />
+            <FundsDonut />
+            <div className="ir-split" style={{ marginTop: 32 }}>
+              <p className="ir-lede" style={{ margin: 0 }}>Quase dois terços do investimento financiam a produção audiovisual e o stock inicial.</p>
+              <p className="ir-note" style={{ margin: 0 }}>Cenário base: tesouraria mínima 254.084 €; necessidade máxima de financiamento 345.916 €.</p>
             </div>
           </div>
         </div>
