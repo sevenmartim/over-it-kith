@@ -64,7 +64,7 @@ export const collections: Collection[] = [
     filter: (p) => p.tags.includes('winter-2026') || p.tags.includes('womens-winter-2026'),
   },
   { slug: 'winter-2026', title: 'OVER IT Winter 2026', description: 'Heavy leathers, brushed fleece and cold-weather staples cut for the city after dark.', heroImage: '/images/overit-brand/lookbook-crew-studio-sofa.jpg', heroPosition: '50% 35%', filter: has('winter-2026') },
-  { slug: 'atelier-essentials', title: 'OVER IT Atelier Essentials', description: 'Undyed knits, garment-washed fleece and heavyweight cotton.', heroImage: '/images/overit-brand/eye-knit-sweater-ecru.jpg', heroPosition: '50% 40%', filter: (p) => p.tags.includes('atelier') || p.tags.includes('essentials') },
+  { slug: 'atelier-essentials', title: 'OVER IT Atelier Essentials', description: 'Undyed knits, garment-washed fleece and heavyweight cotton.', heroImage: '/images/overit-brand/eye-knit-sweater-ecru.jpg', heroPosition: '50% 40%', filter: (p) => !p.tags.includes('archive') && (p.tags.includes('atelier') || p.tags.includes('essentials')) },
   { slug: 'technical-outerwear', title: 'OVER IT Technical Outerwear', description: 'Washed leather and cold-weather layers built to be worn in.', heroImage: '/images/overit-brand/washed-leather-jacket-back.jpg', heroPosition: '50% 35%', filter: (p) => p.tags.includes('technical') || p.category === 'outerwear' },
   { slug: 'womens-winter-2026', title: 'OVER IT Womens Winter 2026', description: 'Soft knits, washed fleece and oversized layers in ecru, black and burgundy.', heroImage: '/images/overit-brand/eye-knit-cardigan-ecru.jpg', heroPosition: '50% 40%', filter: has('womens-winter-2026') },
   { slug: 'hoodies', title: 'Hoodies & Sweatshirts', filter: (p) => p.category === 'hoodies' },

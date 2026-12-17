@@ -1,6 +1,6 @@
 // Session 08 — Luxury PDP data helpers. Read-only consumers of src/data/*.
 import { lookbookLooks } from '../../data/collections'
-import { productBySlug, products, siblingForColor, type Category, type Product, type ProductColor } from '../../data/products'
+import { isArchive, productBySlug, products, siblingForColor, type Category, type Product, type ProductColor } from '../../data/products'
 
 /* ───────────────────────── Gallery ───────────────────────── */
 
@@ -264,18 +264,20 @@ export function completeTheLook(product: Product, count = 3): { image: string; t
   }
   look?.products.forEach((slug) => take(productBySlug(slug)))
 
+  // Archive pieces only recommend each other; current pieces never recommend the archive.
+  const sameShelf = (p: Product) => isArchive(p) === isArchive(product)
   const genderOk = (p: Product) =>
     product.gender === 'kids' ? p.gender === 'kids' : p.gender === product.gender || p.gender === 'unisex' || product.gender === 'unisex'
   const h = hash(product.slug)
   for (const cat of COMPLEMENTS[product.category]) {
     if (picked.length >= count) break
-    const pool = products.filter((p) => p.category === cat && genderOk(p) && p.id !== product.id && !picked.includes(p))
+    const pool = products.filter((p) => p.category === cat && sameShelf(p) && genderOk(p) && p.id !== product.id && !picked.includes(p))
     if (pool.length) take(pool[h % pool.length])
   }
   // Top-up if a gender filter left gaps
   for (const p of products) {
     if (picked.length >= count) break
-    if (p.category !== product.category && genderOk(p)) take(p)
+    if (p.category !== product.category && sameShelf(p) && genderOk(p)) take(p)
   }
   const pool = editorialPoolFor(product)
   const image = look?.image ?? pool[(h >>> 2) % pool.length]
@@ -283,7 +285,9 @@ export function completeTheLook(product: Product, count = 3): { image: string; t
 }
 
 export function relatedFor(product: Product, count = 4): Product[] {
-  return products
+  // Current products never recommend archive pieces (no prominence); archive PDPs may.
+  const pool = isArchive(product) ? products : products.filter((p) => !isArchive(p))
+  return pool
     .filter((p) => p.id !== product.id && (p.category === product.category || p.tags.some((t) => product.tags.includes(t))))
     .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
     .slice(0, count)

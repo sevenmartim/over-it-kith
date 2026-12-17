@@ -21,7 +21,7 @@ export interface EnhancedCartDrawerProps {
 
 /** Pick upsell products: not already in the bag, prefer accessories & cheaper add-ons that close the free-shipping gap. */
 function pickUpsell(inCart: Set<string>, gap: number, count: number): Product[] {
-  const pool = products.filter((p) => !inCart.has(p.id) && p.sizes.some((s) => !p.soldOut?.includes(s)))
+  const pool = products.filter((p) => !inCart.has(p.id) && !p.tags.includes('archive') && p.sizes.some((s) => !p.soldOut?.includes(s)))
   const score = (p: Product) =>
     (p.category === 'accessories' ? 0 : p.category === 'tees' ? 1 : 2) * 1000 +
     (gap > 0 ? Math.abs(p.price - gap) : p.price)

@@ -1,3 +1,4 @@
+import { overitArchiveProducts } from './overitArchive'
 import { overitBrandProducts } from './overitBrand'
 
 export type Gender = 'mens' | 'womens' | 'unisex' | 'kids'
@@ -42,11 +43,17 @@ export interface Product {
 
 
 /**
- * Single product source for the whole storefront: ONLY the real OVER IT brand line
- * (src/data/overitBrand.ts, photographed in-house). The legacy stock-photo filler catalog
- * (Session 01 seeds + src/features/catalog) has been retired and is no longer merged in.
+ * Single product source for the whole storefront: the real OVER IT brand line
+ * (src/data/overitBrand.ts, photographed in-house) followed by the OVER IT ARCHIVE — the
+ * original 2016 Essentials hoodies & crewnecks (src/data/overitArchive.ts, tag 'archive').
+ * The archive is appended at the VERY END on purpose (no prominence): the default "featured"
+ * collection order is array order, so archive pieces always come after every current product.
+ * The legacy stock-photo filler catalog has been retired and is no longer merged in.
  */
-export const products: Product[] = overitBrandProducts
+export const products: Product[] = [...overitBrandProducts, ...overitArchiveProducts]
+
+/** OVER IT ARCHIVE pieces (2016 Essentials) — kept out of recommendations and curated edits. */
+export const isArchive = (p: Product) => p.tags.includes('archive')
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug)
 
