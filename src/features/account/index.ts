@@ -1,0 +1,11 @@
+// Public API of the Account / Wishlist / Loyalty feature (Session 12).
+export { default as AccountPage, ACCOUNT_VIEWS, type AccountPageProps, type AccountView } from './AccountPage'
+export { default as WishlistButton, type WishlistButtonProps } from './WishlistButton'
+export { WishlistProvider, useWishlist, wishlistStore, WISHLIST_KEY, type WishlistItem, type WishlistState } from './wishlist'
+export { useAccount, accountActions, DEMO_EMAIL, DEMO_PASSWORD, type Address, type Customer, type Order, type OrderLine, type OrderStatus, type AccountState } from './account'
+export { default as AuthPanel, type AuthPanelProps } from './AuthPanel'
+export { default as WishlistView } from './WishlistView'
+export { default as OrdersView } from './OrdersView'
+export { default as AddressesView } from './AddressesView'
+export { default as LoyaltyView, TierCard } from './LoyaltyView'
+export { tiers, drops, loyaltyStatus, pointsFor, type Tier, type TierId, type Drop, type LoyaltyStatus } from './loyalty'
