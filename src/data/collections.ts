@@ -58,7 +58,7 @@ export const collections: Collection[] = [
   {
     slug: 'lookbook',
     title: 'Winter 2026 Lookbook',
-    description: 'Fourteen looks shot in the OVER IT studio and around Lisbon. Heavyweight tees, washed fleece, knitwear, leather and denim from Winter 2026.',
+    description: 'Twelve looks shot in the OVER IT studio and around Lisbon. Heavyweight tees, washed fleece, knitwear, leather and denim from Winter 2026.',
     heroImage: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'),
     heroPosition: '50% 30%',
     editorial: true,
@@ -90,8 +90,6 @@ export const productsIn = (slug: string): Product[] => {
 }
 
 export const lookbookLooks = [
-  { image: assetUrl('/images/overit-brand/striped-chunky-zip-cardigan-black-editorial-1.jpg'), title: 'Stripes', products: ['over-it-striped-chunky-zip-cardigan-black', 'eye-patch-selvedge-jean-indigo', 'over-it-canvas-field-backpack-olive'] },
-  { image: assetUrl('/images/overit-brand/striped-chunky-zip-cardigan-black-editorial-2.jpg'), title: 'Control Room', products: ['over-it-striped-chunky-zip-cardigan-black', 'im-over-it-heavyweight-tee-cream', 'wide-leg-vintage-denim-light'] },
   { image: assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg'), title: 'The Crew', products: ['over-it-x-plutonio-tee-black', 'built-from-nothing-tee-cream', 'wide-leg-vintage-denim-light'] },
   { image: assetUrl('/images/overit-brand/im-over-it-hoodie-burgundy-back.jpg'), title: 'Studio Hours', products: ['im-over-it-hoodie-burgundy', 'eye-patch-selvedge-jean-indigo', 'eye-logo-washed-cap-burgundy'] },
   { image: assetUrl('/images/overit-brand/washed-leather-jacket-back.jpg'), title: 'Golden Hour', products: ['washed-leather-jacket-brown', 'nothing-was-given-tee-black', 'eye-patch-selvedge-jean-indigo'] },

@@ -30,7 +30,6 @@ const C = {
   stone: { name: 'Stone', hex: '#D9D2C3' },
   red: { name: 'Brick Red', hex: '#9A3A2C' },
   solidBlack: { name: 'Black', hex: '#141414' },
-  blackCream: { name: 'Black / Cream', hex: '#141414' },
   blueStripe: { name: 'Blue Stripe', hex: '#4F74B8' },
   multi: { name: 'Multi', hex: 'linear-gradient(135deg,#A0522D,#5E6B3A,#6A1F2B)' },
 } satisfies Record<string, ProductColor>
@@ -60,19 +59,6 @@ const BOOK_DETAILS = ['Hardcover, cloth-bound with debossed eye', '240 pages, 24
 
 const seeds: Seed[] = [
   // ——— NEW IN
-  {
-    slug: 'over-it-striped-chunky-zip-cardigan-black', title: 'OVER IT Striped Chunky Zip Cardigan', price: 275, category: 'knitwear', gender: 'unisex',
-    color: C.blackCream, sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    images: [
-      assetUrl('/images/overit-brand/striped-chunky-zip-cardigan-black-packshot.jpg'),
-      assetUrl('/images/overit-brand/striped-chunky-zip-cardigan-black-editorial-1.jpg'),
-      assetUrl('/images/overit-brand/striped-chunky-zip-cardigan-black-editorial-2.jpg'),
-    ],
-    tags: ['new', 'over-it-core', 'winter-2026'], createdAt: '2026-12-19',
-    description: 'A chunky black knit zip cardigan with a ribbed funnel collar, cream double stripes across the chest and hem, and a cream eye at the left chest.',
-    details: ['Chunky rib knit', 'Two-way zip front', 'Ribbed funnel neck', 'Cream double stripes at chest and hem'],
-    fabric: 'Chunky knit. Hand wash cold, dry flat.',
-  },
   {
     slug: 'over-it-eye-knit-cardigan-black', title: 'OVER IT Eye Knit Cardigan', price: 245, category: 'knitwear', gender: 'unisex',
     color: C.solidBlack, colors: [C.solidBlack, C.ecru], sizes: APPAREL,

@@ -38,6 +38,8 @@ const LazySearchOverlay = lazyWithPreload(() => import('./features/search/Advanc
 const LazyCheckoutFlow = lazyWithPreload(() => import('./features/checkout/CheckoutFlow'))
 // OVER IT Watch — editorial video platform, rendered inside the store Layout at /watch/*, loaded on demand.
 const LazyNownessApp = lazy(() => import('./features/nowness'))
+// Investor relations (/investors) — institutional page, loaded on demand.
+const LazyInvestors = lazy(() => import('./features/investors/InvestorsPage'))
 
 /** Collection pages whose editorial hero sits flush under the header. */
 /** Signed-in customers see simulated orders in /account?view=orders (no-op when signed out). */
@@ -52,7 +54,7 @@ function recordOrder(o: PlacedOrder) {
   })
 }
 
-const FULL_BLEED = /^\/(lookbook|stores|hospitality|collections\/(winter-2026|atelier-essentials|technical-outerwear|womens-winter-2026))$/
+const FULL_BLEED = /^\/(lookbook|stores|hospitality|investors\/?|collections\/(winter-2026|atelier-essentials|technical-outerwear|womens-winter-2026))$/
 
 /**
  * A stable key per "page". PDP colourway swaps `replace` one /products/* URL with another; those
@@ -200,13 +202,14 @@ export default function App() {
         <Route path="catalog" element={<CatalogRoute />} />
         <Route path="catalog/:section" element={<CatalogRoute />} />
         <Route path="products/:slug" element={<LazyProduct />} />
-        <Route path="lookbook" element={<><Seo title="Winter 2026 Lookbook" description="I'm Over It — nineteen looks from OVER IT Winter 2026, shot in-house. Shop every piece from the lookbook." image={assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg')} /><LazyLookbook /></>} />
+        <Route path="lookbook" element={<><Seo title="Winter 2026 Lookbook" description="I'm Over It — sixteen looks from OVER IT Winter 2026, shot in-house. Shop every piece from the lookbook." image={assetUrl('/images/overit-brand/lookbook-crew-studio-sofa-trim.jpg')} /><LazyLookbook /></>} />
         <Route path="journal" element={<><Seo title="Journal" description="Stories, interviews and campaign notes from the OVER IT studio." image={assetUrl('/images/overit-brand/book-open-coffee-table.jpg')} /><LazyJournal /></>} />
         <Route path="journal/:slug" element={<JournalArticleRoute />} />
         <Route path="account" element={<><NoIndexSeo title="Account" /><LazyAccount /></>} />
         <Route path="stores" element={<><Seo title="Stores" description="OVER IT flagship stores in Lisbon, Porto, Paris, London, New York and Tokyo — hours, services and directions." image={assetUrl('/images/overit-brand/burgundy-stack-lamp-interior.jpg')} /><LazyStores /></>} />
         <Route path="stores/:slug" element={<StoreDetailRoute />} />
         <Route path="hospitality" element={<><Seo title="OVER IT Gallery" description="Rotating exhibitions, sculptural objects, and photography monographs curated in-house. Visit our gallery spaces in Lisbon and Porto." image={assetUrl('/images/nowness/oi-im-over-it-black-tee-gallery.jpg')} /><LazyHospitality /></>} />
+        <Route path="investors" element={<><Seo title="Investors" description="OVER IT investor relations: key figures, strategy, business model, financial highlights, roadmap and the Seed round." image={assetUrl('/images/investors/investors-hero-cover.jpg')} /><LazyInvestors /></>} />
         <Route path="releases" element={<><Seo title="Release Calendar" description="Upcoming OVER IT drops with countdowns and Notify Me alerts, plus the archive of past releases." /><LazyReleases /></>} />
         <Route path="pages/stores" element={<Navigate to="/stores" replace />} />
         <Route path="pages/:slug" element={<InfoRoute />} />

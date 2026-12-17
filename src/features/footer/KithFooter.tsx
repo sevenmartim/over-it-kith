@@ -46,6 +46,7 @@ export function defaultFooterColumns(pagesBase = '/pages'): FooterColumn[] {
         { label: 'Releases', to: '/releases' },
         { label: 'Lookbook', to: '/lookbook' },
         { label: 'Careers', to: `${pagesBase}/careers` },
+        { label: 'Investors', to: '/investors' },
       ],
     },
     {
